@@ -562,7 +562,7 @@
     <string name="disconnected_note">Stays off until you connect or reopen AndroMac</string>
     <string name="control_title">Control Mac</string>
     <string name="control_trackpad">Trackpad</string>
-    <string name="control_trackpad_help">Drag to move, tap to click. Two fingers scroll or right-click. Tap, then drag to hold.</string>
+    <string name="control_trackpad_help">Slide one finger to move, tap to click. Scroll or tap to right-click with two fingers. Drag with three fingers, lift all to drop.</string>
     <string name="control_trackpad_off">Trackpad and keyboard are off</string>
     <string name="control_trackpad_off_note">Turn them on once on the Mac, in AndroMac’s settings under Screen &amp; control</string>
     <string name="control_trackpad_ask">One permission is left on the Mac</string>

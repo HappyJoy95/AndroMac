@@ -413,8 +413,10 @@ Aramaların ve müziğin panelde kendi yeri var.
 Telefonda alttaki **Mac** sekmesini aç. Sayfanın çoğu trackpad'dir. Altında
 Mac'in ses düzeyi ve sessiz düğmesi ile ekranını kapatan ve onu kilitleyen düğmeler var.
 
-- İmleci hareket ettirmek için sürükle, tıklamak için dokun. İki parmakla sürüklersen kaydırır, iki parmakla
-  dokunursan sağ tıklar. Bir şeyi taşımak için önce dokun, sonra yeniden dokunup sürükle.
+- Tek parmakla imleci hareket ettir, dokunarak tıkla. İki parmakla kaydır veya dokunarak sağ tıkla.
+- İmleci bir öğenin üzerine getir ve üç parmakla sürükle. Daha uzağa taşımak için bir parmağını ekranda
+  tut, diğer ikisinin yerini değiştir ve üç parmakla devam et. Bırakmak için tüm parmaklarını kaldır.
+  Tek parmakla da önce dokunup hemen ardından tekrar dokunarak sürükleyebilirsin.
 - Klavye düğmesi, Mac'te etkin olan yere yazar.
 - Yanındaki düğme trackpad'i telefonun bütün ekranına yayar, telefonu yan da tutabilirsin.
 

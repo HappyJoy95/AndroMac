@@ -21,56 +21,85 @@ class TouchPad(private val out: Out) {
         fun hold(down: Boolean)
     }
 
+    private enum class Gesture { IDLE, PENDING, POINT, SCROLL, DRAG }
+
+    private var gesture = Gesture.IDLE
     private var fingers = 0
     private var began = 0L
-    private var travelled = 0f
-    private var tappedAt = Long.MIN_VALUE / 2
+    private var offsetX = 0f
+    private var offsetY = 0f
+    private var tappedAt: Long? = null
     private var again = false       // this touch came right after a tap: moving it drags
-    private var held = false
 
     /** The first finger came down. */
     fun down(time: Long) {
+        gesture = Gesture.PENDING
         fingers = 1
         began = time
-        travelled = 0f
-        again = time - tappedAt < AGAIN_MS
+        offsetX = 0f
+        offsetY = 0f
+        again = tappedAt?.let { time - it < AGAIN_MS } == true
+        tappedAt = null
     }
 
     /** [count] fingers moved by the same [dx], [dy] on average since the last call. */
     fun moved(count: Int, dx: Float, dy: Float) {
-        fingers = maxOf(fingers, count)
-        travelled += hypot(dx, dy)
-        if (travelled < SLOP) return
-        when {
-            // A finger lifted first out of a scroll must not throw the pointer.
-            fingers >= 2 -> if (count >= 2) out.scroll(dx * SCROLL, dy * SCROLL)
-            else -> {
-                if (again && !held) { held = true; out.hold(true) }
-                val gain = (1f + hypot(dx, dy) * 0.12f).coerceAtMost(3f)      // slow is exact, fast crosses the screen
-                out.move(dx * gain, dy * gain)
+        if (gesture == Gesture.IDLE) return
+        // Allow pointing first, then placing two more fingers to pick up the item.
+        if (count > fingers && (gesture == Gesture.PENDING || gesture == Gesture.POINT)) {
+            fingers = count
+            offsetX = 0f
+            offsetY = 0f
+        }
+        // Keep the button down while repositioning fingers. Only the original count steers.
+        if (count != fingers || count > 3 || (dx == 0f && dy == 0f)) return
+        var x = dx
+        var y = dy
+        if (gesture == Gesture.PENDING || (gesture == Gesture.POINT && count > 1)) {
+            offsetX += dx
+            offsetY += dy
+            val threshold = if (count == 3) DRAG_SLOP else SLOP
+            if (hypot(offsetX, offsetY) < threshold) return
+            gesture = when {
+                count == 2 -> Gesture.SCROLL
+                count == 3 || again -> Gesture.DRAG
+                else -> Gesture.POINT
             }
+            if (gesture == Gesture.DRAG) {
+                out.hold(true)
+                // Preserve a slow pickup, using the latest sample for acceleration.
+                x = offsetX
+                y = offsetY
+            }
+        }
+        if (gesture == Gesture.SCROLL) {
+            out.scroll(dx * SCROLL, dy * SCROLL)
+        } else {
+            val gain = (1f + hypot(dx, dy) * 0.12f).coerceAtMost(3f)
+            out.move(x * gain, y * gain)
         }
     }
 
     /** The last finger went up. */
     fun up(time: Long) {
-        if (held) { release(); return }
-        if (travelled < SLOP && time - began < TAP_MS) {
-            out.click(right = fingers >= 2)
+        if (gesture == Gesture.PENDING && fingers <= 2 && time - began < TAP_MS) {
+            out.click(right = fingers == 2)
             if (fingers == 1) tappedAt = time
         }
+        release()
     }
 
     /** However the gesture ends, taken away or with the page: never leave the Mac's button down. */
     fun release() {
-        if (held) out.hold(false)
-        held = false
+        if (gesture == Gesture.DRAG) out.hold(false)
+        gesture = Gesture.IDLE
     }
 
     private companion object {
         const val SLOP = 6f
+        const val DRAG_SLOP = 4f
         const val TAP_MS = 250L
-        const val AGAIN_MS = 250L
+        const val AGAIN_MS = 300L
         const val SCROLL = 1.6f
     }
 }

@@ -550,7 +550,7 @@
     <string name="disconnected_note">Sen bağlanana ya da AndroMac’i yeniden açana kadar kapalı kalır</string>
     <string name="control_title">Mac’i kontrol et</string>
     <string name="control_trackpad">Trackpad</string>
-    <string name="control_trackpad_help">İmleç için sürükle, tıklamak için dokun. İki parmakla kaydır ya da sağ tıkla. Basılı sürüklemek için önce dokun, sonra sürükle.</string>
+    <string name="control_trackpad_help">Tek parmakla imleci hareket ettir, dokunarak tıkla. İki parmakla kaydır veya dokunarak sağ tıkla. Üç parmakla sürükle, bırakmak için tüm parmaklarını kaldır.</string>
     <string name="control_trackpad_off">Trackpad ve klavye kapalı</string>
     <string name="control_trackpad_off_note">Mac’te AndroMac’in Ekran ve kontrol ayarlarından bir kez aç</string>
     <string name="control_trackpad_ask">Mac’te bir izin kaldı</string>

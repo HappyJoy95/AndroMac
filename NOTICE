@@ -1,7 +1,8 @@
 Unofficial source fork, modified by HappyJoy95 on 2026-12-30.
 Changes include Simplified Chinese translations, isolated test builds and the application
-update feed, inline confirmation for clearing notifications on Mac, and lock-screen
-notification status on Android. This fork is independent of the original project.
+update feed, inline confirmation for clearing notifications on Mac, lock-screen
+notification status and three-finger dragging on Android. This fork is independent
+of the original project.
 Source and build instructions:
 https://github.com/HappyJoy95/AndroMac/tree/zh-hans
 https://github.com/HappyJoy95/AndroMac/blob/zh-hans/docs/zh-CN-acceptance.md

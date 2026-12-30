@@ -413,8 +413,10 @@ installs and downloads stay out. Calls and music have their own place in the pan
 Open the **Mac** tab at the bottom of the phone app. Most of the page is a trackpad. Under it are the Mac's
 volume and mute, and buttons that turn its display off and lock it.
 
-- Drag to move the pointer and tap to click. Drag with two fingers to scroll, tap with two for a right
-  click. To drag something, tap, then touch again and move.
+- Slide one finger to move the pointer and tap to click. Slide two fingers to scroll or tap with two to right-click.
+- Place the pointer over an item and slide three fingers to drag it. To reach farther, leave one finger
+  on the screen, reposition the other two and continue with three. Lift all fingers to drop.
+  You can also tap once, then quickly touch again and drag with one finger.
 - The keyboard button on the trackpad types into whatever is active on the Mac.
 - The button beside it makes the trackpad fill the phone's screen, upright or sideways.
 

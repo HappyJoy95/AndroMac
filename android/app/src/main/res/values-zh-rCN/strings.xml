@@ -546,7 +546,7 @@
     <string name="disconnected_note">保持断开，直到你手动连接或重新打开 AndroMac</string>
     <string name="control_title">控制 Mac</string>
     <string name="control_trackpad">触控板</string>
-    <string name="control_trackpad_help">单指滑动可移动指针，轻点即可单击。双指滑动可滚动页面，双指轻点相当于右键单击。轻点后立即拖动，可模拟按住鼠标拖动。</string>
+    <string name="control_trackpad_help">单指移动指针，轻点单击。双指滚动，轻点右击。三指滑动拖移，全部抬起放下。</string>
     <string name="control_trackpad_off">触控板和键盘已关闭</string>
     <string name="control_trackpad_off_note">请在 Mac 端 AndroMac 的“设置 → 屏幕与控制”中开启一次</string>
     <string name="control_trackpad_ask">Mac 端还需授予一项权限</string>
