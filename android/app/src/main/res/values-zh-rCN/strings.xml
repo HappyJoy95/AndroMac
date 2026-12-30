@@ -159,8 +159,8 @@
     <string name="media_share">共享正在播放的内容</string>
     <string name="media_intro">查看另一台设备正在播放的内容并控制播放</string>
     <string name="calls_feature_intro">See who is calling on the Mac, answer there and start calls from it</string>
-    <string name="clip_intro">What you copy on one device is ready to paste on the other</string>
-    <string name="notif_intro">Your phone’s notifications also appear on the Mac, where you can answer or clear them</string>
+    <string name="clip_intro">在一台设备上复制，另一台设备就能粘贴</string>
+    <string name="notif_intro">在 Mac 上查看、回复或清除手机通知</string>
 
     <!-- settings entries -->
     <string name="settings_notifications">通知</string>
@@ -194,7 +194,7 @@
     <string name="settings_advanced">高级</string>
     <string name="settings_media_note">在 Mac 上显示手机歌曲，在手机播放器中显示 Mac 歌曲</string>
     <string name="settings_live">实时活动</string>
-    <string name="settings_live_note">Timers, recordings, routes, workouts and deliveries</string>
+    <string name="settings_live_note">计时器、录音、导航、运动和配送进度</string>
     <string name="settings_battery_note">在 Mac 上</string>
     <string name="settings_setup_note">查看设置步骤和权限</string>
     <string name="summary_off">关闭</string>
@@ -265,116 +265,116 @@
     <string name="sms_summary_on">开启</string>
     <string name="sms_summary_allow">允许访问短信</string>
     <string name="calls_summary_allow">允许访问通话记录</string>
-    <string name="notif_summary_allow">Allow notification access</string>
+    <string name="notif_summary_allow">允许读取通知</string>
     <string name="file_summary_ask">保存前询问</string>
     <string name="file_summary_auto">自动接受</string>
 
     <!-- File transfer screen and notifications -->
     <string name="file_title">文件</string>
-    <string name="file_intro">Send files either way. They arrive in Downloads.</string>
+    <string name="file_intro">可在两台设备间互传文件。收到的文件保存在“下载”文件夹中。</string>
     <string name="file_enable">文件传输</string>
-    <string name="file_auto_accept">Accept files automatically</string>
+    <string name="file_auto_accept">自动接收文件</string>
     <string name="file_auto_accept_note">直接保存</string>
     <string name="share_target">发送到 Mac</string>
     <string name="file_channel">文件传输</string>
-    <string name="file_channel_desc">Incoming file offers and finished transfers</string>
+    <string name="file_channel_desc">接收文件请求及传输完成通知</string>
     <string name="file_channel_progress">文件传输进度</string>
-    <string name="file_offer_title">%1$s wants to send a file</string>
+    <string name="file_offer_title">%1$s 想发送文件给你</string>
     <string name="file_accept">接受</string>
     <string name="file_decline">拒绝</string>
     <string name="file_cancel">取消</string>
     <string name="file_cancel_all">全部取消</string>
-    <string name="file_receiving">Receiving %1$s</string>
-    <string name="file_sending">Sending %1$s</string>
+    <string name="file_receiving">正在接收 %1$s</string>
+    <string name="file_sending">正在发送 %1$s</string>
     <string name="file_received">已收到文件</string>
     <string name="file_received_tap">点按打开</string>
     <plurals name="files_received">
-        <item quantity="other">%d files received</item>
+        <item quantity="other">已收到 %d 个文件</item>
     </plurals>
     <string name="file_sent">已发送到 Mac</string>
     <plurals name="files_sent">
-        <item quantity="other">%d files sent to your Mac</item>
+        <item quantity="other">已向 Mac 发送 %d 个文件</item>
     </plurals>
     <!-- Shown only for two files or more, some of which did not go. -->
-    <string name="files_sent_some" tools:ignore="PluralsCandidate">%1$d of %2$d files sent to your Mac</string>
-    <string name="files_not_sent">Not sent: %1$s</string>
+    <string name="files_sent_some" tools:ignore="PluralsCandidate">已向 Mac 发送 %1$d 个文件，共 %2$d 个</string>
+    <string name="files_not_sent">未发送：%1$s</string>
     <string name="file_declined">Mac 已拒绝</string>
     <string name="file_failed_send">发送失败</string>
     <string name="file_failed_receive">接收失败</string>
-    <string name="file_not_connected">Not connected to %1$s</string>
-    <string name="file_disabled">File transfer is off in Settings</string>
+    <string name="file_not_connected">未连接到 %1$s</string>
+    <string name="file_disabled">文件传输已在设置中关闭</string>
     <string name="file_none_queued">没有可发送的内容</string>
     <plurals name="file_queued">
-        <item quantity="other">Sending %d files to your Mac</item>
+        <item quantity="other">正在向 Mac 发送 %d 个文件</item>
     </plurals>
     <plurals name="file_waiting">
-        <item quantity="other">Waiting for %2$s · %1$d files</item>
+        <item quantity="other">正在等待 %2$s · %1$d 个文件</item>
     </plurals>
     <string name="file_opening">正在打开文件…</string>
     <string name="file_not_sent">未发送</string>
     <string name="file_waiting_note">连接后发送</string>
     <!-- "skipped" does not change with the count in English or Turkish. -->
-    <string name="file_dropped" tools:ignore="PluralsCandidate">Up to 50 files at a time; %1$d skipped</string>
-    <string name="file_unusable" tools:ignore="PluralsCandidate">%1$d skipped: over 4 GB or could not be opened</string>
+    <string name="file_dropped" tools:ignore="PluralsCandidate">每次最多发送 50 个文件，已跳过 %1$d 个</string>
+    <string name="file_unusable" tools:ignore="PluralsCandidate">已跳过 %1$d 个文件，文件超过 4 GB 或无法打开</string>
 
 
     <!-- notification settings screen -->
     <string name="notif_title">通知</string>
     <string name="notif_section_apps">应用</string>
     <string name="notif_section_which">选择要同步的通知</string>
-    <string name="notif_always_filtered">Ongoing notifications are not sent, except Live Activities.</string>
+    <string name="notif_always_filtered">持续显示的通知不会发送到 Mac，实时活动除外。</string>
     <string name="sync_silent">静默通知</string>
-    <string name="silent_note">Low priority, no sound or banner</string>
-    <string name="only_when_locked">Only while the phone is locked</string>
-    <string name="only_when_locked_note">Not sent while you use the phone</string>
+    <string name="silent_note">优先级低，无提示音或横幅</string>
+    <string name="only_when_locked">仅在手机锁屏时发送</string>
+    <string name="only_when_locked_note">使用手机时不发送通知</string>
 
     <!-- clipboard settings screen -->
     <string name="clip_title">剪贴板</string>
     <string name="clip_section_incoming">从 Mac 到手机</string>
     <string name="clip_section_outgoing">从手机到 Mac</string>
     <string name="clip_auto_paste">写入剪贴板</string>
-    <string name="clip_auto_paste_note">Text copied on the Mac lands here</string>
+    <string name="clip_auto_paste_note">将 Mac 上复制的文字写入手机剪贴板</string>
     <string name="clip_notify">显示通知</string>
-    <string name="clip_notify_note">Tap it to copy the text</string>
-    <string name="clip_sensitive">Never send sensitive content</string>
-    <string name="clip_sensitive_note">Passwords and one-time codes stay on the phone</string>
+    <string name="clip_notify_note">轻点通知即可复制文字</string>
+    <string name="clip_sensitive">不发送敏感内容</string>
+    <string name="clip_sensitive_note">密码和一次性验证码只保留在手机上</string>
     <string name="setup_accessibility_title">无障碍</string>
     <string name="copy_watcher_label">AndroMac</string>
-    <string name="copy_watcher_description">Lets AndroMac work without you opening it: what you copy reaches your Mac right away, and the Mac can ask for the clipboard. It only notices a tap on Copy or the Copied message, then reads the clipboard once. Screen content is never read.</string>
-    <string name="clip_auto_send">Send copies automatically</string>
-    <string name="clip_auto_send_on">On. Copies go to your Mac right away</string>
-    <string name="clip_auto_send_off">Off. Turn on AndroMac in Accessibility</string>
-    <string name="copy_watcher_stuck_title">Copies are not sent automatically</string>
-    <string name="copy_watcher_stuck_body">Android stopped AndroMac in Accessibility. Turn it off and on again there</string>
-    <string name="copy_watcher_gone_body">Android turned AndroMac off in Accessibility. Turn it on again there</string>
+    <string name="copy_watcher_description">无需打开 AndroMac，复制的内容就能立即发送到 Mac，Mac 也能请求读取剪贴板。AndroMac 仅在检测到你轻点“复制”或出现“已复制”提示时读取一次剪贴板，绝不读取屏幕内容。</string>
+    <string name="clip_auto_send">自动发送复制的内容</string>
+    <string name="clip_auto_send_on">已开启。复制的内容会立即发送到 Mac</string>
+    <string name="clip_auto_send_off">已关闭。请在“无障碍”中开启 AndroMac</string>
+    <string name="copy_watcher_stuck_title">复制的内容未自动发送</string>
+    <string name="copy_watcher_stuck_body">Android 已停止 AndroMac 的无障碍服务。请在“无障碍”中关闭后重新开启</string>
+    <string name="copy_watcher_gone_body">Android 已关闭 AndroMac 的无障碍服务。请在“无障碍”中重新开启</string>
     <string name="clip_send_now">发送剪贴板内容到 Mac</string>
-    <string name="clip_limitation">Also from the Quick Settings tile or Share → AndroMac.</string>
+    <string name="clip_limitation">也可通过快捷设置中的磁贴或“分享 → AndroMac”发送。</string>
 
     <!-- app filter -->
     <string name="apps_button">应用通知</string>
     <string name="apps_title">应用通知</string>
     <string name="apps_forget">重置列表</string>
-    <string name="apps_forget_confirm">The app list and your choice for each app are deleted. Apps come back to the list as they send new notifications.</string>
+    <string name="apps_forget_confirm">应用列表和每个应用的通知偏好都将被删除。当应用再次发送通知时，会重新出现在列表中。</string>
     <string name="apps_empty">暂无通知</string>
-    <string name="apps_empty_hint">With notification access on, each app appears here after its first notification</string>
+    <string name="apps_empty_hint">授予通知使用权后，各应用首次发送通知时就会出现在这里</string>
     <string name="apps_summary_empty">暂无应用</string>
     <string name="mode_off">无</string>
-    <string name="mode_off_detail">Its notifications stay on the phone</string>
+    <string name="mode_off_detail">该应用的通知仅保留在手机上</string>
     <string name="mode_title_only">仅应用名称</string>
-    <string name="mode_title_only_detail">The Mac shows that something came. What it says stays on the phone</string>
+    <string name="mode_title_only_detail">Mac 只提示收到新通知，具体内容仅在手机上显示</string>
     <string name="mode_full">全部内容</string>
-    <string name="mode_full_detail">Title, text, picture and buttons</string>
+    <string name="mode_full_detail">标题、正文、图片和按钮</string>
     <string name="apps_latest">最新通知</string>
     <string name="apps_all">所有应用</string>
 
     <plurals name="apps_hint">
-        <item quantity="other">%d apps have sent notifications. Tap one to choose what goes to the Mac.</item>
+        <item quantity="other">已有 %d 个应用发送过通知。轻点应用可选择同步到 Mac 的内容。</item>
     </plurals>
 
     <plurals name="apps_summary">
-        <item quantity="other">%1$d apps</item>
+        <item quantity="other">%1$d 个应用</item>
     </plurals>
-    <string name="apps_summary_limited" tools:ignore="PluralsCandidate">%1$d apps · %2$d limited</string>
+    <string name="apps_summary_limited" tools:ignore="PluralsCandidate">%1$d 个应用 · %2$d 个受限</string>
 
     <!-- pairing -->
     <string name="pairing_title">与 %1$s 配对？</string>
@@ -402,7 +402,7 @@
     <!-- service -->
     <string name="tile_clip">发送剪贴板内容到 Mac</string>
     <string name="tile_link">AndroMac 连接</string>
-    <string name="notif_listener_label">AndroMac notification mirror</string>
+    <string name="notif_listener_label">AndroMac 通知同步</string>
     <string name="version_footer">AndroMac %1$s</string>
 
     <!-- foreground service notification -->
@@ -418,11 +418,11 @@
     <!-- clipboard bridge -->
     <string name="clip_incoming_title">Mac 剪贴板</string>
     <string name="clip_paste_action">复制到剪贴板</string>
-    <string name="clip_request_title">Your Mac asked for the clipboard</string>
-    <string name="clip_request_body">Android only lets AndroMac read the clipboard while it is on screen. Tap to send it.</string>
+    <string name="clip_request_title">Mac 请求读取剪贴板</string>
+    <string name="clip_request_body">Android 仅允许 AndroMac 在屏幕上显示时读取剪贴板。轻点即可发送。</string>
     <string name="clip_request_action">发送剪贴板内容</string>
-    <string name="test_notification_title">AndroMac test</string>
-    <string name="test_notification_body">If this reaches your Mac, notification mirroring works.</string>
+    <string name="test_notification_title">AndroMac 测试通知</string>
+    <string name="test_notification_body">如果 Mac 收到了这条通知，说明通知同步正常。</string>
     <string name="channel_mirror">屏幕镜像</string>
     <string name="mirror_debugging_title">Turn on Wireless debugging</string>
     <string name="mirror_debugging_body">Your Mac needs it to show this screen. Tap to open the switch.</string>
@@ -439,11 +439,11 @@
     <string name="screen_setup_after">The screen then opens on the Mac by itself. If you do not use it for a week, the phone asks for the code again.</string>
     <string name="screen_setup_samsung">Is the switch gray? Turn off Auto Blocker in Settings → Security and privacy while you do this.</string>
     <string name="clip_sent">已发送到 Mac</string>
-    <string name="clip_sent_from_clipboard">Clipboard sent to your Mac</string>
-    <string name="clip_pasted">Copied to the clipboard</string>
-    <string name="clip_off">Clipboard sync is off. You can turn it on in Settings → Clipboard</string>
+    <string name="clip_sent_from_clipboard">剪贴板内容已发送到 Mac</string>
+    <string name="clip_pasted">已复制到剪贴板</string>
+    <string name="clip_off">剪贴板同步已关闭。可在“设置 → 剪贴板”中开启</string>
     <string name="clip_offline">Mac 未连接</string>
-    <string name="clip_sensitive_blocked">Sensitive content not sent. You can allow it in Settings → Clipboard</string>
+    <string name="clip_sensitive_blocked">敏感内容未发送。可在“设置 → 剪贴板”中允许发送</string>
     <string name="tile_sub_ready">发送到 Mac</string>
 
     <!-- main screen details -->
@@ -451,7 +451,7 @@
     <string name="key_changed_review">查看</string>
     <string name="clip_summary_auto">已自动复制</string>
     <string name="clip_summary_notify_only">仅通知</string>
-    <string name="clip_summary_sensitive">sensitive content not sent</string>
+    <string name="clip_summary_sensitive">未发送敏感内容</string>
 
     <!-- help screen diagnostics -->
     <string name="diag_ip">手机 IP 地址</string>
@@ -491,15 +491,15 @@
     <string name="history_title">剪贴板历史记录</string>
     <string name="history_settings">剪贴板设置</string>
     <string name="history_empty">剪贴板暂无内容</string>
-    <string name="history_empty_hint">Text copied on the Mac or sent from this phone appears here</string>
+    <string name="history_empty_hint">在 Mac 上复制或从这台手机发送的文字会显示在这里</string>
     <string name="history_send">发送到 Mac</string>
-    <string name="history_clear_confirm">Clear clipboard history?</string>
+    <string name="history_clear_confirm">清除剪贴板历史记录？</string>
     <string name="history_clear">清除</string>
     <string name="history_copy">复制</string>
     <string name="history_open_link">打开链接</string>
     <string name="recent_all">全部显示</string>
-    <string name="history_from_mac">From Mac · %1$s</string>
-    <string name="history_to_mac">To Mac · %1$s</string>
+    <string name="history_from_mac">来自 Mac · %1$s</string>
+    <string name="history_to_mac">发往 Mac · %1$s</string>
     <!-- A time under a minute ago; the platform would say "0 minutes ago". -->
     <string name="just_now">刚刚</string>
     <string name="clip_nothing_to_send">没有新内容可发送</string>
@@ -512,7 +512,7 @@
     <string name="bt_pair_text">Tap to pair for calls on your Mac</string>
     <string name="share_text_title">复制到 Mac？</string>
     <plurals name="share_files_title">
-        <item quantity="other">Send %d files to your Mac?</item>
+        <item quantity="other">将 %d 个文件发送到 Mac？</item>
     </plurals>
 
     <!-- redesign -->
