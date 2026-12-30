@@ -89,7 +89,7 @@
 "This Mac: %@" = "Bu Mac: %@";
 "Traffic" = "Trafik";
 "unknown" = "bilinmiyor";
-"Up to date · checked %@" = "Güncel · %@ denetlendi";
+"No updates available · checked %@" = "Güncelleme yok · %@ denetlendi";
 "Uptime" = "Çalışma süresi";
 "Waiting for phone" = "Telefon bekleniyor";
 "Your phone’s battery is low" = "Telefonun pili azaldı";
@@ -350,7 +350,7 @@
 /* macOS settings */
 "Applies after restarting AndroMac." = "AndroMac yeniden açıldığında geçerli olur.";
 "Phones" = "Telefonlar";
-"New after every change, and may have bugs. Connected phones switch too." = "Her değişiklikten sonra çıkar, hata içerebilir. Bağlı telefonlar da geçer.";
+"Include prereleases, which may have bugs. Connected phones switch too." = "Hata içerebilecek ön sürümleri de denetle. Bağlı telefonlar da geçer.";
 
 "Show more" = "Daha fazla";
 
@@ -410,7 +410,7 @@
 "Ringtone" = "Zil sesi";
 
 "Sound Settings…" = "Ses Ayarları…";
-"Automatic updates" = "Otomatik güncellemeler";
+"Automatic updates · %@" = "Otomatik güncellemeler · %@";
 "End-to-end encrypted" = "Uçtan uca şifreli";
 "Install" = "Kur";
 "Installation failed. Check for updates and try again." = "Kurulum başarısız oldu. Güncellemeleri denetleyip yeniden dene.";

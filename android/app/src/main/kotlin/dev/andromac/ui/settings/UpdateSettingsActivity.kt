@@ -132,7 +132,7 @@ class UpdateSettingsActivity : ComponentActivity() {
                         }
                     }
                 }
-                item { SectionHeader(stringResource(R.string.update_section_check)) }
+                item { SectionHeader(stringResource(R.string.update_section_check, UpdateCheck.UPDATE_REPO)) }
                 item {
                     GroupCard {
                         item {

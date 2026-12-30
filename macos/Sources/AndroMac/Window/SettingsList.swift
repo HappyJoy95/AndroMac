@@ -804,7 +804,7 @@ private struct UpdateSettings: View {
             }
             Toggle(isOn: $updateBeta) {
                 SettingLabel(symbol: "flask", title: String(localized: "Beta versions"),
-                             detail: String(localized: "New after every change, and may have bugs. Connected phones switch too."))
+                             detail: String(localized: "Include prereleases, which may have bugs. Connected phones switch too."))
             }
             .onChange(of: updateBeta) { _, v in
                 // Already stored: the phone moved its switch and this one followed.
@@ -816,7 +816,7 @@ private struct UpdateSettings: View {
             }
             .onReceive(updates.$followedChannel) { _ in updateBeta = Store.shared.updateBeta }
         } header: {
-            Text("Automatic updates")
+            Text("Automatic updates · \(Release.updateRepo)")
         }
     }
 
@@ -846,7 +846,7 @@ private struct UpdateSettings: View {
         if let release = updates.available {
             return String(localized: "\(release.displayName) available · checked \(ago)")
         }
-        return String(localized: "Up to date · checked \(ago)")
+        return String(localized: "No updates available · checked \(ago)")
     }
 }
 #else

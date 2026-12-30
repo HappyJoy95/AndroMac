@@ -209,7 +209,7 @@
 
     <!-- Updates screen -->
     <string name="update_title">更新</string>
-    <string name="update_section_check">自动更新</string>
+    <string name="update_section_check">自动更新 · %1$s</string>
     <string name="update_check">检查更新</string>
     <string name="update_check_now">立即检查</string>
     <string name="update_daily">每天</string>
@@ -219,7 +219,7 @@
     <string name="update_on_play">轻点前往 Google Play 更新</string>
     <string name="update_status_never">从未检查</string>
     <string name="update_status_checking">正在检查…</string>
-    <string name="update_status_uptodate">已是最新版本 · 上次检查：%1$s</string>
+    <string name="update_status_uptodate">暂无可用更新 · 上次检查：%1$s</string>
     <string name="update_status_available">可更新至 %1$s · 上次检查：%2$s</string>
     <string name="update_status_busy">当前网络向 GitHub 发送的请求过多。请一小时后重试。</string>
     <string name="update_status_error">无法连接 GitHub，请检查网络。</string>
@@ -239,7 +239,7 @@
     <string name="update_ready">离开应用后自动安装</string>
     <string name="update_auto_ask">首次使用时会请求安装应用的权限</string>
     <string name="update_beta">测试版</string>
-    <string name="update_beta_hint">每次更改都会生成新的测试版，可能存在问题。已连接的 Mac 也会切换到测试版</string>
+    <string name="update_beta_hint">同时检查预发布版，可能存在问题。已连接的 Mac 也会切换到测试版</string>
     <string name="update_done">AndroMac 已更新至 %1$s</string>
     <string name="update_confirm">可以安装</string>
     <string name="update_download_install">下载并安装</string>

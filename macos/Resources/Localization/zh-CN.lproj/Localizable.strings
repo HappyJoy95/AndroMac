@@ -103,7 +103,7 @@
 "Audio source" = "音频来源";
 "Auto" = "自动";
 "Automatic" = "自动";
-"Automatic updates" = "自动更新";
+"Automatic updates · %@" = "自动更新 · %@";
 "Away from home" = "外网连接";
 "Back" = "返回";
 "Balanced" = "均衡";
@@ -303,6 +303,7 @@
 "in %lld min" = "%lld 分钟后";
 "In Tailscale’s settings on this Mac, “Allow incoming connections” must be on. It is on by default." = "请确保这台 Mac 的 Tailscale 设置中已开启“Allow incoming connections”（允许传入连接）。此选项默认开启。";
 "in use" = "使用中";
+"Include prereleases, which may have bugs. Connected phones switch too." = "同时检查预发布版，可能存在问题。已连接的手机也会切换到测试版。";
 "Incoming" = "呼入";
 "Incoming call" = "来电";
 "Incoming file" = "传入文件";
@@ -394,7 +395,6 @@
 "Never" = "从不";
 "Never checked" = "从未检查";
 "Never send sensitive content" = "不发送敏感内容";
-"New after every change, and may have bugs. Connected phones switch too." = "每次更改都会生成新版本，可能存在问题。已连接的手机也会切换到测试版。";
 "New message" = "新短信";
 "New notifications" = "新通知";
 "Next" = "下一首";
@@ -421,6 +421,7 @@
 "No service" = "无服务";
 "No SMS access on the phone" = "手机未授予短信访问权限";
 "No sound" = "无声音";
+"No updates available · checked %@" = "暂无可用更新 · 上次检查：%@";
 "not charging" = "未充电";
 "Not connected" = "未连接";
 "Not connected for calls" = "尚未连接通话功能";
@@ -821,7 +822,6 @@
 "Unmute microphone" = "取消麦克风静音";
 "Up to %lld px on the long edge" = "长边最多 %lld 像素";
 "Up to 50 files, 4 GB each." = "最多 50 个文件，每个不超过 4 GB。";
-"Up to date · checked %@" = "已是最新版本 · 上次检查：%@";
 "Update" = "更新";
 "Update AndroMac on the phone" = "更新手机上的 AndroMac";
 "Update AndroMac on the phone to open its apps here." = "请更新手机上的 AndroMac，更新后即可在这里打开手机应用。";

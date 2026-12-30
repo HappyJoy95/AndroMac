@@ -104,7 +104,7 @@
 "Audio source" = "Audio source";
 "Auto" = "Auto";
 "Automatic" = "Automatic";
-"Automatic updates" = "Automatic updates";
+"Automatic updates · %@" = "Automatic updates · %@";
 "Away from home" = "Away from home";
 "Back" = "Back";
 "Balanced" = "Balanced";
@@ -304,6 +304,7 @@
 "in %lld min" = "in %lld min";
 "In Tailscale’s settings on this Mac, “Allow incoming connections” must be on. It is on by default." = "In Tailscale’s settings on this Mac, “Allow incoming connections” must be on. It is on by default.";
 "in use" = "in use";
+"Include prereleases, which may have bugs. Connected phones switch too." = "Include prereleases, which may have bugs. Connected phones switch too.";
 "Incoming" = "Incoming";
 "Incoming call" = "Incoming call";
 "Incoming file" = "Incoming file";
@@ -395,7 +396,6 @@
 "Never" = "Never";
 "Never checked" = "Never checked";
 "Never send sensitive content" = "Never send sensitive content";
-"New after every change, and may have bugs. Connected phones switch too." = "New after every change, and may have bugs. Connected phones switch too.";
 "New message" = "New message";
 "New notifications" = "New notifications";
 "Next" = "Next";
@@ -422,6 +422,7 @@
 "No service" = "No service";
 "No SMS access on the phone" = "No SMS access on the phone";
 "No sound" = "No sound";
+"No updates available · checked %@" = "No updates available · checked %@";
 "not charging" = "not charging";
 "Not connected" = "Not connected";
 "Not connected for calls" = "Not connected for calls";
@@ -822,7 +823,6 @@
 "Unmute microphone" = "Unmute microphone";
 "Up to %lld px on the long edge" = "Up to %lld px on the long edge";
 "Up to 50 files, 4 GB each." = "Up to 50 files, 4 GB each.";
-"Up to date · checked %@" = "Up to date · checked %@";
 "Update" = "Update";
 "Update AndroMac on the phone" = "Update AndroMac on the phone";
 "Update AndroMac on the phone to open its apps here." = "Update AndroMac on the phone to open its apps here.";

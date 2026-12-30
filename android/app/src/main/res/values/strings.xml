@@ -216,7 +216,7 @@
 
     <!-- Updates screen -->
     <string name="update_title">Updates</string>
-    <string name="update_section_check">Automatic updates</string>
+    <string name="update_section_check">Automatic updates · %1$s</string>
     <string name="update_check">Check for updates</string>
     <string name="update_check_now">Check now</string>
     <string name="update_daily">Every day</string>
@@ -226,7 +226,7 @@
     <string name="update_on_play">Tap to update on Google Play</string>
     <string name="update_status_never">Never checked</string>
     <string name="update_status_checking">Checking…</string>
-    <string name="update_status_uptodate">Up to date · checked %1$s</string>
+    <string name="update_status_uptodate">No updates available · checked %1$s</string>
     <string name="update_status_available">%1$s available · checked %2$s</string>
     <string name="update_status_busy">Too many requests to GitHub from this network. Try again in an hour.</string>
     <string name="update_status_error">Could not reach GitHub. Check the connection.</string>
@@ -247,7 +247,7 @@
     <string name="update_ready">Installs once you leave the app</string>
     <string name="update_auto_ask">Asks once for permission to install apps</string>
     <string name="update_beta">Beta versions</string>
-    <string name="update_beta_hint">Test builds, new after every change. A connected Mac switches too</string>
+    <string name="update_beta_hint">Include prereleases, which may have bugs. A connected Mac switches too</string>
     <string name="update_done">AndroMac was updated to %1$s</string>
     <string name="update_confirm">Ready to install</string>
     <string name="update_download_install">Download and install</string>
