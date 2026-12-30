@@ -43,7 +43,7 @@ edits = {
         ('path: "AndroMac"', 'path: "AndroMac-zhtrial"'),
         ('Support/AndroMac"', 'Support/AndroMac-zhtrial"'),
         ('(computerName ?? "Mac")', '"Mac 中文测试"'),
-        # 测试包不能被上游正式安装包自动替换。
+        # 测试副本默认关闭检查与自动安装，保留用户在设置中作出的选择。
         ('flag("updateCheck", default: true)', 'flag("updateCheck", default: false)'),
         ('flag("updateAutoInstall", default: true)', 'flag("updateAutoInstall", default: false)'),
     ],
@@ -64,8 +64,6 @@ edits = {
     app / "App/SingleInstance.swift": [("dev.andromac.show", "dev.andromac.zhtrial.show")],
     app / "Updates/UpdateCheck.swift": [
         ("dev.andromac.update-check", "dev.andromac.zhtrial.update-check"),
-        # 诊断保留提交号。测试版的自编号与上游流水线编号不可直接比较。
-        ("build: currentBuild, commit: currentCommit", "build: currentBuild, commit: nil"),
     ],
     app / "Updates/Updater.swift": [("AndroMac-update.log", "AndroMac-zhtrial-update.log")],
     mac / "ShareExtension/ShareViewController.swift": [('dev.andromac"', 'dev.andromac.zhtrial"')],

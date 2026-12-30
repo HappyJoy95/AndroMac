@@ -9,7 +9,7 @@ import Testing
 
 struct ReleaseTests {
 
-    private let url = URL(string: "https://github.com/anilmetin0/AndroMac/releases/tag/v1.0.0")!
+    private let url = URL(string: "https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.0")!
     private let v100 = AppVersion(1, 0, 0)
 
     /// The QR codes encode this and nothing else, so it has to stay on the project's own site.
@@ -20,8 +20,8 @@ struct ReleaseTests {
     /// The repository's own releases page: the same rule `parse` enforces for links that arrive over
     /// the network.
     @Test func latestURLPointsAtThisRepositoryOnly() {
-        #expect(Release.latestURL.absoluteString == "https://github.com/anilmetin0/AndroMac/releases/latest")
-        #expect(Release.latestURL.absoluteString.hasPrefix("https://github.com/\(Release.repo)/"))
+        #expect(Release.latestURL.absoluteString == "https://github.com/HappyJoy95/AndroMac/releases/latest")
+        #expect(Release.latestURL.absoluteString.hasPrefix("https://github.com/\(Release.updateRepo)/"))
     }
 
     /// The updater compiles this at runtime; a typo would make every signed copy refuse every release.
@@ -104,10 +104,10 @@ struct ReleaseTests {
         let json = Data("""
         [{"tag_name":"beta-213-fd7d47a","name":"AndroMac 1.0.0 beta 213 (fd7d47a)","prerelease":true,\
         "target_commitish":"fd7d47a0000000000000000000000000000000000",\
-        "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/beta-213-fd7d47a",\
+        "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/beta-213-fd7d47a",\
         "body":"## What's new\\n\\n<sub>Build 213 · commit fd7d47a</sub>",\
         "assets":[{"name":"AndroMac-beta-213-macOS-arm64.dmg","size":5,\
-         "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/beta-213-fd7d47a/AndroMac-beta-213-macOS-arm64.dmg"}]},\
+         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/beta-213-fd7d47a/AndroMac-beta-213-macOS-arm64.dmg"}]},\
         {"tag_name":"v1.0.0","name":"AndroMac 1.0.0","html_url":"https://github.com/someone-else/x"}]
         """.utf8)
         let list = Release.parseList(json)
@@ -124,10 +124,10 @@ struct ReleaseTests {
         let json = Data("""
         [{"tag_name":"beta-20260925-0964ea0","name":"AndroMac Beta · 25 Sep 2026","prerelease":true,\
         "target_commitish":"0964ea00000000000000000000000000000000000",\
-        "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/beta-20260925-0964ea0",\
+        "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/beta-20260925-0964ea0",\
         "body":"### New\\n\\n- A change\\n\\n<sub>On a Mac, take the DMG.</sub> <!-- Build 67 · commit 0964ea0 · version 1.2.0 -->",\
         "assets":[{"name":"AndroMac-beta-67-macOS-arm64.dmg","size":5,\
-         "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/beta-20260925-0964ea0/AndroMac-beta-67-macOS-arm64.dmg"}]}]
+         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/beta-20260925-0964ea0/AndroMac-beta-67-macOS-arm64.dmg"}]}]
         """.utf8)
         let r = try #require(Release.parseList(json).first)
         #expect(r.version == AppVersion(1, 2, 0))
@@ -226,7 +226,7 @@ struct ReleaseTests {
     @Test func parsesTagForVersionAndNameForCommit() throws {
         let json = Data("""
         {"tag_name":"v1.0.0","name":"AndroMac 1.0.0 (fd7d47a)",\
-        "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/v1.0.0"}
+        "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.0"}
         """.utf8)
         let r = try #require(Release.parse(json))
         #expect(r.version == v100)
@@ -238,7 +238,7 @@ struct ReleaseTests {
     @Test func tagTargetBeatsTheTitle() throws {
         let json = Data("""
         {"tag_name":"v1.0.0","name":"AndroMac 1.0.0","target_commitish":"E355642A1B2C3D4E5F60718293A4B5C6D7E8F901",\
-        "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/v1.0.0"}
+        "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.0"}
         """.utf8)
         let r = try #require(Release.parse(json))
         #expect(r.commit == "e355642")
@@ -250,7 +250,7 @@ struct ReleaseTests {
     @Test func nameWithoutParenthesesHasNoCommit() throws {
         let json = Data("""
         {"tag_name":"v1.0.0","name":"AndroMac 1.0.0",\
-        "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/v1.0.0"}
+        "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.0"}
         """.utf8)
         let r = try #require(Release.parse(json))
         #expect(r.commit == nil)
@@ -270,14 +270,14 @@ struct ReleaseTests {
     @Test func parsesTheAssetsTheUpdaterNeeds() throws {
         let json = Data("""
         {"tag_name":"v1.0.0","name":"AndroMac 1.0.0 (fd7d47a)",\
-        "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/v1.0.0",\
+        "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.0",\
         "assets":[\
         {"name":"AndroMac-1.0.0-macOS-arm64.dmg","size":1234,\
-         "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/v1.0.0/AndroMac-1.0.0-macOS-arm64.dmg"},\
+         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.0/AndroMac-1.0.0-macOS-arm64.dmg"},\
         {"name":"AndroMac-1.0.0-android.apk","size":99,\
-         "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/v1.0.0/AndroMac-1.0.0-android.apk"},\
+         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.0/AndroMac-1.0.0-android.apk"},\
         {"name":"SHA256SUMS.txt","size":12,\
-         "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/v1.0.0/SHA256SUMS.txt"}]}
+         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.0/SHA256SUMS.txt"}]}
         """.utf8)
         let r = try #require(Release.parse(json))
         #expect(r.assets.count == 3)
@@ -291,12 +291,12 @@ struct ReleaseTests {
     @Test func assetsFromElsewhereAreDropped() throws {
         let json = Data("""
         {"tag_name":"v1.0.0","name":"AndroMac 1.0.0 (fd7d47a)",\
-        "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/v1.0.0",\
+        "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.0",\
         "assets":[\
         {"name":"AndroMac-1.0.0-macOS-arm64.dmg",\
          "browser_download_url":"https://example.com/AndroMac-1.0.0-macOS-arm64.dmg"},\
         {"name":"../escape-macOS-arm64.dmg",\
-         "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/v1.0.0/x.dmg"}]}
+         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.0/x.dmg"}]}
         """.utf8)
         let r = try #require(Release.parse(json))
         #expect(r.assets.isEmpty)
@@ -321,8 +321,24 @@ struct ReleaseTests {
     /// Responses saved from api.github.com on 2026-09-24 (`releases/latest`, `releases?per_page=10`)
     /// and the v1.1.0 `SHA256SUMS.txt`, whose hashes match the published DMG and APK.
     private func fixture(_ name: String) throws -> Data {
-        try Data(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("../Fixtures/github/\(name)"))
+        // Preserve the original responses on disk. Only the release URLs move to the fork.
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("../Fixtures/github/\(name)")
+        let text = try String(contentsOf: url, encoding: .utf8)
+        return Data(text.replacingOccurrences(of: "https://github.com/anilmetin0/AndroMac/releases/",
+                                               with: "https://github.com/HappyJoy95/AndroMac/releases/").utf8)
+    }
+
+    @Test func rejectsUpstreamReleasesAndIgnoresTheirAssets() throws {
+        let upstream = Data(#"{"tag_name":"v9.0.0","html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/v9.0.0"}"#.utf8)
+        #expect(Release.parse(upstream) == nil)
+        let mixed = Data("""
+        {"tag_name":"v9.0.0","html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v9.0.0",
+         "assets":[{"name":"SHA256SUMS.txt","browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/v9.0.0/SHA256SUMS.txt"}]}
+        """.utf8)
+        let release = try #require(Release.parse(mixed))
+        #expect(release.assets.isEmpty)
+        #expect(Release.newestBuild(Release.parseList(Data("[]".utf8))) == nil)
     }
 
     @Test func realLatestReleaseHasWhatTheUpdaterNeeds() throws {
@@ -333,7 +349,7 @@ struct ReleaseTests {
         #expect(!r.prerelease)
         let image = try #require(r.macImage)
         #expect(image.name == "AndroMac-1.1.0-macOS-arm64.dmg")
-        #expect(image.url.absoluteString == "https://github.com/anilmetin0/AndroMac/releases/download/v1.1.0/AndroMac-1.1.0-macOS-arm64.dmg")
+        #expect(image.url.absoluteString == "https://github.com/HappyJoy95/AndroMac/releases/download/v1.1.0/AndroMac-1.1.0-macOS-arm64.dmg")
         #expect(r.checksums?.name == "SHA256SUMS.txt")
         let sums = try #require(String(data: try fixture("SHA256SUMS-v1.1.0.txt"), encoding: .utf8))
         #expect(Release.checksum(for: image.name, in: sums) == "587c9b1e49ebd95f6d144140c4cc82db07be1ee7d3e3604da192c49cfda41d76")

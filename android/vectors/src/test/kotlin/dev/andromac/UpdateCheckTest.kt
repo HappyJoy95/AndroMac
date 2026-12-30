@@ -17,10 +17,10 @@ import kotlin.test.assertTrue
 class UpdateCheckTest {
 
     private val latest = """{"tag_name":"v1.0.1","name":"AndroMac 1.0.1 (fd7d47a)",
-        "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/v1.0.1","prerelease":false}"""
+        "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.1","prerelease":false}"""
 
     private val v101 = Version(1, 0, 1)
-    private val url = "https://github.com/anilmetin0/AndroMac/releases/tag/v1.0.1"
+    private val url = "https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.1"
 
     @Test
     fun parsesVersionAndCommit() {
@@ -61,7 +61,7 @@ class UpdateCheckTest {
 
     @Test
     fun refusesALinkOutsideTheRepository() {
-        val foreign = latest.replace("github.com/anilmetin0/AndroMac", "example.com/x")
+        val foreign = latest.replace("github.com/HappyJoy95/AndroMac", "example.com/x")
         assertNull(UpdateCheck.parse(foreign))
     }
 
@@ -124,16 +124,16 @@ class UpdateCheckTest {
         assertEquals("1.0.1 (fd7d47a)", UpdateCheck.newest(v101, 39, "abc1234", false, fetch)?.label)
         assertNull(UpdateCheck.newest(v101, 40, "fd7d47a", false, fetch))
         assertNull(UpdateCheck.newest(Version(1, 0, 2), 1, "abc1234", false, fetch))
-        assertEquals(listOf("https://api.github.com/repos/anilmetin0/AndroMac/releases/latest"), urls.distinct())
+        assertEquals(listOf("https://api.github.com/repos/HappyJoy95/AndroMac/releases/latest"), urls.distinct())
     }
 
     @Test
     fun aBetaTakesItsVersionFromTheHiddenLine() {
         val beta = """{"tag_name":"beta-20260925-0964ea0","name":"AndroMac Beta · 25 Sep 2026","target_commitish":"0964ea00000000000000000000000000000000000",
-            "prerelease":true,"html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/beta-20260925-0964ea0",
+            "prerelease":true,"html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/beta-20260925-0964ea0",
             "body":"### New\n\n- A change\n\n<sub>On a Mac, take the DMG.</sub> <!-- Build 67 · commit 0964ea0 · version 1.2.0 -->",
             "assets":[{"name":"AndroMac-beta-67-android.apk","size":1,
-              "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/beta-20260925-0964ea0/AndroMac-beta-67-android.apk"}]}"""
+              "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/beta-20260925-0964ea0/AndroMac-beta-67-android.apk"}]}"""
         val r = UpdateCheck.parseList("[$beta]").single()
         assertEquals(Version(1, 2, 0), r.version)
         assertEquals(67, r.build)
@@ -145,9 +145,9 @@ class UpdateCheckTest {
     @Test
     fun betaFetchesTheListAndTakesTheHighestBuild() {
         val beta = """{"tag_name":"beta-41-abc1234","name":"AndroMac 1.0.1 beta 41 (abc1234)","prerelease":true,
-            "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/beta-41-abc1234",
+            "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/beta-41-abc1234",
             "assets":[{"name":"AndroMac-beta-41-android.apk","size":1,
-              "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/beta-41-abc1234/AndroMac-beta-41-android.apk"}]}"""
+              "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/beta-41-abc1234/AndroMac-beta-41-android.apk"}]}"""
         val urls = mutableListOf<String>()
         val fetch = UpdateCheck.Fetch { u -> urls += u; "[$withFooter,$beta]" }
         val r = UpdateCheck.newest(v101, 40, "fd7d47a", true, fetch)
@@ -156,7 +156,7 @@ class UpdateCheckTest {
         assertEquals("beta 41 (abc1234)", r.label)
         assertEquals("AndroMac-beta-41-android.apk", r.apk?.name)
         assertNull(UpdateCheck.newest(v101, 41, "abc1234", true, fetch))
-        assertEquals(listOf("https://api.github.com/repos/anilmetin0/AndroMac/releases?per_page=10"), urls.distinct())
+        assertEquals(listOf("https://api.github.com/repos/HappyJoy95/AndroMac/releases?per_page=10"), urls.distinct())
     }
 
     @Test
@@ -228,12 +228,12 @@ class UpdateCheckTest {
     fun parsesTheAssetsTheUpdaterNeeds() {
         val json = """
             {"tag_name":"v1.0.1","name":"AndroMac 1.0.1 (fd7d47a)",
-             "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/v1.0.1",
+             "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.1",
              "assets":[
                {"name":"AndroMac-1.0.1-android.apk","size":4242,
-                "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/v1.0.1/AndroMac-1.0.1-android.apk"},
+                "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.1/AndroMac-1.0.1-android.apk"},
                {"name":"SHA256SUMS.txt","size":120,
-                "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/v1.0.1/SHA256SUMS.txt"}]}
+                "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.1/SHA256SUMS.txt"}]}
         """.trimIndent()
         val release = UpdateCheck.parse(json)!!
         assertEquals(2, release.assets.size)
@@ -247,12 +247,12 @@ class UpdateCheckTest {
     fun assetsFromElsewhereAreDropped() {
         val json = """
             {"tag_name":"v1.0.1","name":"AndroMac 1.0.1 (fd7d47a)",
-             "html_url":"https://github.com/anilmetin0/AndroMac/releases/tag/v1.0.1",
+             "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.1",
              "assets":[
                {"name":"AndroMac-1.0.1.apk",
                 "browser_download_url":"https://example.com/AndroMac-1.0.1.apk"},
                {"name":"../escape.apk",
-                "browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/v1.0.1/x.apk"}]}
+                "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.1/x.apk"}]}
         """.trimIndent()
         val release = UpdateCheck.parse(json)!!
         assertTrue(release.assets.isEmpty())
@@ -266,6 +266,27 @@ class UpdateCheckTest {
      * and the v1.1.0 `SHA256SUMS.txt`, whose hashes match the published APK and DMG.
      */
     private fun fixture(name: String) = javaClass.getResource("/github/$name")!!.readText()
+        // Keep the saved upstream responses intact. Only the release URLs move to the fork.
+        .replace("https://github.com/anilmetin0/AndroMac/releases/", "https://github.com/HappyJoy95/AndroMac/releases/")
+
+    @Test
+    fun rejectsUpstreamReleasesAndIgnoresTheirAssets() {
+        assertNull(UpdateCheck.parse(latest.replace("HappyJoy95", "anilmetin0")))
+        val upstreamAsset = """{"name":"SHA256SUMS.txt","browser_download_url":"https://github.com/anilmetin0/AndroMac/releases/download/v1.0.1/SHA256SUMS.txt"}"""
+        val mixed = latest.dropLast(1) + ""","assets":[$upstreamAsset]}"""
+        assertTrue(UpdateCheck.parse(mixed)!!.assets.isEmpty())
+    }
+
+    @Test
+    fun emptyForkHasNoFallbackToUpstream() {
+        val urls = mutableListOf<String>()
+        val fetch = UpdateCheck.Fetch { url -> urls += url; if (url.endsWith("/latest")) null else "[]" }
+        for (beta in listOf(false, true)) assertNull(UpdateCheck.newest(v101, 4, "abc1234", beta, fetch))
+        assertEquals(listOf(
+            "https://api.github.com/repos/HappyJoy95/AndroMac/releases/latest",
+            "https://api.github.com/repos/HappyJoy95/AndroMac/releases?per_page=10",
+        ), urls)
+    }
 
     @Test
     fun realLatestReleaseHasWhatTheUpdaterNeeds() {
@@ -275,7 +296,7 @@ class UpdateCheckTest {
         assertEquals("e105e58", r.commit)
         assertFalse(r.prerelease)
         assertEquals("AndroMac-1.1.0-android.apk", r.apk?.name)
-        assertEquals("https://github.com/anilmetin0/AndroMac/releases/download/v1.1.0/AndroMac-1.1.0-android.apk", r.apk?.url)
+        assertEquals("https://github.com/HappyJoy95/AndroMac/releases/download/v1.1.0/AndroMac-1.1.0-android.apk", r.apk?.url)
         assertEquals(288_062L, r.apk?.size)
         assertEquals("SHA256SUMS.txt", r.checksums?.name)
         assertEquals(

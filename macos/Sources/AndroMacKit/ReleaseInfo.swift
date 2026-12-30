@@ -88,7 +88,10 @@ public struct Release: Equatable, Sendable {
         return version.description
     }
 
+    // Upstream documentation and attribution stay separate from the fork's update feed.
     public static let repo = "anilmetin0/AndroMac"
+    public static let updateRepo = "HappyJoy95/AndroMac"
+    public static let releasesURL = "https://github.com/\(updateRepo)/releases/"
 
     /// What a published build is signed with: the "AndroMac Self-Signed" certificate (build.yml),
     /// pinned by its SHA-1, or a Developer ID Application certificate of the project's own team.
@@ -105,7 +108,7 @@ public struct Release: Equatable, Sendable {
     public static let phoneAppURL = URL(string: "https://andromac.dev/apk/")!
 
     /// The page that always points at the current stable build, whatever the version is.
-    public static let latestURL = URL(string: "https://github.com/\(repo)/releases/latest")!
+    public static let latestURL = URL(string: releasesURL + "latest")!
     public static let ideaURL = URL(string: "https://github.com/\(repo)/issues/new?template=feature_request.yml")!
     /// The site's page and the changelog in the app's language, or in English when that language has none.
     /// One that gets a page or a CHANGELOG.<code>.md is added here.
@@ -115,7 +118,7 @@ public struct Release: Equatable, Sendable {
     public static let repositoryURL = URL(string: "https://github.com/\(repo)")!
     public static func changelogURL(language: String) -> URL {
         if language == "zh-CN" {
-            return URL(string: "https://github.com/HappyJoy95/AndroMac/blob/zh-hans/CHANGELOG.zh-CN.md")!
+            return URL(string: "https://github.com/\(updateRepo)/blob/zh-hans/CHANGELOG.zh-CN.md")!
         }
         return repositoryURL.appending(path: "blob/main/CHANGELOG\(["tr"].contains(language) ? ".\(language)" : "").md")
     }
@@ -137,7 +140,7 @@ public struct Release: Equatable, Sendable {
 
     private static func parse(object o: [String: Any]) -> Release? {
         // The link is opened in the browser: only ever a page of this repository, whatever the response says.
-        guard let link = o["html_url"] as? String, link.hasPrefix("https://github.com/\(repo)/"),
+        guard let link = o["html_url"] as? String, link.hasPrefix(releasesURL + "tag/"),
               let url = URL(string: link) else { return nil }
         let name = o["name"] as? String ?? ""
         let tag = o["tag_name"] as? String ?? ""
@@ -159,7 +162,7 @@ public struct Release: Equatable, Sendable {
         (object["assets"] as? [[String: Any]] ?? []).compactMap { raw in
             guard let name = raw["name"] as? String, !name.isEmpty, !name.contains("/"),
                   let link = raw["browser_download_url"] as? String,
-                  link.hasPrefix("https://github.com/\(repo)/releases/download/"),
+                  link.hasPrefix(releasesURL + "download/"),
                   let url = URL(string: link) else { return nil }
             return Asset(name: name, url: url, size: raw["size"] as? Int ?? 0)
         }

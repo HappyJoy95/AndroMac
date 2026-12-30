@@ -248,9 +248,9 @@ final class UpdateCheck: ObservableObject {
     nonisolated static func newest(beta: Bool) async throws -> Release? {
         let release: Release?
         if beta {
-            release = try await api("\(Release.repo)/releases?per_page=10").flatMap { Release.newestBuild(Release.parseList($0)) }
+            release = try await api("\(Release.updateRepo)/releases?per_page=10").flatMap { Release.newestBuild(Release.parseList($0)) }
         } else {
-            release = try await api("\(Release.repo)/releases/latest").flatMap(Release.parse)
+            release = try await api("\(Release.updateRepo)/releases/latest").flatMap(Release.parse)
         }
         guard let release, Release.isNewer(release, than: current, build: currentBuild, commit: currentCommit, beta: beta)
         else { return nil }

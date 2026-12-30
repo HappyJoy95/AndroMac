@@ -301,10 +301,10 @@ class UpdateSettingsActivity : ComponentActivity() {
  */
 fun Activity.fakeUpdateIfAsked() {
     if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0 || !intent.getBooleanExtra("fake_update", false)) return
-    val base = "https://github.com/${UpdateCheck.REPO}/releases/download/v1.1.0/"
+    val base = UpdateCheck.RELEASES_URL + "download/v1.1.0/"
     val items = (1..14).joinToString("\n") { "- Item $it of a made-up release, long enough to wrap onto a second line on a phone." }
     lastFound = UpdateCheck.Release(
-        Version(99, 0, 0), "0000000", "https://github.com/${UpdateCheck.REPO}/releases/latest",
+        Version(99, 0, 0), "0000000", UpdateCheck.RELEASES_URL + "latest",
         listOf(
             UpdateCheck.Asset("AndroMac-99.0.0-android.apk", base + "AndroMac-1.1.0-android.apk", 288_062),
             UpdateCheck.Asset("SHA256SUMS.txt", base + "SHA256SUMS.txt", 190),
@@ -318,8 +318,8 @@ fun Activity.fakeUpdateIfAsked() {
 /** The version this build reports, or 0.0.0 if the package info is somehow unreadable. */
 fun Context.currentVersion(): Version = Version.find(versionLabel()) ?: Version(0, 0, 0)
 
-/** Debug build numbers belong to a separate app. Only compare versions with upstream. */
-fun Context.currentCommit(): String = if (BuildConfig.DEBUG) UpdateCheck.LOCAL_COMMIT else getString(R.string.build_commit)
+/** Numbered builds from this fork share the release feed's build sequence. */
+fun Context.currentCommit(): String = getString(R.string.build_commit)
 
 /** The CI run that built this copy, which is also the `versionCode`; 1 for local builds. */
 fun Context.currentBuild(): Int =

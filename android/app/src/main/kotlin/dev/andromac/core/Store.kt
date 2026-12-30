@@ -727,7 +727,8 @@ class Store(context: Context) {
     var updateFound: UpdateCheck.Release?
         get() {
             val v = prefs.getString(K_UPDATE_FOUND_VERSION, null)?.let(Version::find) ?: return null
-            val u = prefs.getString(K_UPDATE_FOUND_URL, null) ?: return null
+            val u = prefs.getString(K_UPDATE_FOUND_URL, null)
+                ?.takeIf { it.startsWith(UpdateCheck.RELEASES_URL + "tag/") } ?: return null
             val build = prefs.getInt(K_UPDATE_FOUND_BUILD, -1).takeIf { it >= 0 }
             return UpdateCheck.Release(
                 v, prefs.getString(K_UPDATE_FOUND_COMMIT, null), u,
@@ -856,14 +857,14 @@ class Store(context: Context) {
         private const val K_CLIP_ASKS = "clip_asks"
         private const val K_COPY_WATCHER_ON = "copy_watcher_on"
         const val K_UPDATE_DAYS = "update_days"
-        const val K_UPDATE_LAST = "update_last_check"
+        const val K_UPDATE_LAST = "update_last_check.${UpdateCheck.UPDATE_REPO}"
         const val K_UPDATE_FOUND_VERSION = "update_found_version"
         const val K_UPDATE_FOUND_COMMIT = "update_found_commit"
         const val K_UPDATE_FOUND_URL = "update_found_url"
         const val K_UPDATE_FOUND_BUILD = "update_found_build"
         const val K_UPDATE_FOUND_PRERELEASE = "update_found_prerelease"
         const val K_UPDATE_FOUND_BETA = "update_found_beta"
-        const val K_UPDATE_SKIPPED = "update_skipped"
+        const val K_UPDATE_SKIPPED = "update_skipped.${UpdateCheck.UPDATE_REPO}"
         const val K_PERM_DISMISSED = "permissions_dismissed"
         const val K_PERM_ASKED = "permissions_asked"
         const val K_ONBOARDING_DONE = "onboarding_done"

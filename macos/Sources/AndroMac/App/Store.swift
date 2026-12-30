@@ -587,13 +587,13 @@ final class Store: @unchecked Sendable {
 
     /// The release the user chose to skip, so the launch prompt asks once per release, not daily.
     var updateSkipped: String {
-        get { defaults.string(forKey: "updateSkipped") ?? "" }
-        set { write(newValue, "updateSkipped") }
+        get { defaults.string(forKey: "updateSkipped.\(Release.updateRepo)") ?? "" }
+        set { write(newValue, "updateSkipped.\(Release.updateRepo)") }
     }
 
     var updateLastCheck: Date? {
-        get { defaults.object(forKey: "updateLastCheck") as? Date }
-        set { write(newValue, "updateLastCheck") }
+        get { defaults.object(forKey: "updateLastCheck.\(Release.updateRepo)") as? Date }
+        set { write(newValue, "updateLastCheck.\(Release.updateRepo)") }
     }
 
     /// Default ON: a newer build is downloaded, verified and installed once nothing is running.
@@ -646,7 +646,7 @@ final class Store: @unchecked Sendable {
     var updateFound: (version: String, commit: String?, url: String)? {
         get {
             guard let v = defaults.string(forKey: "updateFoundVersion"),
-                  let u = defaults.string(forKey: "updateFoundURL") else { return nil }
+                  let u = defaults.string(forKey: "updateFoundURL"), u.hasPrefix(Release.releasesURL + "tag/") else { return nil }
             return (v, defaults.string(forKey: "updateFoundCommit"), u)
         }
         set {

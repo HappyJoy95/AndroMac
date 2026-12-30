@@ -1,3 +1,8 @@
+> **非官方简体中文源码分支 · 2026-12-30**
+> HappyJoy95 在 [AndroMac](https://github.com/anilmetin0/AndroMac) 基础上修改了双端简体中文、隔离测试构建和应用更新检查。此分支只从 [HappyJoy95/AndroMac Releases](https://github.com/HappyJoy95/AndroMac/releases) 检查应用更新。下方为上游说明，安装链接和二维码指向原版。详见[构建与验收记录](docs/zh-CN-acceptance.md)和[许可说明](NOTICE)。
+>
+> Unofficial source fork by HappyJoy95, modified on 2026-12-30. Changes cover Simplified Chinese, separate test builds and the update feed. The installation links below belong to the upstream project.
+
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.svg">

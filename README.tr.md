@@ -1,3 +1,6 @@
+> **Resmî olmayan kaynak kodu çatalı · 2026-12-30**
+> HappyJoy95, [AndroMac](https://github.com/anilmetin0/AndroMac) kaynak koduna Basitleştirilmiş Çince desteği ve ayrı test derlemeleri ekledi. Uygulama güncellemeleri [bu çatalda](https://github.com/HappyJoy95/AndroMac/releases) denetlenir. Aşağıdaki kurulum bağlantıları özgün projeye aittir. [Lisans bilgileri](NOTICE)
+
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.svg">

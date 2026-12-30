@@ -32,7 +32,10 @@ import javax.net.ssl.HttpsURLConnection
  */
 object UpdateCheck {
 
+    // Upstream documentation and attribution stay separate from the fork's update feed.
     const val REPO = "anilmetin0/AndroMac"
+    const val UPDATE_REPO = "HappyJoy95/AndroMac"
+    const val RELEASES_URL = "https://github.com/$UPDATE_REPO/releases/"
 
     /** What local builds report as their commit; they cannot be compared to a release. */
     const val LOCAL_COMMIT = "local"
@@ -43,7 +46,7 @@ object UpdateCheck {
     /** A clock set back leaves the last check in the future; that counts as due. */
     fun due(last: Long, now: Long, days: Int) = last > now || now - last >= days * 86_400_000L
 
-    private const val API = "https://api.github.com/repos/$REPO/releases"
+    private const val API = "https://api.github.com/repos/$UPDATE_REPO/releases"
     private const val TIMEOUT_MS = 10_000
     private const val MAX_BODY = 1024 * 1024
     private const val HOUR_MS = 3_600_000L
@@ -189,7 +192,7 @@ object UpdateCheck {
         // The link is opened in the browser: only ever a page of this repository, whatever the
         // response says.
         val url = o.optString("html_url")
-        if (!url.startsWith("https://github.com/$REPO/")) return null
+        if (!url.startsWith(RELEASES_URL + "tag/")) return null
         val name = o.optString("name")
         val tag = o.optString("tag_name")
         val body = o.optString("body")
@@ -274,7 +277,7 @@ object UpdateCheck {
             val name = a.optString("name")
             val url = a.optString("browser_download_url")
             if (name.isEmpty() || '/' in name) continue
-            if (!url.startsWith("https://github.com/$REPO/releases/download/")) continue
+            if (!url.startsWith(RELEASES_URL + "download/")) continue
             out.add(Asset(name, url, a.optLong("size", 0)))
         }
         return out
