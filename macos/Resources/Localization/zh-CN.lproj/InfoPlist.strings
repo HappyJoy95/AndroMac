@@ -1,0 +1,8 @@
+/* TODO translate */
+/* What macOS shows when it asks for a permission. */
+
+"NSLocalNetworkUsageDescription" = "用于查找并连接本地网络中的安卓手机。";
+"NSAppleEventsUsageDescription" = "允许手机控制本机播放、暂停和切换曲目。";
+"NSBluetoothAlwaysUsageDescription" = "用于接听已配对安卓手机的来电。";
+"NSFocusStatusUsageDescription" = "在这台 Mac 开启专注模式时，同步开启手机的勿扰模式。";
+"NSMicrophoneUsageDescription" = "用于在蓝牙通话时使用 Mac 麦克风。";

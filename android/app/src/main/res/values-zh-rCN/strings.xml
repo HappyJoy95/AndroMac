@@ -1,0 +1,659 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- TODO translate -->
+    <string name="app_name">AndroMac</string>
+
+    <!-- status -->
+    <string name="pair">配对</string>
+    <string name="pair_failed">%1$s did not answer. Open AndroMac on it and try again</string>
+    <string name="unpair">忘记这台 Mac</string>
+    <string name="unpair_confirm">To use this Mac again, you will have to pair again.</string>
+    <string name="state_connected">已连接</string>
+    <string name="state_searching">正在查找你的 Mac…</string>
+    <string name="state_unpaired">未配对</string>
+    <string name="state_offline">离线</string>
+    <string name="state_key_changed">无法识别这台 Mac</string>
+    <string name="state_waiting_approval">等待批准</string>
+    <string name="state_waiting_mac">等待 Mac 响应</string>
+
+    <!-- onboarding -->
+    <string name="onboarding_title">连接步骤</string>
+    <string name="get_mac_app">Get AndroMac for your Mac</string>
+    <string name="get_mac_app_note">Open %1$s on the Mac, or tap to send yourself the link</string>
+    <string name="onboarding_step1">Open AndroMac on your Mac</string>
+    <string name="onboarding_step1_found">Mac seen on the network</string>
+    <string name="onboarding_step1_later">Tap Pair to look for it</string>
+    <string name="onboarding_step1_missing">Mac not found on the network</string>
+    <string name="onboarding_step2">Put both devices on the same Wi-Fi network</string>
+    <string name="onboarding_step2_ok">Phone: %1$s</string>
+    <string name="onboarding_step2_none">未连接 Wi-Fi</string>
+    <string name="onboarding_step3">Tap Pair, then compare the code</string>
+    <string name="onboarding_step3_ready">就绪</string>
+    <string name="onboarding_step3_waiting">请先完成上述步骤</string>
+    <string name="onboarding_help">无法连接</string>
+
+    <!-- setup flow -->
+    <string name="onboarding_skip">跳过</string>
+    <string name="onboarding_start">开始使用</string>
+    <string name="onboarding_next">下一项</string>
+    <string name="onboarding_ask_each">逐项询问</string>
+    <string name="onboarding_not_now">暂不</string>
+    <string name="onboarding_done">完成</string>
+    <string name="onboarding_progress">Step %1$d of %2$d</string>
+    <string name="onboarding_welcome_title">Your phone, on your Mac</string>
+    <string name="onboarding_welcome_body">Notifications, clipboard, files and calls, at home and away</string>
+    <string name="onboarding_required_title">必要权限</string>
+    <string name="onboarding_required_body">Without these, notifications don’t reach your Mac</string>
+    <string name="onboarding_recommended_title">保持连接</string>
+    <string name="onboarding_recommended_body">Android can close AndroMac in the background to save power</string>
+    <string name="onboarding_optional_title">可选</string>
+    <string name="onboarding_optional_body">Turn on only what you’ll use</string>
+    <string name="onboarding_choices_title">你的选择</string>
+    <string name="onboarding_choices_body">You can change them later in Settings</string>
+    <string name="onboarding_choices_locked">Notifications are not sent to the Mac while you use the phone</string>
+    <string name="onboarding_connect_title">连接你的 Mac</string>
+
+    <!-- help screen -->
+    <string name="help_title">连接帮助</string>
+    <string name="help_section_state">当前状态</string>
+    <string name="help_section_how">工作原理</string>
+    <string name="help_mac_missing">未找到 Mac</string>
+    <string name="help_mac_missing_steps">• Is AndroMac running in the menu bar on your Mac?\n• Are both devices on the same Wi-Fi network? The phone may have fallen back to mobile data.\n• Guest and public networks often keep devices from seeing each other. Try another Wi-Fi.\n• macOS 15+ asks for “Local Network” permission on first launch. If it was denied: System Settings → Privacy &amp; Security → Local Network.</string>
+    <string name="help_link_drops">Connection keeps dropping</string>
+    <string name="help_link_drops_steps">• Allow Unrestricted battery (Settings → Permissions).\n• Xiaomi, Redmi or POCO: turn on Autostart in the phone’s settings for AndroMac.\n• If your router has a setting called “AP isolation”, turn it off.</string>
+    <string name="help_notifications_missing">Notifications are missing</string>
+    <string name="help_notifications_missing_steps">• Has notification access been granted?\n• That app may be set to Nothing in App notifications.\n• Silent notifications are not sent by default.</string>
+    <string name="help_notification_access">Notification access is grayed out</string>
+    <string name="help_notification_access_steps">Android 13+ locks that switch for apps installed from a file (“unavailable for your security”). Try to turn it on once, then go to Settings → Apps → AndroMac → ⋮ (top right) → Allow restricted settings. The menu item only appears after you have tried. Then turn the switch on again.</string>
+    <string name="help_how_it_works">The phone and the Mac connect directly over your Wi-Fi. Away from home they can connect over the internet if you turn that on, or over your own VPN, such as Tailscale.\n\nWhen you pair, both screens show a six-digit code. If the codes match, the phone is talking to your Mac. The phone remembers that Mac and warns you if another device answers in its place.\n\nEverything they send each other is encrypted, and only the two of them can read it.</string>
+
+    <!-- header -->
+    <string name="back">返回</string>
+    <string name="more">更多</string>
+
+    <!-- main screen sections -->
+    <string name="home_clip">发送剪贴板内容</string>
+    <string name="home_file">发送文件</string>
+    <string name="section_sync">同步</string>
+    <string name="home_files">发送</string>
+    <string name="home_send_files">发送文件到 Mac</string>
+    <string name="home_notifications_note">在 Mac 上显示</string>
+    <string name="home_clipboard_note">在这里复制，在另一端粘贴</string>
+
+    <!-- permission banner -->
+    <string name="permission_banner_title">Allow required permissions</string>
+    <string name="permission_banner_dismiss">忽略</string>
+
+    <!-- setup -->
+    <string name="setup_notif_title">通知使用权</string>
+    <string name="setup_notif_note">Mirrors notifications to your Mac. If it is grayed out: App info → ⋮ → Allow restricted settings</string>
+    <string name="setup_local_network_title">本地网络访问权限</string>
+    <string name="setup_local_network_note">Finds and reaches your Mac. Android lists it under Nearby devices</string>
+    <string name="setup_post_notif_title">AndroMac notifications</string>
+    <string name="setup_post_notif_note">For the connection status, files and the Mac’s clipboard</string>
+    <string name="setup_greyed_title">Is the switch grayed out?</string>
+    <string name="setup_greyed_body">Android locks it for apps installed from a file. Tap the gray switch once and close the message. Then, in App info, tap ⋮ at the top right and choose “Allow restricted settings”. No ⋮ there? Open Settings → Apps → AndroMac yourself. Come back and tap Allow again.</string>
+    <string name="setup_greyed_open">打开应用信息</string>
+    <string name="setup_codes_title">通知中的验证码</string>
+    <string name="setup_codes_note">Android hides sign-in codes until you link your Mac as a device. Works once the Mac is paired over Bluetooth</string>
+    <string name="setup_codes_pair_first">Pair your Mac over Bluetooth first: on the Mac, AndroMac → Calls</string>
+    <string name="setup_battery_title">不限制电池用量</string>
+    <string name="setup_battery_note">Keeps the connection from dropping</string>
+    <string name="setup_dnd_title">勿扰模式使用权</string>
+    <string name="setup_dnd_note">Silence this phone from your Mac</string>
+    <string name="setup_overlay_title">Display over other apps</string>
+    <string name="setup_overlay_note">Lets the Mac read the clipboard without a tap on the phone</string>
+    <string name="setup_bt_title">在 Mac 上通话</string>
+    <string name="setup_bt_note">Start calls from your Mac</string>
+    <string name="setup_sms_title">短信</string>
+    <string name="setup_sms_note">Read and send texts from your Mac</string>
+    <string name="setup_call_log_title">通话记录与联系人</string>
+    <string name="setup_call_log_note">See and call them from your Mac</string>
+    <string name="setup_contacts_title">联系人</string>
+    <string name="setup_contacts_note">Show names instead of numbers</string>
+
+    <!-- permissions -->
+    <string name="permissions_title">权限</string>
+    <string name="permissions_all_granted">已全部授权</string>
+    <plurals name="permissions_missing">
+        <item quantity="other">%d not granted</item>
+    </plurals>
+    <string name="permission_turn_on_again">重新开启</string>
+    <string name="setup_notif_stopped">Android stopped it. Turn it off and on again there</string>
+    <string name="permission_granted">已授权</string>
+    <string name="permission_allow">允许</string>
+    <string name="disclosure_notifications">AndroMac reads your notifications, with their text and pictures, and the list of apps on this phone, and sends them to the Mac you paired, also while the app is closed. They travel encrypted, and only that Mac can read them.</string>
+    <string name="disclosure_calls">AndroMac reads your recent calls and your contacts and sends them to the Mac you paired when you open its Calls page, also while the app is closed. The Mac does not save them. They travel encrypted, and only that Mac can read them.</string>
+    <string name="disclosure_sms">AndroMac reads your texts, with names from your contacts, and sends them to the Mac you paired, also while the app is closed. It sends a text only when you write one on the Mac. They travel encrypted, and only that Mac can read them.</string>
+    <string name="permission_required">必需</string>
+    <string name="permission_recommended">推荐</string>
+    <string name="permission_optional">可选</string>
+
+    <!-- connection screen -->
+    <string name="settings_connection">连接</string>
+    <string name="connection_title">连接</string>
+    <string name="connection_section_macs">Mac 设备</string>
+    <string name="macs_switches_note">While several Macs are paired, the main switches are not synced.</string>
+    <string name="connection_section_others">其他 Mac</string>
+    <string name="mac_forget_named">Forget %1$s</string>
+    <string name="mac_add_first">配对 Mac</string>
+    <string name="mac_add">配对另一台 Mac</string>
+    <string name="mac_last_seen">Last seen %1$s</string>
+    <string name="mac_forget_confirm">%1$s will be removed from this phone. To use it again, pair again.</string>
+    <string name="connection_now">立即连接</string>
+
+    <!-- sync switches -->
+    <string name="sync_battery">Show the phone’s battery</string>
+    <string name="settings_show_mac_battery">显示 Mac 电量</string>
+    <string name="mac_battery_charging">充电中</string>
+    <string name="mac_battery_full_in">full in %1$s</string>
+    <string name="mac_battery_left">%1$s left</string>
+    <string name="mac_battery_plugged_in">已接通电源</string>
+    <string name="sync_clipboard">剪贴板</string>
+    <string name="sync_notifications">通知</string>
+    <string name="sync_media">媒体</string>
+    <string name="media_volume_note">While a song plays on the Mac</string>
+    <string name="media_volume">Volume buttons change the Mac’s volume</string>
+    <string name="media_mac_song_note">In Android’s media controls, with its buttons</string>
+    <string name="media_mac_song">Show the Mac’s song here</string>
+    <string name="media_share">共享正在播放的内容</string>
+    <string name="media_intro">See what plays on one device and control it from the other</string>
+    <string name="calls_feature_intro">See who is calling on the Mac, answer there and start calls from it</string>
+    <string name="clip_intro">What you copy on one device is ready to paste on the other</string>
+    <string name="notif_intro">Your phone’s notifications also appear on the Mac, where you can answer or clear them</string>
+
+    <!-- settings entries -->
+    <string name="settings_notifications">通知</string>
+    <string name="settings_clipboard">剪贴板</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_theme">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="settings_icon">应用图标</string>
+    <string name="icon_navy">藏青色</string>
+    <string name="icon_teal">蓝绿色</string>
+    <string name="icon_forest">森林绿</string>
+    <string name="icon_sunset">日落色</string>
+    <string name="icon_graphite">石墨色</string>
+    <string name="icon_light">浅色</string>
+    <string name="settings_icon_note">Changes when you leave AndroMac. You may need to add its home screen shortcut again</string>
+    <string name="settings_updates">更新</string>
+    <string name="settings_setup">设置指南</string>
+    <string name="settings_devices">Mac 设备</string>
+    <string name="settings_sync_sharing">同步与共享</string>
+    <string name="settings_mac_address">Mac 地址</string>
+    <string name="settings_mac_address_auto">自动</string>
+    <string name="settings_mac_address_pair">请先配对 Mac</string>
+    <string name="settings_mac_address_label">IP 地址或主机名</string>
+    <string name="settings_mac_address_hint">Leave blank for automatic discovery. Use [IPv6]:port to specify a port.</string>
+    <string name="settings_mac_address_invalid">Enter an address and a valid port. You can omit the port if it is already known.</string>
+    <string name="settings_mac_address_save">保存</string>
+    <string name="help_away">外网连接</string>
+    <string name="help_away_steps">At home, turn on Settings → Phones → Reach this Mac from anywhere on the Mac and let the phone connect once. After that it finds the Mac on mobile data or another Wi-Fi. If you use your own VPN instead and the phone cannot connect, copy the Mac’s VPN address from Mac Settings → Phones → Away from home and enter it in Settings → Advanced → Mac’s address.</string>
+    <string name="settings_advanced">高级</string>
+    <string name="settings_media_note">Songs from this phone on the Mac, and the Mac’s in this phone’s player</string>
+    <string name="settings_live">实时活动</string>
+    <string name="settings_live_note">Timers, recordings, routes, workouts and deliveries</string>
+    <string name="settings_battery_note">在 Mac 上</string>
+    <string name="settings_setup_note">Review setup and permissions</string>
+    <string name="summary_off">关闭</string>
+    <string name="calls_title">通话</string>
+    <string name="calls_intro">Answering from the Mac works without these.</string>
+    <string name="calls_enable">Recent calls and contacts</string>
+    <string name="calls_enable_note">On the Mac’s Calls page</string>
+    <string name="version_mismatch_mac">Update AndroMac on your Mac</string>
+    <string name="version_mismatch_phone">Update AndroMac on this phone</string>
+    <string name="version_mismatch_sent">Update started on the Mac</string>
+    <string name="update_card_title">有可用更新</string>
+    <string name="update_card_body">AndroMac %1$s · tap to install</string>
+
+    <!-- Updates screen -->
+    <string name="update_title">更新</string>
+    <string name="update_section_check">自动更新</string>
+    <string name="update_check">检查更新</string>
+    <string name="update_check_now">立即检查</string>
+    <string name="update_daily">每天</string>
+    <string name="update_weekly">每周</string>
+    <string name="update_monthly">每月</string>
+    <string name="update_never">从不</string>
+    <string name="update_on_play">Tap to update on Google Play</string>
+    <string name="update_status_never">从未检查</string>
+    <string name="update_status_checking">正在检查…</string>
+    <string name="update_status_uptodate">Up to date · checked %1$s</string>
+    <string name="update_status_available">%1$s available · checked %2$s</string>
+    <string name="update_status_busy">Too many requests to GitHub from this network. Try again in an hour.</string>
+    <string name="update_status_error">Could not reach GitHub. Check the connection.</string>
+    <string name="update_downloading">正在下载…</string>
+    <string name="update_verifying">正在检查下载文件…</string>
+    <string name="update_installing">正在安装…</string>
+    <string name="update_available_body">AndroMac can download and install it now.</string>
+    <string name="update_available_page">The release page has the download.</string>
+    <string name="update_install_now">立即安装</string>
+    <string name="update_open_page">打开发布页面</string>
+    <string name="update_later">稍后</string>
+    <string name="update_skip">跳过</string>
+    <string name="update_notes_more">全部显示</string>
+    <string name="update_notes_less">收起</string>
+    <!-- updates -->
+    <string name="update_auto">Install updates automatically</string>
+    <string name="update_ready">Installs once you leave the app</string>
+    <string name="update_auto_ask">Asks once for permission to install apps</string>
+    <string name="update_beta">测试版</string>
+    <string name="update_beta_hint">Test builds, new after every change. A connected Mac switches too</string>
+    <string name="update_done">AndroMac was updated to %1$s</string>
+    <string name="update_confirm">可以安装</string>
+    <string name="update_download_install">下载并安装</string>
+    <string name="update_retry">重试</string>
+    <string name="update_downloading_percent">Downloading… %1$d%%</string>
+    <string name="update_permission">Allow AndroMac to install apps, then tap the button again.</string>
+    <string name="update_failed_network">The download stopped. Check the connection.</string>
+    <string name="update_failed_checksum">The downloaded file is not the same as the published one.</string>
+    <string name="update_failed_no_asset">This release has no Android download.</string>
+    <string name="update_failed_cancelled">已取消安装。</string>
+    <string name="update_failed_conflict">This build cannot replace the installed app. Install it from the release page.</string>
+    <string name="update_failed_storage">Not enough storage to install.</string>
+    <string name="update_failed_install">Android could not install the update.</string>
+    <string name="language_system">系统</string>
+
+    <string name="settings_files">文件</string>
+    <string name="sms_title">短信</string>
+    <string name="sms_intro">Read and send your texts from the Mac. SMS only, no MMS or chat apps.</string>
+    <string name="sms_enable">在 Mac 上收发短信</string>
+    <string name="sms_enable_note">Conversations and replies on the Mac</string>
+    <string name="sms_access">访问权限</string>
+    <string name="sms_summary_on">开启</string>
+    <string name="sms_summary_allow">允许访问短信</string>
+    <string name="calls_summary_allow">允许访问通话记录</string>
+    <string name="notif_summary_allow">Allow notification access</string>
+    <string name="file_summary_ask">保存前询问</string>
+    <string name="file_summary_auto">自动接受</string>
+
+    <!-- File transfer screen and notifications -->
+    <string name="file_title">文件</string>
+    <string name="file_intro">Send files either way. They arrive in Downloads.</string>
+    <string name="file_enable">文件传输</string>
+    <string name="file_auto_accept">Accept files automatically</string>
+    <string name="file_auto_accept_note">直接保存</string>
+    <string name="share_target">发送到 Mac</string>
+    <string name="file_channel">文件传输</string>
+    <string name="file_channel_desc">Incoming file offers and finished transfers</string>
+    <string name="file_channel_progress">文件传输进度</string>
+    <string name="file_offer_title">%1$s wants to send a file</string>
+    <string name="file_accept">接受</string>
+    <string name="file_decline">拒绝</string>
+    <string name="file_cancel">取消</string>
+    <string name="file_cancel_all">全部取消</string>
+    <string name="file_receiving">Receiving %1$s</string>
+    <string name="file_sending">Sending %1$s</string>
+    <string name="file_received">已收到文件</string>
+    <string name="file_received_tap">点按打开</string>
+    <plurals name="files_received">
+        <item quantity="other">%d files received</item>
+    </plurals>
+    <string name="file_sent">已发送到 Mac</string>
+    <plurals name="files_sent">
+        <item quantity="other">%d files sent to your Mac</item>
+    </plurals>
+    <!-- Shown only for two files or more, some of which did not go. -->
+    <string name="files_sent_some" tools:ignore="PluralsCandidate">%1$d of %2$d files sent to your Mac</string>
+    <string name="files_not_sent">Not sent: %1$s</string>
+    <string name="file_declined">Mac 已拒绝</string>
+    <string name="file_failed_send">发送失败</string>
+    <string name="file_failed_receive">接收失败</string>
+    <string name="file_not_connected">Not connected to %1$s</string>
+    <string name="file_disabled">File transfer is off in Settings</string>
+    <string name="file_none_queued">没有可发送的内容</string>
+    <plurals name="file_queued">
+        <item quantity="other">Sending %d files to your Mac</item>
+    </plurals>
+    <plurals name="file_waiting">
+        <item quantity="other">Waiting for %2$s · %1$d files</item>
+    </plurals>
+    <string name="file_opening">正在打开文件…</string>
+    <string name="file_not_sent">未发送</string>
+    <string name="file_waiting_note">连接后发送</string>
+    <!-- "skipped" does not change with the count in English or Turkish. -->
+    <string name="file_dropped" tools:ignore="PluralsCandidate">Up to 50 files at a time; %1$d skipped</string>
+    <string name="file_unusable" tools:ignore="PluralsCandidate">%1$d skipped: over 4 GB or could not be opened</string>
+
+
+    <!-- notification settings screen -->
+    <string name="notif_title">通知</string>
+    <string name="notif_section_apps">应用</string>
+    <string name="notif_section_which">选择要同步的通知</string>
+    <string name="notif_always_filtered">Ongoing notifications are not sent, except Live Activities.</string>
+    <string name="sync_silent">静默通知</string>
+    <string name="silent_note">Low priority, no sound or banner</string>
+    <string name="only_when_locked">Only while the phone is locked</string>
+    <string name="only_when_locked_note">Not sent while you use the phone</string>
+
+    <!-- clipboard settings screen -->
+    <string name="clip_title">剪贴板</string>
+    <string name="clip_section_incoming">从 Mac 到手机</string>
+    <string name="clip_section_outgoing">从手机到 Mac</string>
+    <string name="clip_auto_paste">写入剪贴板</string>
+    <string name="clip_auto_paste_note">Text copied on the Mac lands here</string>
+    <string name="clip_notify">显示通知</string>
+    <string name="clip_notify_note">Tap it to copy the text</string>
+    <string name="clip_sensitive">Never send sensitive content</string>
+    <string name="clip_sensitive_note">Passwords and one-time codes stay on the phone</string>
+    <string name="setup_accessibility_title">无障碍</string>
+    <string name="copy_watcher_label">AndroMac</string>
+    <string name="copy_watcher_description">Lets AndroMac work without you opening it: what you copy reaches your Mac right away, and the Mac can ask for the clipboard. It only notices a tap on Copy or the Copied message, then reads the clipboard once. Screen content is never read.</string>
+    <string name="clip_auto_send">Send copies automatically</string>
+    <string name="clip_auto_send_on">On. Copies go to your Mac right away</string>
+    <string name="clip_auto_send_off">Off. Turn on AndroMac in Accessibility</string>
+    <string name="copy_watcher_stuck_title">Copies are not sent automatically</string>
+    <string name="copy_watcher_stuck_body">Android stopped AndroMac in Accessibility. Turn it off and on again there</string>
+    <string name="copy_watcher_gone_body">Android turned AndroMac off in Accessibility. Turn it on again there</string>
+    <string name="clip_send_now">发送剪贴板内容到 Mac</string>
+    <string name="clip_limitation">Also from the Quick Settings tile or Share → AndroMac.</string>
+
+    <!-- app filter -->
+    <string name="apps_button">应用通知</string>
+    <string name="apps_title">应用通知</string>
+    <string name="apps_forget">重置列表</string>
+    <string name="apps_forget_confirm">The app list and your choice for each app are deleted. Apps come back to the list as they send new notifications.</string>
+    <string name="apps_empty">暂无通知</string>
+    <string name="apps_empty_hint">With notification access on, each app appears here after its first notification</string>
+    <string name="apps_summary_empty">暂无应用</string>
+    <string name="mode_off">无</string>
+    <string name="mode_off_detail">Its notifications stay on the phone</string>
+    <string name="mode_title_only">仅应用名称</string>
+    <string name="mode_title_only_detail">The Mac shows that something came. What it says stays on the phone</string>
+    <string name="mode_full">全部内容</string>
+    <string name="mode_full_detail">Title, text, picture and buttons</string>
+    <string name="apps_latest">最新通知</string>
+    <string name="apps_all">所有应用</string>
+
+    <plurals name="apps_hint">
+        <item quantity="other">%d apps have sent notifications. Tap one to choose what goes to the Mac.</item>
+    </plurals>
+
+    <plurals name="apps_summary">
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <string name="apps_summary_limited" tools:ignore="PluralsCandidate">%1$d apps · %2$d limited</string>
+
+    <!-- pairing -->
+    <string name="pairing_title">Pair with %1$s?</string>
+    <string name="pairing_question">Your Mac shows a code too. Tap Pair only if both are the same. If they differ, another device may be posing as your Mac: tap Reject.</string>
+    <string name="pairing_same_name">You already paired a Mac called %1$s. This is normal if it is a second Mac, or if you reinstalled AndroMac on it.</string>
+    <string name="pair_finish_on_mac">Click Pair on the Mac too</string>
+    <string name="pairing_reject">拒绝</string>
+    <string name="pairing_review">核对配对码</string>
+    <string name="key_changed_title">无法识别这台 Mac</string>
+    <string name="key_changed_body">%1$s does not match the Mac saved on this phone.\n\nThat is normal if you reinstalled AndroMac on the Mac. Otherwise another device may be posing as it, so do not pair again.</string>
+    <string name="key_changed_reset">重新配对</string>
+
+    <!-- find my phone -->
+    <string name="mirror_channel">在 Mac 上使用手机</string>
+    <string name="mirror_screen">Your screen is showing on your Mac</string>
+    <string name="mirror_app">Your apps are open on your Mac</string>
+    <string name="mirror_sound">Your phone’s sound is playing on your Mac</string>
+    <string name="mirror_mic">Your Mac is listening through this phone’s microphone</string>
+    <string name="mirror_stop">停止</string>
+    <string name="find_channel">查找手机</string>
+    <string name="find_title">Ringing so you can find it</string>
+    <string name="find_text">Requested from your Mac</string>
+    <string name="find_stop">找到了</string>
+
+    <!-- service -->
+    <string name="tile_clip">发送剪贴板内容到 Mac</string>
+    <string name="tile_link">AndroMac connection</string>
+    <string name="notif_listener_label">AndroMac notification mirror</string>
+    <string name="version_footer">AndroMac %1$s</string>
+
+    <!-- foreground service notification -->
+    <string name="channel_status">连接状态</string>
+    <string name="channel_test">测试通知</string>
+    <string name="fgs_starting">正在启动…</string>
+    <string name="fgs_no_pair">没有已配对的 Mac</string>
+    <string name="mac_forgot_phone">This Mac no longer knows this phone</string>
+    <string name="fgs_key_changed">WARNING: Mac not recognized</string>
+    <string name="fgs_waiting">Waiting for approval: %1$s</string>
+    <string name="fgs_connected">%1$s connected</string>
+
+    <!-- clipboard bridge -->
+    <string name="clip_incoming_title">Mac 剪贴板</string>
+    <string name="clip_paste_action">复制到剪贴板</string>
+    <string name="clip_request_title">Your Mac asked for the clipboard</string>
+    <string name="clip_request_body">Android only lets AndroMac read the clipboard while it is on screen. Tap to send it.</string>
+    <string name="clip_request_action">发送剪贴板内容</string>
+    <string name="test_notification_title">AndroMac test</string>
+    <string name="test_notification_body">If this reaches your Mac, notification mirroring works.</string>
+    <string name="channel_mirror">屏幕镜像</string>
+    <string name="mirror_debugging_title">Turn on Wireless debugging</string>
+    <string name="mirror_debugging_body">Your Mac needs it to show this screen. Tap to open the switch.</string>
+    <string name="mirror_steps_body">Your Mac wants to show this screen. Tap for the steps.</string>
+    <string name="screen_setup_title">在 Mac 上显示屏幕</string>
+    <string name="screen_setup_note">Android wants this done once before a computer may show the phone’s screen.</string>
+    <string name="screen_setup_developer">Unlock Developer options</string>
+    <string name="screen_setup_developer_note">Tap Build number 7 times and enter your screen lock</string>
+    <string name="screen_setup_developer_samsung">Open Software information, tap Build number 7 times and enter your screen lock</string>
+    <string name="screen_setup_developer_xiaomi">Tap OS version 7 times and enter your screen lock</string>
+    <string name="screen_setup_switch_note">Tick “Always allow on this network” and tap Allow</string>
+    <string name="screen_setup_scan">Scan the code on the Mac</string>
+    <string name="screen_setup_scan_note">In Wireless debugging, tap “Pair device with QR code” and point the phone at the Mac</string>
+    <string name="screen_setup_after">The screen then opens on the Mac by itself. If you do not use it for a week, the phone asks for the code again.</string>
+    <string name="screen_setup_samsung">Is the switch gray? Turn off Auto Blocker in Settings → Security and privacy while you do this.</string>
+    <string name="clip_sent">已发送到 Mac</string>
+    <string name="clip_sent_from_clipboard">Clipboard sent to your Mac</string>
+    <string name="clip_pasted">Copied to the clipboard</string>
+    <string name="clip_off">Clipboard sync is off. You can turn it on in Settings → Clipboard</string>
+    <string name="clip_offline">Mac 未连接</string>
+    <string name="clip_sensitive_blocked">Sensitive content not sent. You can allow it in Settings → Clipboard</string>
+    <string name="tile_sub_ready">发送到 Mac</string>
+
+    <!-- main screen details -->
+    <string name="key_changed_tap">点按查看</string>
+    <string name="key_changed_review">查看</string>
+    <string name="clip_summary_auto">已自动复制</string>
+    <string name="clip_summary_notify_only">仅通知</string>
+    <string name="clip_summary_sensitive">sensitive content not sent</string>
+
+    <!-- help screen diagnostics -->
+    <string name="diag_ip">手机 IP 地址</string>
+    <string name="diag_subnet">子网</string>
+    <string name="diag_mac_seen">已发现 Mac</string>
+    <string name="diag_pairing">正在配对</string>
+    <string name="diag_link">链接</string>
+    <string name="diag_version">版本</string>
+    <string name="diag_no_network">无本地网络</string>
+    <string name="diag_yes">是</string>
+    <string name="diag_no">否</string>
+    <string name="diag_none">无</string>
+    <string name="diag_up">已连接</string>
+
+    <!-- settings screen -->
+    <string name="tab_home">主页</string>
+    <string name="tab_mac">Mac</string>
+    <string name="settings_title">设置</string>
+    <string name="section_app">Privacy &amp; permissions</string>
+    <string name="settings_help_about">帮助与关于</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_source">AndroMac on GitHub</string>
+    <string name="licenses_title">许可协议</string>
+    <string name="licenses_libraries">依赖库</string>
+    <string name="settings_privacy">隐私政策</string>
+    <string name="reset_title">重置 AndroMac</string>
+    <string name="reset_summary">Erase the pairing and all settings</string>
+    <string name="reset_confirm">This erases the pairing with your Mac, all settings, app notification choices, clipboard history and any pending update. The Mac will have to pair again.</string>
+    <string name="reset_action">重置</string>
+
+    <!-- main screen: status with the Mac’s name -->
+    <string name="pair_code_with">%1$s · code %2$s</string>
+    <string name="macs_found">Found: %1$s</string>
+    <string name="pairing_others">Also on this network: %1$s</string>
+
+    <!-- clipboard history -->
+    <string name="history_title">剪贴板历史记录</string>
+    <string name="history_settings">剪贴板设置</string>
+    <string name="history_empty">剪贴板暂无内容</string>
+    <string name="history_empty_hint">Text copied on the Mac or sent from this phone appears here</string>
+    <string name="history_send">发送到 Mac</string>
+    <string name="history_clear_confirm">Clear clipboard history?</string>
+    <string name="history_clear">清除</string>
+    <string name="history_copy">复制</string>
+    <string name="history_open_link">打开链接</string>
+    <string name="recent_all">全部显示</string>
+    <string name="history_from_mac">From Mac · %1$s</string>
+    <string name="history_to_mac">To Mac · %1$s</string>
+    <!-- A time under a minute ago; the platform would say "0 minutes ago". -->
+    <string name="just_now">刚刚</string>
+    <string name="clip_nothing_to_send">没有新内容可发送</string>
+    <!-- pairing chooser -->
+    <string name="pair_choose_title">选择 Mac</string>
+    <string name="pair_search_again">重新搜索</string>
+    <string name="pair_searching">Looking for Macs on this network…</string>
+    <string name="bt_pair_channel">蓝牙配对</string>
+    <string name="bt_pair_title">Pair with %1$s</string>
+    <string name="bt_pair_text">Tap to pair for calls on your Mac</string>
+    <string name="share_text_title">复制到 Mac？</string>
+    <plurals name="share_files_title">
+        <item quantity="other">Send %d files to your Mac?</item>
+    </plurals>
+
+    <!-- redesign -->
+    <string name="pairing_secure">端到端加密</string>
+    <string name="state_connecting">正在连接…</string>
+    <string name="settings_general">通用</string>
+    <string name="report_title">报告问题</string>
+    <string name="settings_report_note">On GitHub, with a report that holds no personal data</string>
+    <string name="settings_idea">提出建议</string>
+    <string name="settings_idea_note">在 GitHub 上查看</string>
+    <string name="report_note">The report holds the versions, the settings, the missing permissions and AndroMac’s own log. Names, addresses, links and file names are taken out. Messages, notifications and copied text are never in it.</string>
+    <string name="report_save">保存报告</string>
+    <string name="report_save_note">As a text file in Downloads</string>
+    <string name="report_saved">In Downloads: %1$s</string>
+    <string name="report_form">Open the form on GitHub</string>
+    <string name="report_form_note">What AndroMac knows is filled in, the rest is for you to add. Saved on a connected Mac, the report holds this phone’s part too. You need a free GitHub account, and everyone can read what you send.</string>
+    <string name="report_attach">附加文件</string>
+    <string name="report_attach_note">Pick it in the form’s Report box, write what you did and what happened, then tap Create</string>
+    <string name="report_read">阅读报告</string>
+    <string name="report_to_mac">发送到 Mac</string>
+    <string name="report_to_mac_note">To fill in the form there</string>
+    <string name="report_share">分享</string>
+    <string name="report_sent">The report is on its way to the Mac</string>
+    <string name="report_failed">The report could not be saved</string>
+    <string name="step_complete">已完成</string>
+    <string name="step_pending">待处理</string>
+    <string name="disconnect">断开连接</string>
+    <string name="state_disconnected">已断开连接</string>
+    <string name="auto_connect">自动连接</string>
+    <string name="auto_connect_on">Connects whenever the Mac is in reach</string>
+    <string name="auto_connect_off">Connects only when you tap Connect</string>
+    <string name="disconnected_note">Stays off until you connect or reopen AndroMac</string>
+    <string name="control_title">控制 Mac</string>
+    <string name="control_trackpad">触控板</string>
+    <string name="control_trackpad_help">Drag to move, tap to click. Two fingers scroll or right-click. Tap, then drag to hold.</string>
+    <string name="control_trackpad_off">Trackpad and keyboard are off</string>
+    <string name="control_trackpad_off_note">Turn them on once on the Mac, in AndroMac’s settings under Screen &amp; control</string>
+    <string name="control_trackpad_ask">One permission is left on the Mac</string>
+    <string name="control_trackpad_ask_note">On the Mac, press Allow beside Control this Mac. The window that opens shows the steps.</string>
+    <string name="channel_mac_player">Mac 正在播放</string>
+    <string name="control_open_mac">在 Mac 上显示</string>
+    <string name="control_off">This Mac does not allow control from the phone</string>
+    <string name="control_volume">Mac 音量</string>
+    <string name="control_no_volume">This output has no volume control</string>
+    <string name="control_mute">静音</string>
+    <string name="control_unmute">取消静音</string>
+    <string name="control_previous">上一首</string>
+    <string name="control_play">播放或暂停</string>
+    <string name="control_shuffle">随机播放</string>
+    <string name="control_repeat">循环播放</string>
+    <string name="control_next">下一首</string>
+    <string name="control_player">Mac 播放器</string>
+    <string name="control_muted">已静音</string>
+    <string name="control_seek">歌曲播放进度</string>
+    <string name="control_seek_state">%1$s of %2$s</string>
+    <string name="control_allow_on_mac">在 Mac 上允许</string>
+    <string name="control_full_screen">全屏</string>
+    <string name="control_full_screen_exit">退出全屏</string>
+    <string name="control_keyboard">键盘</string>
+    <string name="control_type">在 Mac 上输入</string>
+    <string name="control_display_off">显示器已关闭</string>
+    <string name="control_waiting">正在等待 Mac…</string>
+    <string name="control_delete">删除</string>
+    <string name="away_intro">Use AndroMac on mobile data or another Wi-Fi. There are two ways, and the built-in one is enough for most people. Both keep everything encrypted between the phone and the Mac.</string>
+    <string name="away_builtin">内置连接</string>
+    <string name="away_remote">Reach the Mac from anywhere</string>
+    <string name="away_remote_off">Off. On the Mac, turn on Settings → Phones → Reach this Mac from anywhere, then let the phone connect once at home</string>
+    <string name="away_remote_on">On. The phone finds the Mac by itself while the Mac is awake</string>
+    <string name="away_remote_connected">Connected from another network</string>
+    <string name="away_remote_ask">Also on mobile data and other Wi-Fi networks</string>
+    <string name="away_remote_waiting">Ready once the phone has connected at home. The Mac needs macOS 14.5 or later</string>
+    <string name="away_how">工作原理</string>
+    <string name="away_how_keys">Encrypted from end to end</string>
+    <string name="away_how_keys_note">The keys are only on this phone and your Mac. The Mac turns away any phone that is not paired.</string>
+    <string name="away_how_path">优先直连</string>
+    <string name="away_how_path_note">The two devices look for a direct way to each other. If there is none, the encrypted data passes through one of iroh’s servers.</string>
+    <string name="away_how_server">服务器可见的信息</string>
+    <string name="away_how_server_note">Both internet addresses, and when and how much is sent. Never the content.</string>
+    <string name="away_how_thanks">感谢 iroh</string>
+    <string name="away_how_thanks_note">The open source project that makes this connection</string>
+    <string name="away_vpn">Tailscale or another VPN</string>
+    <string name="away_vpn_when">何时选择此项</string>
+    <string name="away_vpn_when_note">If you already use Tailscale, or your Mac has a macOS older than 14.5. With both ways on, the phone tries the VPN first.</string>
+    <string name="away_step_app">两台设备使用同一 VPN</string>
+    <string name="away_step_app_note">Install Tailscale on the phone and the Mac and sign in with the same account. Another VPN of yours works too.</string>
+    <string name="away_step_app_on">VPN 已开启</string>
+    <string name="away_step_mac">Mac 的 VPN 地址</string>
+    <string name="away_step_mac_note">Connect once with the VPN on at both ends. The Mac then tells the phone its address.</string>
+    <string name="away_step_go">离开家</string>
+    <string name="away_step_go_note">The phone finds the Mac by itself while the VPN is on and the Mac is awake</string>
+    <string name="away_step_go_on">已通过 VPN 连接</string>
+    <string name="away_open">打开 Tailscale</string>
+    <string name="away_get">获取 Tailscale</string>
+    <string name="away_ready">就绪</string>
+    <string name="away_set_up">设置</string>
+    <string name="away_help">If the VPN does not connect</string>
+    <string name="control_lock">锁定 Mac</string>
+    <string name="away_help_mac">在 Mac 上</string>
+    <string name="away_help_mac_note">“Allow incoming connections” must be on in Tailscale’s settings. It is on by default.</string>
+    <string name="away_help_split">在手机上</string>
+    <string name="away_help_split_note">AndroMac must not be selected under Tailscale → App-based split tunneling</string>
+    <string name="away_help_expiry">长途出行前</string>
+    <string name="away_help_expiry_note">Choose Disable Key Expiry for both devices on Tailscale’s Machines page, or it signs them out after a while</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_title">Mac</string>
+    <string name="widget_preview_level" formatted="false">80%</string>
+    <string name="widget_note">Your Mac’s battery, clipboard, files and volume</string>
+    <string name="widget_control">控制</string>
+    <string name="pair_known">曾经配对</string>
+    <string name="pair_shared_network">Safe on a shared network too: only your Mac shows the same code as this phone, and everything sent is encrypted</string>
+    <string name="widget_battery_title">Mac 电量</string>
+    <string name="widget_battery_note">Your Mac’s battery as a ring</string>
+    <string name="changes_title">更改</string>
+    <string name="changes_note">What each version brought</string>
+    <string name="update_done_note">查看更新内容</string>
+    <string name="changes_next">下一版本</string>
+    <string name="changes_open">打开</string>
+    <string name="changes_closed">已关闭</string>
+    <string name="whats_new_title">What’s new in AndroMac %1$s</string>
+    <string name="whats_new_windows">在 Mac 上使用手机应用</string>
+    <string name="whats_new_windows_body">Use this phone’s apps with your Mac’s mouse and keyboard</string>
+    <string name="whats_new_live">实时活动</string>
+    <string name="whats_new_live_body">Timers, routes and deliveries show in the Mac’s menu bar</string>
+    <string name="whats_new_calls">通话</string>
+    <string name="whats_new_calls_body">Answer or decline on the Mac, and start calls over Bluetooth</string>
+    <string name="whats_new_remote">控制你的 Mac</string>
+    <string name="whats_new_remote_body">This phone becomes a trackpad and keyboard, once you allow it on the Mac</string>
+    <string name="whats_new_away">外网连接</string>
+    <string name="whats_new_away_body">Reach your Mac from other networks. Off until you turn it on.</string>
+    <string name="whats_new_all">全部更改</string>
+    <string name="whats_new_continue">继续</string>
+    <string name="onboarding_feature_notifications">通知</string>
+    <string name="onboarding_feature_notifications_body">Read and answer them on the Mac</string>
+    <string name="onboarding_feature_clipboard">剪贴板与文件</string>
+    <string name="onboarding_feature_clipboard_body">Copy on one, paste on the other, and send files both ways</string>
+    <string name="onboarding_feature_calls">通话和应用</string>
+    <string name="onboarding_feature_calls_body">See who is calling, and open your apps on the Mac</string>
+    <string name="support_title">支持 AndroMac</string>
+    <string name="support_star">在 GitHub 上加星</string>
+    <string name="support_star_note">AndroMac is free and open source. A star helps others find it.</string>
+    <string name="support_play">在 Google Play 上评分</string>
+    <string name="support_play_soon">即将推出</string>
+</resources>

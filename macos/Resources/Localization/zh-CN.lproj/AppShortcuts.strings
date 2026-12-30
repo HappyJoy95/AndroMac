@@ -1,0 +1,18 @@
+/* What people say to Siri (Sources/AndroMac/App/Intents.swift). ${applicationName} is AndroMac and has to stay. */
+"Ring my phone with ${applicationName}" = "用${applicationName}让手机响铃";
+"Find my phone with ${applicationName}" = "用${applicationName}查找手机";
+"Get my phone’s battery from ${applicationName}" = "用${applicationName}获取手机电量";
+"How full is my phone in ${applicationName}" = "用${applicationName}查看手机还剩多少电";
+"Send text to my phone with ${applicationName}" = "用${applicationName}发送文字到手机";
+"Show my phone’s screen with ${applicationName}" = "用${applicationName}显示手机屏幕";
+"Open ${target} with ${applicationName}" = "用${applicationName}打开${target}";
+
+/* The actions in Shortcuts. */
+"Send ${text} to the phone" = "将${text}发送到手机";
+"Open ${target} from the phone" = "从手机打开${target}";
+"Set my phone to ${mode} with ${applicationName}" = "用${applicationName}将手机设为${mode}";
+"${action} my phone’s music with ${applicationName}" = "用${applicationName}${action}手机音乐";
+"Send files to my phone with ${applicationName}" = "用${applicationName}发送文件到手机";
+"Send ${files} to the phone" = "将${files}发送到手机";
+"Set the phone to ${mode}" = "将手机设为${mode}";
+"${action} on the phone" = "在手机上执行${action}";
