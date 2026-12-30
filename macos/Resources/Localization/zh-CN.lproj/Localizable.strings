@@ -398,7 +398,7 @@
 "New after every change, and may have bugs. Connected phones switch too." = "New after every change, and may have bugs. Connected phones switch too.";
 "New message" = "新短信";
 "New notifications" = "新通知";
-"Next" = "下一项";
+"Next" = "下一首";
 "Next alarm: %@" = "Next alarm: %@";
 "No alert" = "不提醒";
 "No alert. It waits in AndroMac’s panel and history." = "No alert. It waits in AndroMac’s panel and history.";
@@ -435,7 +435,7 @@
 "Nothing" = "无";
 "Nothing copied yet" = "剪贴板暂无内容";
 "Nothing from this app leaves the phone." = "Nothing from this app leaves the phone.";
-"Nothing is playing on the phone. Start something there first." = "Nothing is playing on the phone. Start something there first.";
+"Nothing is playing on the phone. Start something there first." = "手机当前没有播放内容，请先在手机上开始播放。";
 "Nothing is sent" = "不发送任何内容";
 "Nothing is shown on this Mac." = "Nothing is shown on this Mac.";
 "Notification Center" = "通知中心";
@@ -521,10 +521,10 @@
 "Pair with this phone?" = "与这台手机配对？";
 "Pair your phone from the menu bar when you’re ready" = "Pair your phone from the menu bar when you’re ready";
 "Paired" = "已配对";
-"Paired phones can change this Mac’s volume and control its music" = "Paired phones can change this Mac’s volume and control its music";
-"Paired phones can change this Mac’s volume, turn its display off and lock it." = "Paired phones can change this Mac’s volume, turn its display off and lock it.";
+"Paired phones can change this Mac’s volume and control its music" = "允许已配对的手机调节 Mac 音量和控制音乐播放";
+"Paired phones can change this Mac’s volume, turn its display off and lock it." = "已配对的手机可以调节 Mac 音量、关闭显示器和锁定 Mac。";
 "Paired phones can move the pointer, click and type here. Turn it on only for phones you alone use." = "Paired phones can move the pointer, click and type here. Turn it on only for phones you alone use.";
-"Paired phones can play, pause, skip and seek." = "Paired phones can play, pause, skip and seek.";
+"Paired phones can play, pause, skip and seek." = "已配对的手机可以播放、暂停、切歌和调整进度。";
 "Pairing code" = "配对码";
 "Pairing did not finish. Try again, or pair in Bluetooth settings." = "Pairing did not finish. Try again, or pair in Bluetooth settings.";
 "Pairing, battery and alerts" = "Pairing, battery and alerts";
@@ -557,11 +557,11 @@
 "Play the phone’s sound here" = "Play the phone’s sound here";
 "Play the phone’s sound on the Mac" = "Play the phone’s sound on the Mac";
 "Player Action" = "播放器操作";
-"Plays, pauses or skips what the Android phone plays." = "Plays, pauses or skips what the Android phone plays.";
+"Plays, pauses or skips what the Android phone plays." = "控制安卓手机播放、暂停或切换曲目。";
 "podcast" = "播客";
 "power" = "电源";
 "Press ⌘V to paste it" = "按 ⌘V 粘贴";
-"Previous" = "上一项";
+"Previous" = "上一首";
 "Privacy & permissions" = "隐私与权限";
 "Privacy policy" = "隐私政策";
 "Private number" = "隐藏号码";
@@ -670,7 +670,7 @@
 "Show less" = "收起";
 "Show license files" = "显示许可文件";
 "Show more" = "展开";
-"Show music in the menu bar" = "Show music in the menu bar";
+"Show music in the menu bar" = "在菜单栏显示音乐";
 "Show only the app name in banners" = "Show only the app name in banners";
 "Show phone battery in the menu bar" = "Show phone battery in the menu bar";
 "Show phone notifications" = "Show phone notifications";
@@ -679,7 +679,7 @@
 "Show the phone’s Live Activities" = "Show the phone’s Live Activities";
 "Show the picture" = "显示图片";
 "Show them in the menu bar" = "Show them in the menu bar";
-"Show what’s playing on the phone" = "Show what’s playing on the phone";
+"Show what’s playing on the phone" = "显示手机正在播放的内容";
 "Shows the whole notification" = "Shows the whole notification";
 "Shows the whole text" = "显示全文";
 "Shows your phone’s notifications" = "Shows your phone’s notifications";
@@ -729,7 +729,7 @@
 "The code did not match. Open a new code on the phone and try again." = "The code did not match. Open a new code on the phone and try again.";
 "The code is on the clipboard" = "The code is on the clipboard";
 "The code is on the clipboard: press ⌘V to paste it. To have codes typed for you, allow AndroMac to control this Mac." = "The code is on the clipboard: press ⌘V to paste it. To have codes typed for you, allow AndroMac to control this Mac.";
-"The cover in the menu bar; a click opens the player. The media keys control it too." = "The cover in the menu bar; a click opens the player. The media keys control it too.";
+"The cover in the menu bar; a click opens the player. The media keys control it too." = "在菜单栏显示封面，点按即可打开播放器。也可用媒体键控制播放。";
 "The download could not be opened." = "The download could not be opened.";
 "The download could not be started." = "The download could not be started.";
 "The download does not contain AndroMac." = "The download does not contain AndroMac.";
@@ -754,7 +754,7 @@
 "The phone connects whenever this Mac is in reach" = "The phone connects whenever this Mac is in reach";
 "The phone could not be paired. Scan the new code." = "The phone could not be paired. Scan the new code.";
 "The phone has not sent its battery level. Its switch may be off in AndroMac’s settings." = "The phone has not sent its battery level. Its switch may be off in AndroMac’s settings.";
-"The phone is not connected to this Mac. Open AndroMac on the phone and try again." = "The phone is not connected to this Mac. Open AndroMac on the phone and try again.";
+"The phone is not connected to this Mac. Open AndroMac on the phone and try again." = "手机未连接到这台 Mac。请在手机上打开 AndroMac 后重试。";
 "The phone is on another network. Its screen opens only on the same Wi-Fi." = "The phone is on another network. Its screen opens only on the same Wi-Fi.";
 "The phone runs AndroMac %@" = "The phone runs AndroMac %@";
 "The phone shows no pairing code. Open one there and try again." = "The phone shows no pairing code. Open one there and try again.";
@@ -785,8 +785,8 @@
 "This update could not be checked, so it was not installed. Try again later." = "This update could not be checked, so it was not installed. Try again later.";
 "Time remaining" = "剩余时间";
 "Timers, recordings, directions, workouts and deliveries, for as long as they last" = "Timers, recordings, directions, workouts and deliveries, for as long as they last";
-"Timers, routes and deliveries from the phone" = "Timers, routes and deliveries from the phone";
-"Timers, routes, deliveries and music appear in the menu bar by themselves" = "Timers, routes, deliveries and music appear in the menu bar by themselves";
+"Timers, routes and deliveries from the phone" = "手机上的计时器、导航和配送进度";
+"Timers, routes, deliveries and music appear in the menu bar by themselves" = "在菜单栏自动显示计时器、导航、配送进度和音乐";
 "Title, text, picture and buttons" = "Title, text, picture and buttons";
 "To" = "收件人";
 "To skip confirmation, allow AndroMac to display over other apps on the phone." = "To skip confirmation, allow AndroMac to display over other apps on the phone.";

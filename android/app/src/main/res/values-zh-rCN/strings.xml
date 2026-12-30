@@ -5,9 +5,9 @@
 
     <!-- status -->
     <string name="pair">配对</string>
-    <string name="pair_failed">%1$s did not answer. Open AndroMac on it and try again</string>
+    <string name="pair_failed">%1$s 未响应，请在该设备上打开 AndroMac 后重试</string>
     <string name="unpair">忘记这台 Mac</string>
-    <string name="unpair_confirm">To use this Mac again, you will have to pair again.</string>
+    <string name="unpair_confirm">下次使用这台 Mac 时需要重新配对。</string>
     <string name="state_connected">已连接</string>
     <string name="state_searching">正在查找你的 Mac…</string>
     <string name="state_unpaired">未配对</string>
@@ -152,12 +152,12 @@
     <string name="sync_clipboard">剪贴板</string>
     <string name="sync_notifications">通知</string>
     <string name="sync_media">媒体</string>
-    <string name="media_volume_note">While a song plays on the Mac</string>
-    <string name="media_volume">Volume buttons change the Mac’s volume</string>
-    <string name="media_mac_song_note">In Android’s media controls, with its buttons</string>
-    <string name="media_mac_song">Show the Mac’s song here</string>
+    <string name="media_volume_note">Mac 播放歌曲时生效</string>
+    <string name="media_volume">用音量键调节 Mac 音量</string>
+    <string name="media_mac_song_note">在安卓媒体控制面板中显示歌曲和播放按钮</string>
+    <string name="media_mac_song">显示 Mac 正在播放的歌曲</string>
     <string name="media_share">共享正在播放的内容</string>
-    <string name="media_intro">See what plays on one device and control it from the other</string>
+    <string name="media_intro">查看另一台设备正在播放的内容并控制播放</string>
     <string name="calls_feature_intro">See who is calling on the Mac, answer there and start calls from it</string>
     <string name="clip_intro">What you copy on one device is ready to paste on the other</string>
     <string name="notif_intro">Your phone’s notifications also appear on the Mac, where you can answer or clear them</string>
@@ -192,7 +192,7 @@
     <string name="help_away">外网连接</string>
     <string name="help_away_steps">At home, turn on Settings → Phones → Reach this Mac from anywhere on the Mac and let the phone connect once. After that it finds the Mac on mobile data or another Wi-Fi. If you use your own VPN instead and the phone cannot connect, copy the Mac’s VPN address from Mac Settings → Phones → Away from home and enter it in Settings → Advanced → Mac’s address.</string>
     <string name="settings_advanced">高级</string>
-    <string name="settings_media_note">Songs from this phone on the Mac, and the Mac’s in this phone’s player</string>
+    <string name="settings_media_note">在 Mac 上显示手机歌曲，在手机播放器中显示 Mac 歌曲</string>
     <string name="settings_live">实时活动</string>
     <string name="settings_live_note">Timers, recordings, routes, workouts and deliveries</string>
     <string name="settings_battery_note">在 Mac 上</string>
@@ -413,7 +413,7 @@
     <string name="mac_forgot_phone">This Mac no longer knows this phone</string>
     <string name="fgs_key_changed">WARNING: Mac not recognized</string>
     <string name="fgs_waiting">Waiting for approval: %1$s</string>
-    <string name="fgs_connected">%1$s connected</string>
+    <string name="fgs_connected">已连接到 %1$s</string>
 
     <!-- clipboard bridge -->
     <string name="clip_incoming_title">Mac 剪贴板</string>

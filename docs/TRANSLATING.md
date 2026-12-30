@@ -8,7 +8,7 @@ it is finished: the apps show English for whatever is not translated yet.
 | --- | --- | --- |
 | English | 100% | 100% |
 | Türkçe (`tr`) | 100% | 100% |
-| 简体中文 (`zh-CN`) | 55% | 56% |
+| 简体中文 (`zh-CN`) | 56% | 57% |
 <!-- /table -->
 
 ## Add a language
