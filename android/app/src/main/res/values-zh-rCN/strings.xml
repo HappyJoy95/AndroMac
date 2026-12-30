@@ -34,7 +34,7 @@
     <!-- setup flow -->
     <string name="onboarding_skip">跳过</string>
     <string name="onboarding_start">开始使用</string>
-    <string name="onboarding_next">下一项</string>
+    <string name="onboarding_next">下一步</string>
     <string name="onboarding_ask_each">逐项询问</string>
     <string name="onboarding_not_now">暂不</string>
     <string name="onboarding_done">完成</string>
@@ -47,7 +47,7 @@
     <string name="onboarding_recommended_body">为节省电量，Android 可能会关闭在后台运行的 AndroMac</string>
     <string name="onboarding_optional_title">可选</string>
     <string name="onboarding_optional_body">只开启你需要的功能</string>
-    <string name="onboarding_choices_title">你的选择</string>
+    <string name="onboarding_choices_title">功能选择</string>
     <string name="onboarding_choices_body">稍后可以在设置中更改</string>
     <string name="onboarding_choices_locked">使用手机时，不向 Mac 发送通知</string>
     <string name="onboarding_connect_title">连接你的 Mac</string>
@@ -191,10 +191,10 @@
     <string name="help_away">外网连接</string>
     <string name="help_away_steps">在家时，先在 Mac 上打开“设置 → 手机 → 允许从其他网络连接这台 Mac”，让手机连接一次。之后，手机就能通过移动数据或其他 Wi-Fi 找到 Mac。如果你使用自己的 VPN 且手机无法连接，请在 Mac 的“设置 → 手机 → 外网连接”中复制 Mac 的 VPN 地址，再填入手机的“设置 → 高级 → Mac 地址”。</string>
     <string name="settings_advanced">高级</string>
-    <string name="settings_media_note">在 Mac 上显示手机歌曲，在手机播放器中显示 Mac 歌曲</string>
+    <string name="settings_media_note">在 Mac 上查看手机正在播放的歌曲，也可在手机上控制 Mac 的音乐播放</string>
     <string name="settings_live">实时活动</string>
     <string name="settings_live_note">计时器、录音、导航、运动和配送进度</string>
-    <string name="settings_battery_note">在 Mac 上</string>
+    <string name="settings_battery_note">在 Mac 上查看手机剩余电量</string>
     <string name="settings_setup_note">查看设置步骤和权限</string>
     <string name="summary_off">关闭</string>
     <string name="calls_title">通话</string>
@@ -253,11 +253,11 @@
     <string name="update_failed_conflict">此安装包无法覆盖已安装的应用。请从版本发布页面下载安装。</string>
     <string name="update_failed_storage">存储空间不足，无法安装。</string>
     <string name="update_failed_install">Android 无法安装此更新。</string>
-    <string name="language_system">系统</string>
+    <string name="language_system">跟随系统</string>
 
     <string name="settings_files">文件</string>
     <string name="sms_title">短信</string>
-    <string name="sms_intro">在 Mac 上收发短信。仅支持短信，不支持彩信或聊天应用。</string>
+    <string name="sms_intro">在 Mac 上收发短信，不支持彩信和聊天应用。</string>
     <string name="sms_enable">在 Mac 上收发短信</string>
     <string name="sms_enable_note">在 Mac 上查看对话和回复短信</string>
     <string name="sms_access">访问权限</string>
@@ -266,11 +266,11 @@
     <string name="calls_summary_allow">允许访问通话记录</string>
     <string name="notif_summary_allow">允许读取通知</string>
     <string name="file_summary_ask">保存前询问</string>
-    <string name="file_summary_auto">自动接受</string>
+    <string name="file_summary_auto">自动接收</string>
 
     <!-- File transfer screen and notifications -->
     <string name="file_title">文件</string>
-    <string name="file_intro">可在两台设备间互传文件。收到的文件保存在“下载”文件夹中。</string>
+    <string name="file_intro">双向传输文件，收到的文件保存在“下载”中。</string>
     <string name="file_enable">文件传输</string>
     <string name="file_auto_accept">自动接收文件</string>
     <string name="file_auto_accept_note">直接保存</string>
@@ -286,7 +286,7 @@
     <string name="file_receiving">正在接收 %1$s</string>
     <string name="file_sending">正在发送 %1$s</string>
     <string name="file_received">已收到文件</string>
-    <string name="file_received_tap">点按打开</string>
+    <string name="file_received_tap">轻点打开</string>
     <plurals name="files_received">
         <item quantity="other">已收到 %d 个文件</item>
     </plurals>
@@ -446,9 +446,9 @@
     <string name="tile_sub_ready">发送到 Mac</string>
 
     <!-- main screen details -->
-    <string name="key_changed_tap">点按查看</string>
+    <string name="key_changed_tap">轻点查看</string>
     <string name="key_changed_review">查看</string>
-    <string name="clip_summary_auto">已自动复制</string>
+    <string name="clip_summary_auto">自动复制</string>
     <string name="clip_summary_notify_only">仅通知</string>
     <string name="clip_summary_sensitive">未发送敏感内容</string>
 
@@ -456,8 +456,8 @@
     <string name="diag_ip">手机 IP 地址</string>
     <string name="diag_subnet">子网</string>
     <string name="diag_mac_seen">已发现 Mac</string>
-    <string name="diag_pairing">正在配对</string>
-    <string name="diag_link">链接</string>
+    <string name="diag_pairing">已配对的 Mac</string>
+    <string name="diag_link">连接状态</string>
     <string name="diag_version">版本</string>
     <string name="diag_no_network">无本地网络</string>
     <string name="diag_yes">是</string>
@@ -546,7 +546,7 @@
     <string name="disconnected_note">保持断开，直到你手动连接或重新打开 AndroMac</string>
     <string name="control_title">控制 Mac</string>
     <string name="control_trackpad">触控板</string>
-    <string name="control_trackpad_help">拖动移动指针，轻点单击。双指滑动滚动，双指轻点相当于右键单击。轻点后立即拖动，可模拟按住鼠标拖动。</string>
+    <string name="control_trackpad_help">单指滑动可移动指针，轻点即可单击。双指滑动可滚动页面，双指轻点相当于右键单击。轻点后立即拖动，可模拟按住鼠标拖动。</string>
     <string name="control_trackpad_off">触控板和键盘已关闭</string>
     <string name="control_trackpad_off_note">请在 Mac 端 AndroMac 的“设置 → 屏幕与控制”中开启一次</string>
     <string name="control_trackpad_ask">Mac 端还需授予一项权限</string>
@@ -572,7 +572,7 @@
     <string name="control_full_screen_exit">退出全屏</string>
     <string name="control_keyboard">键盘</string>
     <string name="control_type">在 Mac 上输入</string>
-    <string name="control_display_off">显示器已关闭</string>
+    <string name="control_display_off">关闭显示器</string>
     <string name="control_waiting">正在等待 Mac…</string>
     <string name="control_delete">删除</string>
     <string name="away_intro">使用移动数据或其他 Wi-Fi 时也能连接 AndroMac。两种方式均会对手机和 Mac 之间传输的内容全程加密。多数情况下，使用内置连接即可。</string>
@@ -600,7 +600,7 @@
     <string name="away_step_app_on">VPN 已开启</string>
     <string name="away_step_mac">Mac 的 VPN 地址</string>
     <string name="away_step_mac_note">两端都开启 VPN 后连接一次，Mac 就会把地址告知手机。</string>
-    <string name="away_step_go">离开家</string>
+    <string name="away_step_go">外出时连接</string>
     <string name="away_step_go_note">只要 VPN 已开启且 Mac 未进入睡眠，手机就能自动找到 Mac</string>
     <string name="away_step_go_on">已通过 VPN 连接</string>
     <string name="away_open">打开 Tailscale</string>
@@ -625,12 +625,12 @@
     <string name="pair_shared_network">共享网络上也可以安全配对。只有你的 Mac 会显示与手机一致的配对码，传输内容均已加密</string>
     <string name="widget_battery_title">Mac 电量</string>
     <string name="widget_battery_note">用圆环显示 Mac 电量</string>
-    <string name="changes_title">更改</string>
+    <string name="changes_title">更新日志</string>
     <string name="changes_note">各版本的更新内容</string>
     <string name="update_done_note">查看更新内容</string>
     <string name="changes_next">下一版本</string>
-    <string name="changes_open">打开</string>
-    <string name="changes_closed">已关闭</string>
+    <string name="changes_open">已展开</string>
+    <string name="changes_closed">已收起</string>
     <string name="whats_new_title">AndroMac %1$s 新功能</string>
     <string name="whats_new_windows">在 Mac 上使用手机应用</string>
     <string name="whats_new_windows_body">用 Mac 的鼠标和键盘操作手机应用</string>
@@ -642,7 +642,7 @@
     <string name="whats_new_remote_body">在 Mac 上授权后，即可将手机用作触控板和键盘</string>
     <string name="whats_new_away">外网连接</string>
     <string name="whats_new_away_body">通过其他网络连接 Mac。默认关闭，需手动开启。</string>
-    <string name="whats_new_all">全部更改</string>
+    <string name="whats_new_all">查看全部更新</string>
     <string name="whats_new_continue">继续</string>
     <string name="onboarding_feature_notifications">通知</string>
     <string name="onboarding_feature_notifications_body">在 Mac 上查看和回复通知</string>
