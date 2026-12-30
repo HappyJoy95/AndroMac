@@ -17,6 +17,7 @@
 | 双端隔离准备 | dev.andromac.debug | dev.andromac.zhtrial | 可复现的临时副本已通过 Swift 256 项，打包与实机结果见下文。 |
 | 测试包兼容与引导复核 | 调试包按本地构建比较版本 | 修正系统权限名称与查询 | 第 2 版联网复现同版本误报。第 3 版保留提交号，正式包更新逻辑不变。Mac 新隔离副本 Swift 256 项通过。 |
 | 自有仓库更新检查 | 第 4 版 165 项通过 | 第 4 版 257 项通过 | 两端正式版、测试版、手动和自动检查均指向 HappyJoy95/AndroMac。更新页标明仓库，忽略原项目缓存。 |
+| 第 5 版通知交互 | 首页和设置显示锁屏筛选条件 | 通知清除改为原地确认 | 中文打包构建与模拟器覆盖升级已复测。 |
 
 主资源已译完。运行结果按构建版本和验证环境分别记录，见[本轮验收](#本轮验收)。
 
@@ -47,7 +48,7 @@ git diff --check
 
 ### 与英文相同的 11 项
 
-逐键对照 Android 572 项和 Mac 907 项（含快捷指令及权限）。以下保留原文，其余均已翻译或调整格式。保留同文清单后才移除完成文件的 TODO。
+逐键对照 Android 572 项和 Mac 908 项（含快捷指令及权限）。以下保留原文，其余均已翻译或调整格式。保留同文清单后才移除完成文件的 TODO。
 
 | 平台 | 键 | 理由 |
 | --- | --- | --- |
@@ -62,13 +63,13 @@ git diff --check
 ## 构建与隔离
 
 ```sh
-# 对应下表的构建源码为 e9d14e0。其他版本使用各自的提交号和递增的构建号。
+# 第 5 版在 7bfb76f 源码上构建。第 4 版对应 e9d14e0 和构建号 4。
 REV=$(git rev-parse --short HEAD)
 TRIAL=$(mktemp -d)/src
 bash macos/scripts/fetch-scrcpy.sh
 python3 scripts/prepare-zh-trial.py "$TRIAL"
-(cd "$TRIAL/macos" && swift test && ANDROMAC_COMMIT="$REV" ANDROMAC_BUILD=4 CODESIGN_IDENTITY=- ./build.sh)
-(cd android && ./gradlew --no-daemon --console=plain :vectors:test :app:lintDebug :app:assembleDebug "-PandromacCommit=$REV" -PandromacBuild=4)
+(cd "$TRIAL/macos" && swift test && ANDROMAC_COMMIT="$REV" ANDROMAC_BUILD=5 CODESIGN_IDENTITY=- ./build.sh)
+(cd android && ./gradlew --no-daemon --console=plain :vectors:test :app:lintDebug :app:assembleDebug "-PandromacCommit=$REV" -PandromacBuild=5)
 ```
 
 使用新目录生成测试副本。Mac 产物是 `$TRIAL/macos/build/AndroMac.app`，Android 产物是 `android/app/build/outputs/apk/debug/app-debug.apk`。不要直接启动未隔离的本地 Mac 构建。
@@ -99,9 +100,18 @@ python3 scripts/prepare-zh-trial.py "$TRIAL"
 
 ## 本轮验收
 
-2026-12-30 · AndroMac 2.0.0 简体中文测试版。第 2 版 `a49aa5c` 用于两台实体设备联测，第 3 版 `5d0f6af` 用于兼容性及回归测试。第 4 版 `e9d14e0` 为本地候选包，包含 `00881b3` 的更新源迁移。没有替换日用版，没有在 GitHub 发布安装包。
+2026-12-30 · AndroMac 2.0.0 简体中文测试版。第 2 版 `a49aa5c` 用于两台实体设备联测，第 3 版 `5d0f6af` 用于兼容性及回归测试。第 4 版 `e9d14e0` 为此前的本地候选包，包含 `00881b3` 的更新源迁移。第 5 版仅更新中文测试版，官方版保留。
 
-### 构建记录
+### 第 5 版 · 通知交互与覆盖升级
+
+- 构建源码为 `7bfb76f`，两个平台的内部构建号均为 5。沿用第 4 版的更新仓库，未公开发布安装包。
+- Mac 菜单栏的通知区首次点「全部清除」后，同一位置显示「确认？」。第二次点击才清除首次点击时面板内的通知，不增加过渡特效。单条通知、剪贴板、主窗口和菜单的清除入口保留原逻辑。
+- 中文发布构建在隔离演示模式下通过原生按钮测试。首次点击前后按钮均为 70 × 26 点，位置相同，模拟通知保留 6 条。第二次点击后为 0 条，全程没有确认弹窗。未操作真实通知。更早的面板外历史与两次点击间新到的通知由代码按标识保留，此次未单独做动态注入测试。
+- Android 13 模拟器从第 2 版直接覆盖升级，应用语言、通知使用权和「仅在手机锁屏时发送」开关保留。开启时首页和设置均显示该条件，关闭后恢复原摘要。旧版启动时模拟器系统界面一度无响应，恢复后重跑通过。手机端未改动通知筛选逻辑。
+- 双端共 1,480 项中文资源，Mac 888 项界面文字、15 项快捷指令和 5 项权限说明，Android 572 项。Swift 257 项、Android 165 项通过，Android Lint 为 0 错误、17 个警告。Mac ZIP 解压后与构建产物一致，主应用和共享扩展通过签名验证。APK 签名与第 2 版一致。两端均已核对包内版本、许可及更新源。
+- 以上只覆盖简中新增功能与打包回归。第 5 版未完成真机联测，早期版本的锁屏音乐、网络恢复和热点待验项仍保留。
+
+### 第 4 版构建记录
 
 - Apple Silicon，macOS 27.3，Xcode 27.2，Swift 6.4.2，JDK 25.0.2，Gradle 9.9.4，Android 编译 SDK 37.2，Build Tools 37.0.0。Android 测试设备为 Android 13 模拟器及澎湃 OS 4 手机。
 - 第 4 版资源检查共 1,479 项。Mac 主应用及共享扩展中的 887 项界面文字、15 项快捷指令和 5 项权限说明均与中文源文件一致。包内元数据包含 8 个操作和 8 个自动快捷指令条目，中文训练资源存在。APK 中 572 项全部找到，含 8 组复数。没有缺项、空值、重复键和参数错配。Swift 提取结果为 887 项，中文缺失和多余均为 0。土耳其语原有一条多余的 `How it works`。
@@ -114,17 +124,19 @@ python3 scripts/prepare-zh-trial.py "$TRIAL"
 
 | 文件 | SHA-256 |
 | --- | --- |
+| `AndroMac-2.0.0-zh.5-android.apk` | `75bd1ee244c15ca2c1479d34ba40a8355e3a5f2d00e382783340284508953d97` |
+| `AndroMac-2.0.0-zh.5-macOS-arm64.zip` | `e19e8918d8abbb54d31d2e5dbc7528875b26ab98513f9baa2c7283ab28dfc48f` |
 | `AndroMac-2.0.0-zh.4-android.apk` | `4dcaa69dee7aa1af938b2576aaa9da87eba86f03ba16cb6751fff2e80ccafc57` |
 | `AndroMac-2.0.0-zh.4-macOS-arm64.zip` | `4cc18a6ac15b5715123780dca5bed499d9bbbd1ff04d0fd0173c8d2a35d5f518` |
 
 ### 应用更新来源
 
-- 第 4 版读取 [HappyJoy95/AndroMac Releases](https://github.com/HappyJoy95/AndroMac/releases)。手动与定期检查走同一条路径。页面中的“自动更新”标题列出仓库名。仅提交代码、推分支或打普通标签都不会自动成为可用更新。测试版开关会同步到已连接设备。
+- 第 4 版起读取 [HappyJoy95/AndroMac Releases](https://github.com/HappyJoy95/AndroMac/releases)。手动与定期检查走同一条路径。页面中的“自动更新”标题列出仓库名。仅提交代码、推分支或打普通标签都不会自动成为可用更新。测试版开关会同步到已连接设备。
 - 正式版读取 `/repos/HappyJoy95/AndroMac/releases/latest`。测试通道读取 `/repos/HappyJoy95/AndroMac/releases?per_page=10`，在最近的发布中选构建号最高的一项，包含正式版。两端仅接受本仓库的 Release 页面和下载地址。上游项目介绍、署名、帮助及独立的 scrcpy 更新仍指向各自来源。
 - 版本号沿用 `v2.0.1` 等三段式标签。若同版本需区分构建号，发布说明末尾沿用 `<!-- Build 5 · commit abc1234 · version 2.0.0 -->` 格式，数字与提交号需对应实际构建。测试通道依赖构建号。没有构建号的正式发布只按版本号比较。
 - 联网验收时仓库没有 Release。正式通道收到 404，最近发布列表收到 200 和空数组。Android 原包的手动、测试通道及到期启动检查均通过，页面显示“暂无可用更新”，验证后将测试机检查频率恢复为“从不”。Mac 使用独立偏好域的调试副本调用原有手动和到期检查，确认三条路径都访问本仓库并返回无可用更新，未启动安装。
 - 首次网络复测遇到 GitHub 匿名请求限流，检查剩余额度为 0。按接口提供的重置时间复测通过。另一次 Mac 隔离测试发现测试进程共用了新建的测试偏好域，用该域清除本轮检查时间后分别通过三种检查，未触及日用版或真机联测版。脱敏记录见本地 `qa/check4/mac-{manual,beta,auto}.log`、`qa/check4/daily-end.txt` 和 `qa/android/auto-live4.png`。
-- 本轮只切换检查来源。仍保留现有包标识、签名、校验和验证逻辑。当前 ZIP 和调试 APK 供本机测试。未完成独立的正式签名与在线安装验证。旧版程序内置旧地址，需要安装新构建才能使用新来源。
+- 第 4 版只切换检查来源。仍保留现有包标识、签名、校验和验证逻辑。当前 ZIP 和调试 APK 供本机测试。未完成独立的正式签名与在线安装验证。旧版程序内置旧地址，需要安装新构建才能使用新来源。
 - 源码和修改说明保留 [GPL](../LICENSE)、[附加条款](../NOTICE) 和[第三方声明](../licenses/THIRD-PARTY-NOTICES.md)。对外发布修改版前需按[上游名称及图标说明](TRADEMARKS.md) 使用独立标识，保留原作者署名和修改日期，随包提供可取得的完整对应源码及构建说明。未经确认不推送发布标签，不运行发布工作流。
 
 ### 各项结果
