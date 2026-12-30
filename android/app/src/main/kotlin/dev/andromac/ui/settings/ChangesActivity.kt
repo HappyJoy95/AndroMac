@@ -67,7 +67,9 @@ class ChangesActivity : ComponentActivity() {
         lifecycleScope.launch {
             releases = withContext(Dispatchers.IO) {
                 val files = assets.list("licenses").orEmpty()
-                val file = listOf(language.toLanguageTag(), language.language).map { "CHANGELOG.$it.txt" }.firstOrNull { it in files } ?: "CHANGELOG.txt"
+                // Android can report zh-Hans-CN even for the zh-CN resources.
+                val tag = if (language.language == "zh" && language.script == "Hans") "zh-CN" else language.toLanguageTag()
+                val file = listOf(tag, language.language).map { "CHANGELOG.$it.txt" }.firstOrNull { it in files } ?: "CHANGELOG.txt"
                 assets.open("licenses/$file").bufferedReader().use { it.readText() }
                     .split(Regex("(?m)^## ")).drop(1).map(::release).filter { it.lines.isNotEmpty() }
             }
@@ -166,11 +168,11 @@ private val PICTURE = Regex("""!\[([^]]*)]\(\S*/([\w-]+\.webp)\)""")
 
 /** The headings every release uses. */
 private val HEADINGS = mapOf(
-    R.drawable.ic_star to setOf("Highlights", "Öne çıkanlar"),
-    R.drawable.ic_tune to setOf("New", "Yeni"),
-    R.drawable.ic_timer to setOf("Faster", "Daha hızlı"),
-    R.drawable.ic_info to setOf("Changed", "Değişenler"),
-    R.drawable.ic_lock to setOf("Security", "Güvenlik"),
-    R.drawable.ic_check to setOf("Fixed", "Düzeltilenler"),
-    R.drawable.ic_update to setOf("After the update", "Güncellemeden sonra"),
+    R.drawable.ic_star to setOf("Highlights", "Öne çıkanlar", "亮点"),
+    R.drawable.ic_tune to setOf("New", "Yeni", "新增功能"),
+    R.drawable.ic_timer to setOf("Faster", "Daha hızlı", "性能优化"),
+    R.drawable.ic_info to setOf("Changed", "Değişenler", "改进"),
+    R.drawable.ic_lock to setOf("Security", "Güvenlik", "安全性"),
+    R.drawable.ic_check to setOf("Fixed", "Düzeltilenler", "问题修复"),
+    R.drawable.ic_update to setOf("After the update", "Güncellemeden sonra", "更新后"),
 )

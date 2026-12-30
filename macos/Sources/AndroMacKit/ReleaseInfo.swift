@@ -114,7 +114,10 @@ public struct Release: Equatable, Sendable {
     }
     public static let repositoryURL = URL(string: "https://github.com/\(repo)")!
     public static func changelogURL(language: String) -> URL {
-        repositoryURL.appending(path: "blob/main/CHANGELOG\(["tr"].contains(language) ? ".\(language)" : "").md")
+        if language == "zh-CN" {
+            return URL(string: "https://github.com/HappyJoy95/AndroMac/blob/zh-hans/CHANGELOG.zh-CN.md")!
+        }
+        return repositoryURL.appending(path: "blob/main/CHANGELOG\(["tr"].contains(language) ? ".\(language)" : "").md")
     }
     /// How Android itself keeps the phone open near this Mac (Extend Unlock).
     public static func stayOpenURL(language: String) -> URL {

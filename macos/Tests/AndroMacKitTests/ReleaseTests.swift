@@ -196,6 +196,7 @@ struct ReleaseTests {
         #expect(own("de") == "- eins\n- end")
         #expect(own("pt-BR") == "- one\n- end")
         #expect(Release.privacyURL(language: "de").path().hasSuffix("/privacy/"))
+        #expect(Release.changelogURL(language: "zh-CN").lastPathComponent == "CHANGELOG.zh-CN.md")
         #expect(Release.changelogURL(language: "tr").lastPathComponent == "CHANGELOG.tr.md")
         #expect(Release.changelogURL(language: "de").lastPathComponent == "CHANGELOG.md")
         #expect(Release.stayOpenURL(language: "tr").absoluteString.hasSuffix("GUIDE.tr.md#telefonu-mac-yan%C4%B1ndayken-a%C3%A7%C4%B1k-tutma"))
