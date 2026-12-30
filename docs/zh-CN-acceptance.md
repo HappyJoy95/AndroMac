@@ -16,8 +16,9 @@
 | 中文更新日志 | 离线阅读通过 | 链接单测通过 | 19 组版本标题与原文一致，Android 简中系统实际打开中文日志，Swift 256 项、Android 163 项测试均通过。 |
 | 双端隔离准备 | dev.andromac.debug | dev.andromac.zhtrial | 可复现的临时副本已通过 Swift 256 项，打包与实机结果见下文。 |
 | 测试包兼容与引导复核 | 调试包按本地构建比较版本 | 修正系统权限名称与查询 | 第 2 版联网复现同版本误报。第 3 版保留提交号，正式包更新逻辑不变。Mac 新隔离副本 Swift 256 项通过。 |
+| 自有仓库更新检查 | 第 4 版 165 项通过 | 第 4 版 257 项通过 | 两端正式版、测试版、手动和自动检查均指向 HappyJoy95/AndroMac。更新页标明仓库，忽略原项目缓存。 |
 
-主资源已译完。下表的覆盖率不代表运行时验收。原版曾显示手机音乐，不能作为中文版通过的证据。
+主资源已译完。运行结果按构建版本和验证环境分别记录，见[本轮验收](#本轮验收)。
 
 ## 持续模式执行顺序
 
@@ -61,23 +62,24 @@ git diff --check
 ## 构建与隔离
 
 ```sh
+# 对应下表的构建源码为 e9d14e0。其他版本使用各自的提交号和递增的构建号。
 REV=$(git rev-parse --short HEAD)
 TRIAL=$(mktemp -d)/src
 bash macos/scripts/fetch-scrcpy.sh
 python3 scripts/prepare-zh-trial.py "$TRIAL"
-(cd "$TRIAL/macos" && swift test && ANDROMAC_COMMIT="$REV" ANDROMAC_BUILD=3 CODESIGN_IDENTITY=- ./build.sh)
-(cd android && ./gradlew --no-daemon --console=plain :vectors:test :app:lintDebug :app:assembleDebug "-PandromacCommit=$REV" -PandromacBuild=3)
+(cd "$TRIAL/macos" && swift test && ANDROMAC_COMMIT="$REV" ANDROMAC_BUILD=4 CODESIGN_IDENTITY=- ./build.sh)
+(cd android && ./gradlew --no-daemon --console=plain :vectors:test :app:lintDebug :app:assembleDebug "-PandromacCommit=$REV" -PandromacBuild=4)
 ```
 
 使用新目录生成测试副本。Mac 产物是 `$TRIAL/macos/build/AndroMac.app`，Android 产物是 `android/app/build/outputs/apk/debug/app-debug.apk`。不要直接启动未隔离的本地 Mac 构建。
 
-- Mac 使用 `dev.andromac.zhtrial`、独立的钥匙串服务、数据目录、分享扩展和局域网显示名「Mac 中文测试」。不注册正式版的 URL 类型，不清理其他实例的 adb 监听器，投屏辅助命令指向 Android 测试包。从第 3 版起，两端测试副本默认关闭上游自动检查和自动安装。手动检查按本地构建规则比较版本号，诊断仍显示实际提交号。两端均不要通过上游更新入口安装正式包。
+- Mac 使用 `dev.andromac.zhtrial`、独立的钥匙串服务、数据目录、分享扩展和局域网显示名「Mac 中文测试」。不注册正式版的 URL 类型，不清理其他实例的 adb 监听器，投屏辅助命令指向 Android 测试包。从第 3 版起，两端测试副本首次运行默认关闭自动检查和自动安装。原有用户设置在升级时保留。第 3 版仅比较上游版本号。第 4 版改用本仓库的发布记录，规则见下文。
 - macOS 27.3 上用 Xcode 27.2 直接编译上游代码时，`MacControl.swift:31` 缺少 `kAXTrustedCheckOptionTargetBundleIdentifier` 及目标常量，`Intents.swift` 缺少 `ToolIntent`。第 2 版在旧 SDK 下只靠系统事件权限预检，授权后可能需要重启。第 3 版在 27.3 及以上系统通过 ApplicationServices 读取相同的两个公开常量，执行与上游一致的目标权限查询。常量不可用时仍返回未授权。低于 27.3 的 SDK 构建仍省略新版 Siri 自动选取声明。常规 App Intents 和快捷指令仍参与打包。
 - 本机 Mac 包使用临时签名，不含依赖团队签名和共享容器的桌面小组件，未进行 Apple 公证。Android 使用调试签名。手机首次配对请使用同批 APK，Mac 入门页提供的上游二维码会下载正式版。
 
-- [ ] 记录提交、操作系统、工具链、构建命令、产物路径和 SHA-256。检查应用包及 APK 中实际包含简体中文。测试失败需保存首个有效错误及复测结果。
-- [ ] Android debug 包名应为 dev.andromac.debug，安装前复核。Mac 在独立测试用户或隔离环境运行，同标识应用仅改文件名仍可能共用偏好和钥匙串。不得覆盖正式版、删除配对、重置原应用或更改原签名。未经授权不发布安装包。
-- [ ] 截图、日志和设备信息留在本地，公开仓库仅写脱敏结论。禁止提交配对码、密钥、真实通知、联系人及设备地址。
+- [x] 记录提交、操作系统、工具链、构建命令、产物路径和 SHA-256。检查应用包及 APK 中实际包含简体中文。测试失败需保存首个有效错误及复测结果。
+- [x] Android debug 包名应为 dev.andromac.debug，安装前复核。Mac 在独立测试用户或隔离环境运行，同标识应用仅改文件名仍可能共用偏好和钥匙串。不得覆盖正式版、删除配对、重置原应用或更改原签名。未经授权不发布安装包。
+- [x] 截图、日志和设备信息留在本地，公开仓库仅写脱敏结论。禁止提交配对码、密钥、真实通知、联系人及设备地址。
 
 ## 实机验收矩阵
 
@@ -92,8 +94,54 @@ python3 scripts/prepare-zh-trial.py "$TRIAL"
 | 05 | 在测试播放中依次暂停、继续、切歌、拖动进度、调节音量并恢复 | 手机实际响应，Mac 状态回传。播放器不支持的操作单列，不以按钮出现代替成功 |
 | 06 | 锁屏播放、断网后恢复、重启测试应用 | 离线、重连提示准确，恢复后控件和进度可用，无需重配 |
 | 07 | 用测试通知、计时器、空列表、复制和小文件传输覆盖成功及取消 | 标题、数量、剩余时间、动作和结束状态准确，无裸占位符 |
-| 08 | 检查通话、短信、投屏、更新、重置确认和错误帮助 | 操作对象、方向、权限和后果明确。停在确认前，不发真实短信、不重置 |
+| 08 | 检查通话、短信、投屏、更新、重置确认和错误帮助 | 操作对象、方向、权限和后果明确。核对危险操作的说明后取消，不发真实短信、不重置 |
 | 09 | 打开小组件、共享菜单、快捷指令、权限弹窗和窄窗口，放大手机字体 | 中文不重叠、不裁掉关键信息，按钮及辅助功能标签可识别 |
+
+## 本轮验收
+
+2026-12-30 · AndroMac 2.0.0 简体中文测试版。第 2 版 `a49aa5c` 用于两台实体设备联测，第 3 版 `5d0f6af` 用于兼容性及回归测试。第 4 版 `e9d14e0` 为本地候选包，包含 `00881b3` 的更新源迁移。没有替换日用版，没有在 GitHub 发布安装包。
+
+### 构建记录
+
+- Apple Silicon，macOS 27.3，Xcode 27.2，Swift 6.4.2，JDK 25.0.2，Gradle 9.9.4，Android 编译 SDK 37.2，Build Tools 37.0.0。Android 测试设备为 Android 13 模拟器及澎湃 OS 4 手机。
+- 第 4 版资源检查共 1,479 项。Mac 主应用及共享扩展中的 887 项界面文字、15 项快捷指令和 5 项权限说明均与中文源文件一致。包内元数据包含 8 个操作和 8 个自动快捷指令条目，中文训练资源存在。APK 中 572 项全部找到，含 8 组复数。没有缺项、空值、重复键和参数错配。Swift 提取结果为 887 项，中文缺失和多余均为 0。土耳其语原有一条多余的 `How it works`。
+- Swift 43 组 257 项、Android 31 组 165 项通过。Android Lint 为 0 错误、17 个布局和 API 相关警告。Swift 构建仍有 libiroh 最低系统版本与部署目标不一致、旧构建系统弃用提示。在本机完成打包，未验证较早的 macOS 版本。
+- 初次直接构建因 27.2 SDK 缺少 27.3 API 失败，使用上述隔离构建脚本重试通过。首次互通测试遇到 Gradle 冷启动超出等待时间，预热后重试，两个模式各 12 帧双向顺序均通过。仅做现有实现的互通和功能验证。
+- 自动更新迁移前，新的 Android 更新源断言共 13 项失败。切换后全部通过。通过新旧仓库的模拟发布记录验证版本比较、没有发布、附带外部下载地址的处理。第 3 版模拟器中预置上游 9.9.9 缓存，原位升级第 4 版后未提示此版本，配对自动恢复。Mac 测试副本用进程内临时偏好确认忽略上游缓存，仍能读取本仓库缓存。
+- 第 4 版 APK 和之前两版的调试证书一致。确认 APK 名称、包名、版本号、资源和许可。Mac 压缩包解压后逐文件对比一致，主应用和共享扩展的临时签名均通过严格验证。桌面小组件和 Apple 公证限制见上文。
+
+本地交付目录为 `~/Downloads/AndroMac-zh-CN/`，以下校验值只对应本次生成的文件。签名、签名时间或构建环境变化可改变校验值。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `AndroMac-2.0.0-zh.4-android.apk` | `4dcaa69dee7aa1af938b2576aaa9da87eba86f03ba16cb6751fff2e80ccafc57` |
+| `AndroMac-2.0.0-zh.4-macOS-arm64.zip` | `4cc18a6ac15b5715123780dca5bed499d9bbbd1ff04d0fd0173c8d2a35d5f518` |
+
+### 应用更新来源
+
+- 第 4 版读取 [HappyJoy95/AndroMac Releases](https://github.com/HappyJoy95/AndroMac/releases)。手动与定期检查走同一条路径。页面中的“自动更新”标题列出仓库名。仅提交代码、推分支或打普通标签都不会自动成为可用更新。测试版开关会同步到已连接设备。
+- 正式版读取 `/repos/HappyJoy95/AndroMac/releases/latest`。测试通道读取 `/repos/HappyJoy95/AndroMac/releases?per_page=10`，在最近的发布中选构建号最高的一项，包含正式版。两端仅接受本仓库的 Release 页面和下载地址。上游项目介绍、署名、帮助及独立的 scrcpy 更新仍指向各自来源。
+- 版本号沿用 `v2.0.1` 等三段式标签。若同版本需区分构建号，发布说明末尾沿用 `<!-- Build 5 · commit abc1234 · version 2.0.0 -->` 格式，数字与提交号需对应实际构建。测试通道依赖构建号。没有构建号的正式发布只按版本号比较。
+- 联网验收时仓库没有 Release。正式通道收到 404，最近发布列表收到 200 和空数组。Android 原包的手动、测试通道及到期启动检查均通过，页面显示“暂无可用更新”，验证后将测试机检查频率恢复为“从不”。Mac 使用独立偏好域的调试副本调用原有手动和到期检查，确认三条路径都访问本仓库并返回无可用更新，未启动安装。
+- 首次网络复测遇到 GitHub 匿名请求限流，检查剩余额度为 0。按接口提供的重置时间复测通过。另一次 Mac 隔离测试发现测试进程共用了新建的测试偏好域，用该域清除本轮检查时间后分别通过三种检查，未触及日用版或真机联测版。脱敏记录见本地 `qa/check4/mac-{manual,beta,auto}.log`、`qa/check4/daily-end.txt` 和 `qa/android/auto-live4.png`。
+- 本轮只切换检查来源。仍保留现有包标识、签名、校验和验证逻辑。当前 ZIP 和调试 APK 供本机测试。未完成独立的正式签名与在线安装验证。旧版程序内置旧地址，需要安装新构建才能使用新来源。
+- 源码和修改说明保留 [GPL](../LICENSE)、[附加条款](../NOTICE) 和[第三方声明](../licenses/THIRD-PARTY-NOTICES.md)。对外发布修改版前需按[上游名称及图标说明](TRADEMARKS.md) 使用独立标识，保留原作者署名和修改日期，随包提供可取得的完整对应源码及构建说明。未经确认不推送发布标签，不运行发布工作流。
+
+### 各项结果
+
+以下证据均相对本地交付目录。模拟数据仅用于验证对应路径，未上传任何截图或测试日志。
+
+| 编号 | 结果及范围 | 证据与待验项 |
+| --- | --- | --- |
+| 01 | 隔离环境通过。Mac 分别以系统简中、中文、英文和土耳其文启动。Android 第 3 版切换三种语言后重启并切回跟随系统。第 4 版升级后仍跟随系统。 | `qa/mac-language.txt`、`qa/build4/`、`qa/android/*restart3.png`。实体设备未逐个切换语言。 |
+| 02 | 第 2 版真机配对通过。隔离设备先拒绝，再重试并核对配对码，确认前未建立信任。第 4 版升级重连并完成另一组配对。 | `qa/fixture/host.log`、`qa/control4/host.log`。不保留实际配对码。 |
+| 03 | 隔离设备通知权限拒绝、授权恢复、连接帮助通过。第 2 版实体 Mac 实测权限开启后，重新启动测试应用能读到“已允许”。 | `qa/android/listener-*.png`、`qa/android/help-pair.png`、`qa/android/pad4-permission.png`。厂商特有保活菜单仍待核对。 |
+| 04 | 真机第 2 版已确认封面与进度正常，Mac 菜单可见音乐控件。隔离环境收到歌名、歌手、封面与时长。明暗模式长标题省略，按钮未被遮挡。 | `qa/mac/music4.png`、`qa/mac/dark4.png`。模拟内容与真机分开记录。 |
+| 05 | 真机第 2 版已确认暂停、继续、切歌、拖动进度和调音量正常。隔离环境第 3、4 版各通过 9 次状态变化，暂停定位至 92,340 毫秒，音量从 5 降至 4 后恢复 5。 | `qa/fixture/media.log`、`qa/fixture/media4.log`。未远程改变用户播放器状态。 |
+| 06 | 隔离环境通过。第 3 版模拟器锁屏后可暂停、定位、继续。第 4 版在无密码锁屏、系统休眠状态下复测了完整的 9 项播放控制操作。中断测试连接后显示“正在连接…”及“等待 Mac 响应”，恢复后自动连回。重启 Android 后无需重配。第 2 版真机重启 Mac 测试应用后也自动重连。 | `qa/fixture/locked4.txt`、`qa/fixture/locked-media4.log`、`qa/android/interrupted4.png`、`qa/android/recovered4.png`。澎湃 OS 4 锁屏和同网中断恢复尚待实测。手机自身作为热点单列，不能替代普通 Wi-Fi 重连测试。 |
+| 07 | 隔离环境通过测试通知、计时器、空列表、双向文字、取消分享及通知结束。第 2 版真机取消文件发送无历史，再发送 104 字节合成文本收到送达回执。 | `qa/fixture/clipboard-result.txt`、`qa/file-transfer-test.txt`。没有读取手机上的用户文件。 |
+| 08 | 已验通话和短信权限说明、屏幕与控制、控制关闭和待授权状态、更新日志、重置确认及取消、错误帮助。未拨号、发送短信或重置。 | `qa/android/call-guide3.png`、`qa/android/sms-guide3.png`、`qa/android/reset-confirm.png`、`qa/mac/help4.png`。投屏仅核对入口和权限说明。 |
+| 09 | Android 两个小组件预览和 4×2 桌面实例、分享确认、135% 字号通过。Mac 主窗口 760 点、设置 980 点和快捷指令本地化资源通过。 | `qa/android/widget-*.png`、`qa/android/updates-big4.png`、`qa/mac/min-*.png`。Mac 小组件仅通过独立视图预览，系统注册受签名限制。共享扩展另用原控制器与包内资源验证打开提示、空选择、最多 50 个文件的说明和取消按钮（`qa/mac/share-ui4.png`）。Finder 实际调起和 Siri 语音执行未测。 |
 
 ## 交付条件
 
