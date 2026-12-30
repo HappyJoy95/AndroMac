@@ -7,7 +7,11 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/), sürüm numa
 `## Unreleased` altına yazılır; `VERSION` yükseltilince o bölüm yeni sürümün bölümü olur. Beta
 sürümler bunun yerine commit'lerini listeler.
 
-## Unreleased
+## 2.0.1 - 2026-12-30
+
+HappyJoy95 tarafından geliştirilen AshuiLink, AndroMac 2.0.0 tabanlı bağımsız bir sürümdür. İlk sürümde Basitleştirilmiş Çince desteği, bildirimleri yerinde onaylayarak silme, kilit ekranı filtresi göstergesi ve üç parmakla sürükleme eklendi. İki uygulamayı kurup yeniden eşleyin. Android paketi ayrı bir anahtarla imzalandı. Mac sürümü yerel olarak imzalandı, Apple onayından geçmedi ve elle güncellenir.
+
+### Ana projeden alınan diğer değişiklikler
 
 - Arama sırasında sesi telefon, telefonun hoparlörü ve kulaklığın arasında Mac'ten değiştir, mikrofonunu oradan kapat. Bir kez Aramalar → Hoparlör ve sessiz'den açılır. Android 12 veya üstü.
 - Paylaş menüsünden Mac'e gönderirken her dosya küçük resmi ve boyutuyla görünüyor. Samsung telefonlarda bu pencere ve uygulamanın diğer soruları artık ekranın kenarlarına yapışmıyor.

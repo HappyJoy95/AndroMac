@@ -1,7 +1,12 @@
-> **非官方简体中文源码分支 · 2026-12-30**
-> HappyJoy95 在 [AndroMac](https://github.com/anilmetin0/AndroMac) 基础上修改了双端简体中文、隔离测试构建和应用更新检查。此分支只从 [HappyJoy95/AndroMac Releases](https://github.com/HappyJoy95/AndroMac/releases) 检查应用更新。下方为上游说明，安装链接和二维码指向原版。详见[构建与验收记录](docs/zh-CN-acceptance.md)和[许可说明](NOTICE)。
->
-> Unofficial source fork by HappyJoy95, modified on 2026-12-30. Changes cover Simplified Chinese, separate test builds and the update feed. The installation links below belong to the upstream project.
+# 阿水互联 AshuiLink 2.0.1
+
+[下载 Android 和 Mac 正式版](https://github.com/HappyJoy95/AndroMac/releases/tag/v2.0.1) · [改动和构建方法](docs/AshuiLink.md) · [更新日志](CHANGELOG.zh-CN.md) · [汉化验收记录](docs/zh-CN-acceptance.md)
+
+HappyJoy95 基于 [AndroMac](https://github.com/anilmetin0/AndroMac) 独立维护的简体中文分支。双端需重新配对。Mac 为 Apple 芯片版，采用本地签名，未经 Apple 公证。下方保留上游项目介绍，其中的安装命令、二维码及签名说明适用于原版。
+
+AshuiLink is an independent fork by HappyJoy95. The instructions and download links below describe the original project. See [NOTICE](NOTICE) for credits and license terms.
+
+---
 
 <h1 align="center">
   <picture>

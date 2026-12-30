@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""为并排验收准备独立的 Mac 源码副本。正式构建不调用此脚本。"""
+"""为并排验收准备独立的 Mac 源码副本。阿水互联发布脚本在此副本上应用独立标识和资源。"""
 
 from pathlib import Path
 import plistlib

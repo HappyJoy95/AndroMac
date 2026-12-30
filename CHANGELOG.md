@@ -7,7 +7,14 @@ The `## <version>` section matching the `VERSION` file is the notes of that stab
 New entries go under `## Unreleased`, which becomes the next version's section when `VERSION` is
 raised. Beta builds list their commits instead.
 
-## Unreleased
+## 2.0.1 - 2026-12-30
+
+AshuiLink is an independent fork of AndroMac 2.0.0 maintained by HappyJoy95. This first public build adds Simplified Chinese on Android and Mac, inline confirmation when clearing notifications, a lock-screen sync indicator and three-finger dragging. Install both apps and pair again. The Android app has its own signing key. The Mac build is ad-hoc signed, not notarized by Apple, and requires manual updates.
+
+- Two fingers scroll or right-click. Three fingers drag. Lift all fingers to drop.
+- Update checks use the fork’s GitHub releases. The Mac desktop widget is not included.
+
+### Other changes inherited from upstream
 
 - During a call, switch between the phone, its speaker and your headphones from the Mac, and mute yourself there. Turn it on once under Calls → Speaker and mute. Android 12 or later.
 - Sending to the Mac from the share menu shows each file with its picture and size. On Samsung phones this and every other question of the app no longer touches the edges of the screen.
