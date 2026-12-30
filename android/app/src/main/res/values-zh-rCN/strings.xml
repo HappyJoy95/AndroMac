@@ -116,7 +116,7 @@
     <string name="permissions_title">权限</string>
     <string name="permissions_all_granted">已全部授权</string>
     <plurals name="permissions_missing">
-        <item quantity="other">%d not granted</item>
+        <item quantity="other">还有 %d 项未授权</item>
     </plurals>
     <string name="permission_turn_on_again">重新开启</string>
     <string name="setup_notif_stopped">Android 已停止此服务，请在系统设置中关闭后重新开启</string>
@@ -135,19 +135,19 @@
     <string name="connection_section_macs">Mac 设备</string>
     <string name="macs_switches_note">同时配对多台 Mac 时，各设备的总开关不会同步。</string>
     <string name="connection_section_others">其他 Mac</string>
-    <string name="mac_forget_named">Forget %1$s</string>
+    <string name="mac_forget_named">忘记 %1$s</string>
     <string name="mac_add_first">配对 Mac</string>
     <string name="mac_add">配对另一台 Mac</string>
-    <string name="mac_last_seen">Last seen %1$s</string>
-    <string name="mac_forget_confirm">%1$s will be removed from this phone. To use it again, pair again.</string>
+    <string name="mac_last_seen">上次在线：%1$s</string>
+    <string name="mac_forget_confirm">将从这台手机移除 %1$s。下次使用时需要重新配对。</string>
     <string name="connection_now">立即连接</string>
 
     <!-- sync switches -->
-    <string name="sync_battery">Show the phone’s battery</string>
+    <string name="sync_battery">显示手机电量</string>
     <string name="settings_show_mac_battery">显示 Mac 电量</string>
     <string name="mac_battery_charging">充电中</string>
-    <string name="mac_battery_full_in">full in %1$s</string>
-    <string name="mac_battery_left">%1$s left</string>
+    <string name="mac_battery_full_in">预计 %1$s 后充满</string>
+    <string name="mac_battery_left">剩余 %1$s</string>
     <string name="mac_battery_plugged_in">已接通电源</string>
     <string name="sync_clipboard">剪贴板</string>
     <string name="sync_notifications">通知</string>
@@ -177,7 +177,7 @@
     <string name="icon_sunset">日落色</string>
     <string name="icon_graphite">石墨色</string>
     <string name="icon_light">浅色</string>
-    <string name="settings_icon_note">Changes when you leave AndroMac. You may need to add its home screen shortcut again</string>
+    <string name="settings_icon_note">离开 AndroMac 后生效。你可能需要重新添加主屏幕快捷方式</string>
     <string name="settings_updates">更新</string>
     <string name="settings_setup">设置指南</string>
     <string name="settings_devices">Mac 设备</string>
@@ -186,17 +186,17 @@
     <string name="settings_mac_address_auto">自动</string>
     <string name="settings_mac_address_pair">请先配对 Mac</string>
     <string name="settings_mac_address_label">IP 地址或主机名</string>
-    <string name="settings_mac_address_hint">Leave blank for automatic discovery. Use [IPv6]:port to specify a port.</string>
-    <string name="settings_mac_address_invalid">Enter an address and a valid port. You can omit the port if it is already known.</string>
+    <string name="settings_mac_address_hint">留空以自动发现 Mac。如需指定端口，请使用 [IPv6]:端口 格式。</string>
+    <string name="settings_mac_address_invalid">请输入地址和有效端口。如果已知端口，可省略端口号。</string>
     <string name="settings_mac_address_save">保存</string>
     <string name="help_away">外网连接</string>
-    <string name="help_away_steps">At home, turn on Settings → Phones → Reach this Mac from anywhere on the Mac and let the phone connect once. After that it finds the Mac on mobile data or another Wi-Fi. If you use your own VPN instead and the phone cannot connect, copy the Mac’s VPN address from Mac Settings → Phones → Away from home and enter it in Settings → Advanced → Mac’s address.</string>
+    <string name="help_away_steps">在家时，先在 Mac 上打开“设置 → 手机 → 允许从其他网络连接这台 Mac”，让手机连接一次。之后，手机就能通过移动数据或其他 Wi-Fi 找到 Mac。如果你使用自己的 VPN 且手机无法连接，请在 Mac 的“设置 → 手机 → 外网连接”中复制 Mac 的 VPN 地址，再填入手机的“设置 → 高级 → Mac 地址”。</string>
     <string name="settings_advanced">高级</string>
     <string name="settings_media_note">在 Mac 上显示手机歌曲，在手机播放器中显示 Mac 歌曲</string>
     <string name="settings_live">实时活动</string>
     <string name="settings_live_note">Timers, recordings, routes, workouts and deliveries</string>
     <string name="settings_battery_note">在 Mac 上</string>
-    <string name="settings_setup_note">Review setup and permissions</string>
+    <string name="settings_setup_note">查看设置步骤和权限</string>
     <string name="summary_off">关闭</string>
     <string name="calls_title">通话</string>
     <string name="calls_intro">Answering from the Mac works without these.</string>
@@ -377,14 +377,14 @@
     <string name="apps_summary_limited" tools:ignore="PluralsCandidate">%1$d apps · %2$d limited</string>
 
     <!-- pairing -->
-    <string name="pairing_title">Pair with %1$s?</string>
-    <string name="pairing_question">Your Mac shows a code too. Tap Pair only if both are the same. If they differ, another device may be posing as your Mac: tap Reject.</string>
-    <string name="pairing_same_name">You already paired a Mac called %1$s. This is normal if it is a second Mac, or if you reinstalled AndroMac on it.</string>
-    <string name="pair_finish_on_mac">Click Pair on the Mac too</string>
+    <string name="pairing_title">与 %1$s 配对？</string>
+    <string name="pairing_question">Mac 上也会显示配对码。请仅在两边的配对码一致时轻点“配对”。如果不一致，可能有其他设备冒充你的 Mac，请轻点“拒绝”。</string>
+    <string name="pairing_same_name">你已经配对过一台名为 %1$s 的 Mac。如果这是另一台同名 Mac，或你在原来的 Mac 上重装了 AndroMac，出现此提示属正常情况。</string>
+    <string name="pair_finish_on_mac">请同时在 Mac 上点按“配对”</string>
     <string name="pairing_reject">拒绝</string>
     <string name="pairing_review">核对配对码</string>
     <string name="key_changed_title">无法识别这台 Mac</string>
-    <string name="key_changed_body">%1$s does not match the Mac saved on this phone.\n\nThat is normal if you reinstalled AndroMac on the Mac. Otherwise another device may be posing as it, so do not pair again.</string>
+    <string name="key_changed_body">%1$s 与手机上保存的 Mac 身份不符。\n\n如果你在 Mac 上重装了 AndroMac，出现此提示属正常情况。否则，可能有其他设备冒充你的 Mac，请勿重新配对。</string>
     <string name="key_changed_reset">重新配对</string>
 
     <!-- find my phone -->
@@ -395,13 +395,13 @@
     <string name="mirror_mic">Your Mac is listening through this phone’s microphone</string>
     <string name="mirror_stop">停止</string>
     <string name="find_channel">查找手机</string>
-    <string name="find_title">Ringing so you can find it</string>
-    <string name="find_text">Requested from your Mac</string>
+    <string name="find_title">正在响铃，方便你找到手机</string>
+    <string name="find_text">由你的 Mac 发起</string>
     <string name="find_stop">找到了</string>
 
     <!-- service -->
     <string name="tile_clip">发送剪贴板内容到 Mac</string>
-    <string name="tile_link">AndroMac connection</string>
+    <string name="tile_link">AndroMac 连接</string>
     <string name="notif_listener_label">AndroMac notification mirror</string>
     <string name="version_footer">AndroMac %1$s</string>
 
@@ -410,9 +410,9 @@
     <string name="channel_test">测试通知</string>
     <string name="fgs_starting">正在启动…</string>
     <string name="fgs_no_pair">没有已配对的 Mac</string>
-    <string name="mac_forgot_phone">This Mac no longer knows this phone</string>
-    <string name="fgs_key_changed">WARNING: Mac not recognized</string>
-    <string name="fgs_waiting">Waiting for approval: %1$s</string>
+    <string name="mac_forgot_phone">这台 Mac 已不再识别此手机</string>
+    <string name="fgs_key_changed">警告：无法识别这台 Mac</string>
+    <string name="fgs_waiting">等待批准：%1$s</string>
     <string name="fgs_connected">已连接到 %1$s</string>
 
     <!-- clipboard bridge -->
@@ -470,7 +470,7 @@
     <string name="tab_home">主页</string>
     <string name="tab_mac">Mac</string>
     <string name="settings_title">设置</string>
-    <string name="section_app">Privacy &amp; permissions</string>
+    <string name="section_app">隐私与权限</string>
     <string name="settings_help_about">帮助与关于</string>
     <string name="settings_about">关于</string>
     <string name="settings_source">AndroMac on GitHub</string>
@@ -478,14 +478,14 @@
     <string name="licenses_libraries">依赖库</string>
     <string name="settings_privacy">隐私政策</string>
     <string name="reset_title">重置 AndroMac</string>
-    <string name="reset_summary">Erase the pairing and all settings</string>
-    <string name="reset_confirm">This erases the pairing with your Mac, all settings, app notification choices, clipboard history and any pending update. The Mac will have to pair again.</string>
+    <string name="reset_summary">清除配对信息和所有设置</string>
+    <string name="reset_confirm">这会清除与 Mac 的配对信息、所有设置、各应用的通知偏好、剪贴板历史记录及待安装的更新。之后需要重新与 Mac 配对。</string>
     <string name="reset_action">重置</string>
 
     <!-- main screen: status with the Mac’s name -->
-    <string name="pair_code_with">%1$s · code %2$s</string>
-    <string name="macs_found">Found: %1$s</string>
-    <string name="pairing_others">Also on this network: %1$s</string>
+    <string name="pair_code_with">%1$s · 配对码 %2$s</string>
+    <string name="macs_found">已发现：%1$s</string>
+    <string name="pairing_others">同一网络上的其他设备：%1$s</string>
 
     <!-- clipboard history -->
     <string name="history_title">剪贴板历史记录</string>
@@ -506,7 +506,7 @@
     <!-- pairing chooser -->
     <string name="pair_choose_title">选择 Mac</string>
     <string name="pair_search_again">重新搜索</string>
-    <string name="pair_searching">Looking for Macs on this network…</string>
+    <string name="pair_searching">正在此网络中查找 Mac…</string>
     <string name="bt_pair_channel">蓝牙配对</string>
     <string name="bt_pair_title">Pair with %1$s</string>
     <string name="bt_pair_text">Tap to pair for calls on your Mac</string>
@@ -542,9 +542,9 @@
     <string name="disconnect">断开连接</string>
     <string name="state_disconnected">已断开连接</string>
     <string name="auto_connect">自动连接</string>
-    <string name="auto_connect_on">Connects whenever the Mac is in reach</string>
-    <string name="auto_connect_off">Connects only when you tap Connect</string>
-    <string name="disconnected_note">Stays off until you connect or reopen AndroMac</string>
+    <string name="auto_connect_on">Mac 可用时自动连接</string>
+    <string name="auto_connect_off">仅在轻点“连接”时连接</string>
+    <string name="disconnected_note">保持断开，直到你手动连接或重新打开 AndroMac</string>
     <string name="control_title">控制 Mac</string>
     <string name="control_trackpad">触控板</string>
     <string name="control_trackpad_help">Drag to move, tap to click. Two fingers scroll or right-click. Tap, then drag to hold.</string>
@@ -567,7 +567,7 @@
     <string name="control_player">Mac 播放器</string>
     <string name="control_muted">已静音</string>
     <string name="control_seek">歌曲播放进度</string>
-    <string name="control_seek_state">%1$s of %2$s</string>
+    <string name="control_seek_state">%1$s / %2$s</string>
     <string name="control_allow_on_mac">在 Mac 上允许</string>
     <string name="control_full_screen">全屏</string>
     <string name="control_full_screen_exit">退出全屏</string>
@@ -623,7 +623,7 @@
     <string name="widget_note">Your Mac’s battery, clipboard, files and volume</string>
     <string name="widget_control">控制</string>
     <string name="pair_known">曾经配对</string>
-    <string name="pair_shared_network">Safe on a shared network too: only your Mac shows the same code as this phone, and everything sent is encrypted</string>
+    <string name="pair_shared_network">共享网络上也可以安全配对。只有你的 Mac 会显示与手机一致的配对码，传输内容均已加密</string>
     <string name="widget_battery_title">Mac 电量</string>
     <string name="widget_battery_note">Your Mac’s battery as a ring</string>
     <string name="changes_title">更改</string>
