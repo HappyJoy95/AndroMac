@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- TODO translate -->
     <string name="app_name">AndroMac</string>
 
     <!-- status -->
@@ -202,11 +201,11 @@
     <string name="calls_intro">未授予这些权限也可以在 Mac 上接听来电。</string>
     <string name="calls_enable">最近通话和联系人</string>
     <string name="calls_enable_note">显示在 Mac 的“通话”页面</string>
-    <string name="version_mismatch_mac">Update AndroMac on your Mac</string>
-    <string name="version_mismatch_phone">Update AndroMac on this phone</string>
-    <string name="version_mismatch_sent">Update started on the Mac</string>
+    <string name="version_mismatch_mac">请更新 Mac 上的 AndroMac</string>
+    <string name="version_mismatch_phone">请更新这台手机上的 AndroMac</string>
+    <string name="version_mismatch_sent">Mac 已开始更新</string>
     <string name="update_card_title">有可用更新</string>
-    <string name="update_card_body">AndroMac %1$s · tap to install</string>
+    <string name="update_card_body">AndroMac %1$s · 轻点安装</string>
 
     <!-- Updates screen -->
     <string name="update_title">更新</string>
@@ -217,18 +216,18 @@
     <string name="update_weekly">每周</string>
     <string name="update_monthly">每月</string>
     <string name="update_never">从不</string>
-    <string name="update_on_play">Tap to update on Google Play</string>
+    <string name="update_on_play">轻点前往 Google Play 更新</string>
     <string name="update_status_never">从未检查</string>
     <string name="update_status_checking">正在检查…</string>
-    <string name="update_status_uptodate">Up to date · checked %1$s</string>
-    <string name="update_status_available">%1$s available · checked %2$s</string>
-    <string name="update_status_busy">Too many requests to GitHub from this network. Try again in an hour.</string>
-    <string name="update_status_error">Could not reach GitHub. Check the connection.</string>
+    <string name="update_status_uptodate">已是最新版本 · 上次检查：%1$s</string>
+    <string name="update_status_available">可更新至 %1$s · 上次检查：%2$s</string>
+    <string name="update_status_busy">当前网络向 GitHub 发送的请求过多。请一小时后重试。</string>
+    <string name="update_status_error">无法连接 GitHub，请检查网络。</string>
     <string name="update_downloading">正在下载…</string>
     <string name="update_verifying">正在检查下载文件…</string>
     <string name="update_installing">正在安装…</string>
-    <string name="update_available_body">AndroMac can download and install it now.</string>
-    <string name="update_available_page">The release page has the download.</string>
+    <string name="update_available_body">AndroMac 可以立即下载并安装此更新。</string>
+    <string name="update_available_page">可在版本发布页面下载。</string>
     <string name="update_install_now">立即安装</string>
     <string name="update_open_page">打开发布页面</string>
     <string name="update_later">稍后</string>
@@ -236,24 +235,24 @@
     <string name="update_notes_more">全部显示</string>
     <string name="update_notes_less">收起</string>
     <!-- updates -->
-    <string name="update_auto">Install updates automatically</string>
-    <string name="update_ready">Installs once you leave the app</string>
-    <string name="update_auto_ask">Asks once for permission to install apps</string>
+    <string name="update_auto">自动安装更新</string>
+    <string name="update_ready">离开应用后自动安装</string>
+    <string name="update_auto_ask">首次使用时会请求安装应用的权限</string>
     <string name="update_beta">测试版</string>
-    <string name="update_beta_hint">Test builds, new after every change. A connected Mac switches too</string>
-    <string name="update_done">AndroMac was updated to %1$s</string>
+    <string name="update_beta_hint">每次更改都会生成新的测试版，可能存在问题。已连接的 Mac 也会切换到测试版</string>
+    <string name="update_done">AndroMac 已更新至 %1$s</string>
     <string name="update_confirm">可以安装</string>
     <string name="update_download_install">下载并安装</string>
     <string name="update_retry">重试</string>
-    <string name="update_downloading_percent">Downloading… %1$d%%</string>
-    <string name="update_permission">Allow AndroMac to install apps, then tap the button again.</string>
-    <string name="update_failed_network">The download stopped. Check the connection.</string>
-    <string name="update_failed_checksum">The downloaded file is not the same as the published one.</string>
-    <string name="update_failed_no_asset">This release has no Android download.</string>
+    <string name="update_downloading_percent">正在下载… %1$d%%</string>
+    <string name="update_permission">请允许 AndroMac 安装应用，然后再次轻点此按钮。</string>
+    <string name="update_failed_network">下载中断，请检查网络。</string>
+    <string name="update_failed_checksum">下载的文件与发布的文件不一致。</string>
+    <string name="update_failed_no_asset">此版本未提供安卓安装包。</string>
     <string name="update_failed_cancelled">已取消安装。</string>
-    <string name="update_failed_conflict">This build cannot replace the installed app. Install it from the release page.</string>
-    <string name="update_failed_storage">Not enough storage to install.</string>
-    <string name="update_failed_install">Android could not install the update.</string>
+    <string name="update_failed_conflict">此安装包无法覆盖已安装的应用。请从版本发布页面下载安装。</string>
+    <string name="update_failed_storage">存储空间不足，无法安装。</string>
+    <string name="update_failed_install">Android 无法安装此更新。</string>
     <string name="language_system">系统</string>
 
     <string name="settings_files">文件</string>
@@ -473,7 +472,7 @@
     <string name="section_app">隐私与权限</string>
     <string name="settings_help_about">帮助与关于</string>
     <string name="settings_about">关于</string>
-    <string name="settings_source">AndroMac on GitHub</string>
+    <string name="settings_source">在 GitHub 上查看 AndroMac</string>
     <string name="licenses_title">许可协议</string>
     <string name="licenses_libraries">依赖库</string>
     <string name="settings_privacy">隐私政策</string>
@@ -520,23 +519,23 @@
     <string name="state_connecting">正在连接…</string>
     <string name="settings_general">通用</string>
     <string name="report_title">报告问题</string>
-    <string name="settings_report_note">On GitHub, with a report that holds no personal data</string>
+    <string name="settings_report_note">在 GitHub 上反馈，并附上不含个人数据的报告</string>
     <string name="settings_idea">提出建议</string>
     <string name="settings_idea_note">在 GitHub 上查看</string>
-    <string name="report_note">The report holds the versions, the settings, the missing permissions and AndroMac’s own log. Names, addresses, links and file names are taken out. Messages, notifications and copied text are never in it.</string>
+    <string name="report_note">报告包含版本、设置、缺少的权限和 AndroMac 日志。姓名、地址、链接和文件名会被移除。报告不包含消息、通知或复制的文字。</string>
     <string name="report_save">保存报告</string>
-    <string name="report_save_note">As a text file in Downloads</string>
-    <string name="report_saved">In Downloads: %1$s</string>
-    <string name="report_form">Open the form on GitHub</string>
-    <string name="report_form_note">What AndroMac knows is filled in, the rest is for you to add. Saved on a connected Mac, the report holds this phone’s part too. You need a free GitHub account, and everyone can read what you send.</string>
+    <string name="report_save_note">保存为“下载”文件夹中的文本文件</string>
+    <string name="report_saved">已保存到“下载”文件夹：%1$s</string>
+    <string name="report_form">在 GitHub 上打开反馈表单</string>
+    <string name="report_form_note">AndroMac 已预填已知信息，其余内容请自行补充。在已连接的 Mac 上保存报告时，也会包含这台手机的报告。提交需要免费的 GitHub 账号，任何人都能看到你提交的内容。</string>
     <string name="report_attach">附加文件</string>
-    <string name="report_attach_note">Pick it in the form’s Report box, write what you did and what happened, then tap Create</string>
+    <string name="report_attach_note">在表单的 Report 栏选择文件，说明操作步骤和实际结果，然后轻点 Create</string>
     <string name="report_read">阅读报告</string>
     <string name="report_to_mac">发送到 Mac</string>
-    <string name="report_to_mac_note">To fill in the form there</string>
+    <string name="report_to_mac_note">在 Mac 上填写表单</string>
     <string name="report_share">分享</string>
-    <string name="report_sent">The report is on its way to the Mac</string>
-    <string name="report_failed">The report could not be saved</string>
+    <string name="report_sent">正在将报告发送到 Mac</string>
+    <string name="report_failed">无法保存报告</string>
     <string name="step_complete">已完成</string>
     <string name="step_pending">待处理</string>
     <string name="disconnect">断开连接</string>
@@ -627,12 +626,12 @@
     <string name="widget_battery_title">Mac 电量</string>
     <string name="widget_battery_note">用圆环显示 Mac 电量</string>
     <string name="changes_title">更改</string>
-    <string name="changes_note">What each version brought</string>
+    <string name="changes_note">各版本的更新内容</string>
     <string name="update_done_note">查看更新内容</string>
     <string name="changes_next">下一版本</string>
     <string name="changes_open">打开</string>
     <string name="changes_closed">已关闭</string>
-    <string name="whats_new_title">What’s new in AndroMac %1$s</string>
+    <string name="whats_new_title">AndroMac %1$s 新功能</string>
     <string name="whats_new_windows">在 Mac 上使用手机应用</string>
     <string name="whats_new_windows_body">用 Mac 的鼠标和键盘操作手机应用</string>
     <string name="whats_new_live">实时活动</string>
