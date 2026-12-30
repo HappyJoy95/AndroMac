@@ -15,6 +15,7 @@
 | 界面复核与测试标识 | 100% | 100% | 更正导航、操作、投屏画质和电量等短词。Android 调试包使用专属显示名称，正式包不变。Swift 源码提取中文 887 键，缺失与多余均为 0。 |
 | 中文更新日志 | 离线阅读通过 | 链接单测通过 | 19 组版本标题与原文一致，Android 简中系统实际打开中文日志，Swift 256 项、Android 163 项测试均通过。 |
 | 双端隔离准备 | dev.andromac.debug | dev.andromac.zhtrial | 可复现的临时副本已通过 Swift 256 项，打包与实机结果见下文。 |
+| 测试包兼容与引导复核 | 调试包按本地构建比较版本 | 修正系统权限名称与查询 | 第 2 版联网复现同版本误报。第 3 版保留提交号，正式包更新逻辑不变。Mac 新隔离副本 Swift 256 项通过。 |
 
 主资源已译完。下表的覆盖率不代表运行时验收。原版曾显示手机音乐，不能作为中文版通过的证据。
 
@@ -34,14 +35,14 @@ python3 scripts/translations.py check zh-CN
 python3 scripts/translations.py
 plutil -lint macos/Resources/Localization/zh-CN.lproj/*.strings
 SDK_ROOT="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
-"$SDK_ROOT/build-tools/36.0.0/aapt2" compile android/app/src/main/res/values-zh-rCN/strings.xml -o "$(mktemp -d)/zh.zip"
+"$SDK_ROOT/build-tools/37.0.0/aapt2" compile android/app/src/main/res/values-zh-rCN/strings.xml -o "$(mktemp -d)/zh.zip"
 git diff --check
 ```
 
-- [ ] 对照英文键集合，无漏键、重复键、空译文或错配。核对复数、换行、转义、百分号、参数类型和顺序、快捷指令变量。Wrong 必须为 0。
+- [x] 对照英文键集合，无漏键、重复键、空译文或错配。核对复数、换行、转义、百分号、参数类型和顺序、快捷指令变量。Wrong 必须为 0。
 - [x] 人工核验所有剩余同文项，逐项记录保留理由（品牌名、协议名、纯数字格式等）。真实未译项为 0 后再按上游说明清理 TODO。禁止通过删除标记虚增进度。
-- [ ] 检查 Swift、Kotlin、扩展及系统权限弹窗中的硬编码文案。专有名词和用户内容保留原文。授权范围、加密说明、风险和删除后果与英文一致。
-- [ ] 核对生成的覆盖率表和图。中文切换后可恢复原语言，英文和土耳其文无回归。
+- [x] 检查 Swift、Kotlin、扩展及系统权限弹窗中的硬编码文案。专有名词和用户内容保留原文。授权范围、加密说明、风险和删除后果与英文一致。
+- [x] 核对生成的覆盖率表和图。中文切换后可恢复原语言，英文和土耳其文无回归。
 
 ### 与英文相同的 11 项
 
@@ -64,14 +65,14 @@ REV=$(git rev-parse --short HEAD)
 TRIAL=$(mktemp -d)/src
 bash macos/scripts/fetch-scrcpy.sh
 python3 scripts/prepare-zh-trial.py "$TRIAL"
-(cd "$TRIAL/macos" && swift test && ANDROMAC_COMMIT="$REV" ANDROMAC_BUILD=2 CODESIGN_IDENTITY=- ./build.sh)
-(cd android && ./gradlew --no-daemon --console=plain :vectors:test :app:lintDebug :app:assembleDebug "-PandromacCommit=$REV" -PandromacBuild=2)
+(cd "$TRIAL/macos" && swift test && ANDROMAC_COMMIT="$REV" ANDROMAC_BUILD=3 CODESIGN_IDENTITY=- ./build.sh)
+(cd android && ./gradlew --no-daemon --console=plain :vectors:test :app:lintDebug :app:assembleDebug "-PandromacCommit=$REV" -PandromacBuild=3)
 ```
 
 使用新目录生成测试副本。Mac 产物是 `$TRIAL/macos/build/AndroMac.app`，Android 产物是 `android/app/build/outputs/apk/debug/app-debug.apk`。不要直接启动未隔离的本地 Mac 构建。
 
-- Mac 使用 `dev.andromac.zhtrial`、独立的钥匙串服务、数据目录、分享扩展和局域网显示名「Mac 中文测试」。不注册正式版的 URL 类型，不清理其他实例的 adb 监听器，投屏辅助命令指向 Android 测试包。测试副本默认关闭上游自动检查和自动安装。两端均不要通过上游更新入口安装正式包。
-- macOS 27.3 上用 Xcode 27.2 直接编译上游代码时，`MacControl.swift:31` 缺少 `kAXTrustedCheckOptionTargetBundleIdentifier` 及目标常量，`Intents.swift` 缺少 `ToolIntent`。仅在低于 27.3 的 SDK 生成的测试副本中，系统事件权限预检未通过时不使用新版辅助功能查询，移除新版 Siri 自动选取声明。常规 App Intents 和快捷指令仍参与打包。
+- Mac 使用 `dev.andromac.zhtrial`、独立的钥匙串服务、数据目录、分享扩展和局域网显示名「Mac 中文测试」。不注册正式版的 URL 类型，不清理其他实例的 adb 监听器，投屏辅助命令指向 Android 测试包。从第 3 版起，两端测试副本默认关闭上游自动检查和自动安装。手动检查按本地构建规则比较版本号，诊断仍显示实际提交号。两端均不要通过上游更新入口安装正式包。
+- macOS 27.3 上用 Xcode 27.2 直接编译上游代码时，`MacControl.swift:31` 缺少 `kAXTrustedCheckOptionTargetBundleIdentifier` 及目标常量，`Intents.swift` 缺少 `ToolIntent`。第 2 版在旧 SDK 下只靠系统事件权限预检，授权后可能需要重启。第 3 版在 27.3 及以上系统通过 ApplicationServices 读取相同的两个公开常量，执行与上游一致的目标权限查询。常量不可用时仍返回未授权。低于 27.3 的 SDK 构建仍省略新版 Siri 自动选取声明。常规 App Intents 和快捷指令仍参与打包。
 - 本机 Mac 包使用临时签名，不含依赖团队签名和共享容器的桌面小组件，未进行 Apple 公证。Android 使用调试签名。手机首次配对请使用同批 APK，Mac 入门页提供的上游二维码会下载正式版。
 
 - [ ] 记录提交、操作系统、工具链、构建命令、产物路径和 SHA-256。检查应用包及 APK 中实际包含简体中文。测试失败需保存首个有效错误及复测结果。
@@ -80,7 +81,7 @@ python3 scripts/prepare-zh-trial.py "$TRIAL"
 
 ## 实机验收矩阵
 
-每项记录“通过 / 失败 / 阻塞 / 未测”、版本、实际结果和脱敏证据位置。以下均为未测。
+每项记录“通过 / 失败 / 阻塞 / 未测”、版本、实际结果和脱敏证据位置。下表为验收标准，已执行部分见后续记录。
 
 | 编号 | 操作 | 通过标准 |
 | --- | --- | --- |

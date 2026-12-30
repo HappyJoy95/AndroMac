@@ -318,8 +318,8 @@ fun Activity.fakeUpdateIfAsked() {
 /** The version this build reports, or 0.0.0 if the package info is somehow unreadable. */
 fun Context.currentVersion(): Version = Version.find(versionLabel()) ?: Version(0, 0, 0)
 
-/** The commit this build was made from; "local" outside CI (build.gradle.kts). */
-fun Context.currentCommit(): String = getString(R.string.build_commit)
+/** Debug build numbers belong to a separate app. Only compare versions with upstream. */
+fun Context.currentCommit(): String = if (BuildConfig.DEBUG) UpdateCheck.LOCAL_COMMIT else getString(R.string.build_commit)
 
 /** The CI run that built this copy, which is also the `versionCode`; 1 for local builds. */
 fun Context.currentBuild(): Int =
@@ -328,9 +328,9 @@ fun Context.currentBuild(): Int =
 // Kept next to Store's update keys, in the same preferences file.
 private fun Context.updatePrefs() = getSharedPreferences("andromac", Context.MODE_PRIVATE)
 
-/** Default ON: at app open a newer build is downloaded, verified, and installed once the app is left. */
+/** Release builds download and verify a newer build by default, then install it once the app is left. */
 var Context.autoInstallUpdates: Boolean
-    get() = updatePrefs().getBoolean("update_auto", true)
+    get() = updatePrefs().getBoolean("update_auto", !BuildConfig.DEBUG)
     set(v) {
         updatePrefs().edit().putBoolean("update_auto", v).apply()
         if (!v) Updater.dropHeld()

@@ -153,8 +153,8 @@
 "Clear the clipboard history?" = "清除剪贴板历史记录？";
 "Clear the list of files?" = "清空文件列表？";
 "Clear the notification history?" = "清除通知历史记录？";
-"Click + under the list and choose AndroMac under Recently Requested" = "点按列表下方的“+”，从“最近请求”中选择 AndroMac";
-"Click Allow System & App Protection Override and enter your password" = "点按“允许覆盖系统与应用保护”，然后输入密码";
+"Click + under the list and choose AndroMac under Recently Requested" = "在“系统与App保护覆盖”列表下点按“+”，选择刚请求权限的 AndroMac";
+"Click Allow System & App Protection Override and enter your password" = "确认允许“系统与App保护覆盖”，然后输入密码";
 "Clipboard" = "剪贴板";
 "clipboard" = "剪贴板";
 "Clipboard and files" = "剪贴板与文件";
@@ -424,7 +424,7 @@
 "not charging" = "未充电";
 "Not connected" = "未连接";
 "Not connected for calls" = "尚未连接通话功能";
-"Not in the list? Click Choose App… there and drag this icon into the window that opens." = "列表中没有 AndroMac？请点按“选择应用…”，然后将此图标拖入弹出的窗口。";
+"Not in the list? Click Choose App… there and drag this icon into the window that opens." = "列表中没有 AndroMac？请点按“选取 App…”，将此图标拖入弹出的窗口。";
 "Not installed" = "未安装";
 "Not Now" = "暂不";
 "Not paired" = "未配对";

@@ -686,7 +686,7 @@ class Store(context: Context) {
      * never asks: Play updates it.
      */
     var updateCheck: Boolean
-        get() = !BuildConfig.FROM_PLAY && prefs.getBoolean(K_UPDATE_CHECK, true)
+        get() = !BuildConfig.FROM_PLAY && prefs.getBoolean(K_UPDATE_CHECK, !BuildConfig.DEBUG)
         set(v) = prefs.edit().putBoolean(K_UPDATE_CHECK, v).apply()
 
     /** Days between two checks, one of [UpdateCheck.EVERY]. */

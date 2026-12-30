@@ -47,6 +47,7 @@ edits = {
         ('flag("updateCheck", default: true)', 'flag("updateCheck", default: false)'),
         ('flag("updateAutoInstall", default: true)', 'flag("updateAutoInstall", default: false)'),
     ],
+    app / "Control/AccessGuide.swift": [('Text(verbatim: "AndroMac")', 'Text(verbatim: "AndroMac 中文测试")')],
     app / "App/Journal.swift": [("Logs/AndroMac", "Logs/AndroMac-zhtrial")],
     app / "PhoneScreen/ScrcpyUpdate.swift": [("AndroMac/scrcpy", "AndroMac-zhtrial/scrcpy")],
     app / "PhoneScreen/ScreenMirror.swift": [
@@ -61,17 +62,25 @@ edits = {
     ],
     mac / "Sources/AndroMacKit/PhoneSnapshot.swift": [("4FHPU4QAXA.dev.andromac", "dev.andromac.zhtrial")],
     app / "App/SingleInstance.swift": [("dev.andromac.show", "dev.andromac.zhtrial.show")],
-    app / "Updates/UpdateCheck.swift": [("dev.andromac.update-check", "dev.andromac.zhtrial.update-check")],
+    app / "Updates/UpdateCheck.swift": [
+        ("dev.andromac.update-check", "dev.andromac.zhtrial.update-check"),
+        # 诊断保留提交号。测试版的自编号与上游流水线编号不可直接比较。
+        ("build: currentBuild, commit: currentCommit", "build: currentBuild, commit: nil"),
+    ],
     app / "Updates/Updater.swift": [("AndroMac-update.log", "AndroMac-zhtrial-update.log")],
     mac / "ShareExtension/ShareViewController.swift": [('dev.andromac"', 'dev.andromac.zhtrial"')],
 }
 
-# 27.2 SDK 没有新增的辅助功能目标常量或 ToolIntent。仅保留已通过系统预检的授权。
+# 27.2 SDK 缺少常量声明。在原有 27.3 分支读取系统公开常量，沿用上游相同权限查询。
 sdk = subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-version"], text=True)
 if tuple(map(int, sdk.strip().split("."))) < (27, 3):
     edits[app / "Control/MacControl.swift"] = [(
         "return AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionTargetBundleIdentifier: kAXTrustedCheckTargetAllApplications] as CFDictionary)",
-        "return false // SDK 27.2: only a successful event-access preflight above is sufficient.",
+        """guard let services = CFBundleGetBundleWithIdentifier("com.apple.ApplicationServices" as CFString),
+                  let option = CFBundleGetDataPointerForName(services, "kAXTrustedCheckOptionTargetBundleIdentifier" as CFString),
+                  let target = CFBundleGetDataPointerForName(services, "kAXTrustedCheckTargetAllApplications" as CFString)
+            else { return false }
+            return AXIsProcessTrustedWithOptions([option.load(as: CFString.self): target.load(as: CFString.self)] as CFDictionary)""",
     )]
     intents = app / "App/Intents.swift"
     text = intents.read_text()
