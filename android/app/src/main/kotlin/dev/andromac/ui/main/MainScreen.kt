@@ -69,6 +69,7 @@ data class MainUiState(
     /** Only while unpaired. */
     val guide: GuideState?,
     val notifications: Boolean,
+    val onlyWhenLocked: Boolean,
     val clipboard: Boolean,
     /** What the Mac plays, and whether it takes the player's buttons from here, or would once allowed there. */
     val track: Protocol.MacTrack?,
@@ -150,7 +151,8 @@ fun MainScreen(ui: MainUiState, actions: MainActions, moved: () -> Link.Moved? =
                 item {
                     SwitchRow(
                         stringResource(R.string.sync_notifications), ui.notifications, actions.onNotifications,
-                        subtitle = stringResource(R.string.home_notifications_note), icon = R.drawable.ic_bell,
+                        subtitle = stringResource(if (ui.notifications && ui.onlyWhenLocked) R.string.only_when_locked else R.string.home_notifications_note),
+                        icon = R.drawable.ic_bell,
                     )
                 }
                 item {
@@ -229,7 +231,7 @@ private fun MainScreenPreview() {
             MainUiState(
                 card = CardState("MacBook Pro", "Connected · 84%", dev.andromac.ui.theme.LocalStatusColors.current.ok, connected = true),
                 cardClickable = true, missingPermissions = emptyList(), updateBody = null, updatedTo = null, versionMismatch = null, guide = null,
-                notifications = true, clipboard = true,
+                notifications = true, onlyWhenLocked = false, clipboard = true,
                 track = Protocol.MacTrack("Harbour Lights", "The Quiet Coast", false, Protocol.MacTrack.Place(84.0, 212.0, 0)), canPlay = true, mustAsk = false,
                 canSendClip = true, canSendFiles = false,
             ),

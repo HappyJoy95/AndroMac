@@ -118,6 +118,7 @@
 
 "Allow Do Not Disturb access on the phone to silence it" = "Sessize almak için telefonda Rahatsız Etmeyin erişimi ver";
 "Checking the download…" = "İndirilen dosya doğrulanıyor…";
+"Confirm?" = "Onayla?";
 "Connect" = "Bağlan";
 "Disconnect" = "Bağlantıyı kes";
 "Downloading… %lld%%" = "İndiriliyor… %%%lld";

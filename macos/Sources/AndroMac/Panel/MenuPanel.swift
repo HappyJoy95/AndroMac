@@ -49,6 +49,9 @@ struct MenuPanel: View {
     @AppStorage("muteEnd") private var muteEnd = 0.0
     /// The notifications being cleared (see `leave`).
     @State private var leaving: Set<String> = []
+    /// Cleared on the second click. Notifications arriving after the first click stay.
+    @State private var pendingClear: Set<String>?
+    @State private var clearButtonFrame = CGRect.zero
     /// Settings › General › Menu bar panel: the notifications beside the phone instead of under it.
     @AppStorage(PanelLayoutPicker.key) private var twoColumns = false
     @AppStorage(PanelPart.clipboard.key) private var hidesClipboard = false
@@ -191,6 +194,14 @@ struct MenuPanel: View {
         .animation(reduceMotion ? nil : Self.unfold, value: updateOffered)
         .padding(Theme.panelInset)
         .coordinateSpace(.named("panel"))
+        .simultaneousGesture(SpatialTapGesture(coordinateSpace: .named("panel")).onEnded { tap in
+            if pendingClear != nil && !clearButtonFrame.contains(tap.location) { pendingClear = nil }
+        })
+        .onKeyPress(.escape) {
+            guard pendingClear != nil else { return .ignored }
+            pendingClear = nil
+            return .handled
+        }
         .environment(\.onScreen, onScreen)
         .environment(\.dropping, dropping)
         // Pinned to the top: the window takes its new height at once when a section opens, and
@@ -589,6 +600,7 @@ struct MenuPanel: View {
     }
 
     private func resetPanel() {
+        pendingClear = nil
         guard !DemoMode.panelOpen else { return }
         dropping = false
         NotificationCenter.default.post(name: .resetPanelSwipe, object: nil)
@@ -636,7 +648,9 @@ struct MenuPanel: View {
     /// the window instead; either way the window is in the row's context menu.
     private func sectionHeader(_ title: LocalizedStringKey, count: Int? = nil, hidden: Int,
                                grown: Binding<Bool>, clearAll: (() -> Void)? = nil,
-                               openWindow: @escaping () -> Void) -> some View {
+                               confirmInPlace: Bool = false, openWindow: @escaping () -> Void) -> some View {
+        let confirming = confirmInPlace && pendingClear != nil
+        let clearLabel: LocalizedStringKey = confirming ? "Confirm?" : "Clear All"
         let grows = hidden > 0 || grown.wrappedValue
         return HoverReveal { hovered in Button {
             if grows { withAnimation(reduceMotion ? nil : Self.unfold) { grown.wrappedValue.toggle() } }
@@ -654,16 +668,35 @@ struct MenuPanel: View {
             Button("Open in a Window", systemImage: "macwindow", action: openWindow)
             if let clearAll {
                 Divider()
-                Button("Clear All", systemImage: "trash", role: .destructive, action: clearAll)
+                Button(clearLabel, systemImage: "trash", role: .destructive, action: clearAll)
             }
         }
         .accessibilityLabel(Text(title))
         .accessibilityHint(grows ? (grown.wrappedValue ? Text("Show less") : Text("Show more")) : Text("Open in a Window"))
-        .accessibilityActions { if let clearAll { Button("Clear All", action: clearAll) } }
-        // Just before the chevron, over the row: nothing beside it moves when it opens. Only under
-        // the pointer, as in Notification Center.
+        .accessibilityActions { if let clearAll { Button(clearLabel, action: clearAll) } }
         .overlay(alignment: .trailing) {
-            if let clearAll, hovered || DemoMode.swiped {
+            if let clearAll, confirmInPlace {
+                Button(action: clearAll) {
+                    // Reserve both localized widths so the second click lands in the same place.
+                    ZStack {
+                        Text("Clear All").opacity(confirming ? 0 : 1)
+                        Text("Confirm?").foregroundStyle(.red).opacity(confirming ? 1 : 0)
+                    }
+                    .font(.system(size: 11, weight: .medium))
+                    .fixedSize()
+                    .padding(.horizontal, 9)
+                    .frame(height: 20)
+                    .overlay(Capsule().strokeBorder(confirming ? Color.red.opacity(0.45) : .primary.opacity(0.16)))
+                    .padding(.horizontal, ClearCorner.reach)
+                    .padding(.vertical, 3)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(clearLabel))
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("panel")) } action: { clearButtonFrame = $0 }
+                .onDisappear { pendingClear = nil }
+                .padding(.trailing, SectionChevron.glyph + Theme.Space.medium - ClearCorner.reach)
+            } else if let clearAll, hovered || DemoMode.swiped {
                 ClearCorner(all: true, pinned: .trailing, opensOver: true, action: clearAll)
                     // As far from the chevron's plate as Show Less is from the × on a stack.
                     .padding(.trailing, SectionChevron.glyph + Theme.Space.medium - ClearCorner.reach)
@@ -764,7 +797,7 @@ struct MenuPanel: View {
     private func notifications(_ all: [Stack], shown: [ShownStack], height: CGFloat) -> some View {
         // Clear All takes what the panel shows; older notifications stay in the window.
         let header = sectionHeader("Notifications", count: history.entries.isEmpty ? nil : history.entries.count, hidden: all.count - shown.count, grown: notificationsGrown(of: all.count),
-                                   clearAll: all.isEmpty ? nil : { clearAll(all) }) {
+                                   clearAll: all.isEmpty ? nil : { clearAll(all) }, confirmInPlace: true) {
             state.showMainWindow(.notifications)
         }
         return VStack(alignment: .leading, spacing: Theme.Space.tight) {
@@ -829,11 +862,17 @@ struct MenuPanel: View {
         }
     }
 
-    /// Everything the panel lists. When that is the whole history it asks first, as the menu does.
     private func clearAll(_ all: [Stack]) {
-        let ids = Set(all.flatMap { $0.entries.map(\.id) })
-        if ids.count == history.entries.count { Self.confirmClearHistory() } else {
-            leave(ids, rows: all.count) { history.remove(ids: ids) }
+        guard let ids = pendingClear else {
+            pendingClear = Set(all.flatMap { $0.entries.map(\.id) })
+            return
+        }
+        pendingClear = nil
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            if ids == Set(history.entries.map(\.id)) { history.clear() }
+            else { history.remove(ids: ids) }
         }
     }
 

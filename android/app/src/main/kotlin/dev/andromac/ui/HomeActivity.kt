@@ -539,6 +539,7 @@ class HomeActivity : ComponentActivity() {
             versionMismatch = versionMismatch(state),
             guide = guide,
             notifications = store.syncNotifications && Permission.NOTIFICATION_ACCESS.granted(this),
+            onlyWhenLocked = store.onlyWhenLocked,
             clipboard = store.syncClipboard,
             track = if (asked) ui?.track else player?.track,
             canPlay = if (asked) ui?.canPlay == true else player?.player == true,

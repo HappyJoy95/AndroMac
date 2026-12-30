@@ -313,6 +313,7 @@ internal class SettingsPage(activity: ComponentActivity) : Page(activity) {
             notifications = when {
                 !store.syncNotifications -> getString(R.string.summary_off)
                 !access -> getString(R.string.notif_summary_allow)
+                store.onlyWhenLocked -> getString(R.string.only_when_locked)
                 else -> store.appFilterSummary(activity)
             },
             clipboard = if (!store.syncClipboard) getString(R.string.summary_off) else buildList {
