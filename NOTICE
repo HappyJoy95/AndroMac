@@ -6,9 +6,9 @@ Changes include Simplified Chinese translations, isolated test builds and the ap
 update feed, inline confirmation for clearing notifications on Mac, lock-screen
 notification status and three-finger dragging on Android. This fork is independent
 of the original project. AshuiLink has a separate name, icon, app IDs and signing keys.
-Base version and build instructions:
-https://github.com/HappyJoy95/AndroMac/tree/beta-10-2.1.0
-https://github.com/HappyJoy95/AndroMac/blob/beta-10-2.1.0/docs/AshuiLink.md
+Source and build instructions:
+https://github.com/HappyJoy95/AndroMac/tree/beta-11-2.1.0
+https://github.com/HappyJoy95/AndroMac/blob/beta-11-2.1.0/docs/AshuiLink.md
 
 AndroMac
 Copyright (C) 2026 Anıl Metin and AndroMac contributors

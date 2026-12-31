@@ -2,7 +2,7 @@
 
 阿水互联（AshuiLink）由 HappyJoy95 基于 [AndroMac](https://github.com/anilmetin0/AndroMac) 的 2.0.0 代码独立修改和发行。上游作者 Anıl Metin 及贡献者保留原有署名。本版本沿用 [GPL-3.0-or-later](../LICENSE)，保留 [NOTICE](../NOTICE) 和[第三方许可说明](../licenses/THIRD-PARTY-NOTICES.md)。发行日期为 2026 年 12 月 30 日，构建号为 6。
 
-最新预发布为 [2.1.0 测试版 10](https://github.com/HappyJoy95/AndroMac/releases/tag/beta-10-2.1.0)。热点直连、免调试投屏、反控和应用内更新见[使用与验收说明](AshuiLink-2.1.0.md)。本页的稳定版仍为 2.0.1。
+最新预发布为 [2.1.0 测试版 11](https://github.com/HappyJoy95/AndroMac/releases/tag/beta-11-2.1.0)。热点直连、免调试投屏、反控和应用内更新见[使用与验收说明](AshuiLink-2.1.0.md)。本页的稳定版仍为 2.0.1。
 
 ## 安装与配对
 
@@ -27,7 +27,7 @@
 
 ## 从对应源码构建
 
-使用 Apple 芯片 Mac、Xcode 27.2、Python 3、JDK 25、Android SDK 37.2 和 Build Tools 37.0.0，设置 `JAVA_HOME`、`ANDROID_HOME`。从本仓库的 `beta-10-2.1.0` 标签检出后，在仓库根目录执行以下命令。若使用源码压缩包，可把 `REV` 设为发布说明所列的短提交号。稳定版 `v2.0.1` 的构建号为 6。
+使用 Apple 芯片 Mac、Xcode 27.2、Python 3、JDK 25、Android SDK 37.2 和 Build Tools 37.0.0，设置 `JAVA_HOME`、`ANDROID_HOME`。从本仓库的 `beta-11-2.1.0` 标签检出后，在仓库根目录执行以下命令。若使用源码压缩包，可把 `REV` 设为发布说明所列的短提交号。稳定版 `v2.0.1` 的构建号为 6。
 
 ```sh
 REV=$(git rev-parse --short HEAD)
@@ -36,9 +36,9 @@ bash macos/scripts/fetch-scrcpy.sh
 python3 -B scripts/ashuilink/prepare.py "$TARGET"
 
 (cd "$TARGET/macos" && swift test && \
-  ANDROMAC_COMMIT="$REV" ANDROMAC_BUILD=10 CODESIGN_IDENTITY=- ./build.sh)
+  ANDROMAC_COMMIT="$REV" ANDROMAC_BUILD=11 CODESIGN_IDENTITY=- ./build.sh)
 (cd "$TARGET/android" && ./gradlew :vectors:test :app:assembleRelease \
-  "-PandromacCommit=$REV" -PandromacBuild=10)
+  "-PandromacCommit=$REV" -PandromacBuild=11)
 ```
 
 发布脚本在新目录内生成双端源码，复用 [Mac 隔离构建脚本](../scripts/prepare-zh-trial.py) 处理独立数据目录和 SDK 兼容性，再应用发行版标识、图标和下载地址。直接构建原目录不会生成阿水互联发行包。

@@ -1,6 +1,6 @@
 # 阿水互联 2.1.0 · 免调试投屏
 
-[2.1.0 预发布](https://github.com/HappyJoy95/AndroMac/releases/tag/beta-10-2.1.0)的双端构建号为 10。稳定版仍为 2.0.1。免调试投屏只在已配对的两台设备局域网直连时开放。沿用主连接鉴权，另开加密视频连接，复用同一监听端口。此次独立实现 Android 系统录屏、编码与手势输入，未引入 ScreenStream、droidVNC-NG 或 VNC 服务。消息格式见[协议说明](PROTOCOL.md#native-screen-sharing-in-ashuilink-210)。
+[2.1.0 预发布](https://github.com/HappyJoy95/AndroMac/releases/tag/beta-11-2.1.0)的双端构建号为 11。此次新增的手机音量条只需更新 Mac，手机可继续使用第 10 版。稳定版仍为 2.0.1。免调试投屏只在已配对的两台设备局域网直连时开放。沿用主连接鉴权，另开加密视频连接，复用同一监听端口。此次独立实现 Android 系统录屏、编码与手势输入，未引入 ScreenStream、droidVNC-NG 或 VNC 服务。消息格式见[协议说明](PROTOCOL.md#native-screen-sharing-in-ashuilink-210)。
 
 ## 从 2.0.1 更新
 
@@ -49,7 +49,7 @@
 scripts/ashuilink/package-update.sh /path/AshuiLink.app /path/signed.apk /path/new-release
 ```
 
-将生成的两个安装包、`SHA256SUMS.txt` 和 `SHA256SUMS.txt.sig` 一起上传至同一个 Release。将源码一同提供，保留署名和许可证。预发布必须勾选 Pre-release 并保留稳定版的 Latest 标记。发布正文末尾附上真实构建号、提交短哈希和版本，格式为 `<!-- Build 10 · commit abc1234 · version 2.1.0 -->`。
+将生成的两个安装包、`SHA256SUMS.txt` 和 `SHA256SUMS.txt.sig` 一起上传至同一个 Release。将源码一同提供，保留署名和许可证。预发布必须勾选 Pre-release 并保留稳定版的 Latest 标记。发布正文末尾附上真实构建号、提交短哈希和版本，格式为 `<!-- Build 11 · commit abc1234 · version 2.1.0 -->`。
 
 Android 核对 SHA-256、包名、已安装的签名、版本名和构建号。Mac 通过内置公钥校验更新清单的 Ed25519 签名，随后核对 ZIP 的 SHA-256、应用标识、版本、构建号和代码签名。签名清单用于验证更新来源，Apple 公证和系统权限仍由 macOS 处理。
 

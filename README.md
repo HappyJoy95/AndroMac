@@ -1,6 +1,6 @@
 # 阿水互联 AshuiLink
 
-[2.1.0 测试版 · 构建 10](https://github.com/HappyJoy95/AndroMac/releases/tag/beta-10-2.1.0) 新增免无线调试投屏和反控，详见[操作及验证范围](docs/AshuiLink-2.1.0.md)。
+[2.1.0 测试版 · 构建 11](https://github.com/HappyJoy95/AndroMac/releases/tag/beta-11-2.1.0) 支持免无线调试投屏和反控，新增手机音量条并加大音量键单按步长，详见[操作及验证范围](docs/AshuiLink-2.1.0.md)。
 
 [下载 Android 和 Mac 正式版](https://github.com/HappyJoy95/AndroMac/releases/tag/v2.0.1) · [改动和构建方法](docs/AshuiLink.md) · [更新日志](CHANGELOG.zh-CN.md) · [汉化验收记录](docs/zh-CN-acceptance.md)
 
