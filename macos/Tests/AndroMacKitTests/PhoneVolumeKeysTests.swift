@@ -22,18 +22,30 @@ struct PhoneVolumeKeysTests {
 
     @Test func holdAdvancesWhileThePhoneIsStillReplying() {
         var keys = PhoneVolumeKeys()
-        #expect(keys.handle(up, control: false, volume: 7, maximum: 15, at: 1) == .set(8))
-        #expect(keys.handle(up | 1, control: false, volume: 7, maximum: 15, at: 1.06) == .set(9))
-        #expect(keys.handle(up | 1, control: false, volume: 8, maximum: 15, at: 1.12) == .set(10))
+        #expect(keys.handle(up, control: false, volume: 7, maximum: 15, at: 1) == .set(9))
+        #expect(keys.handle(up | 1, control: false, volume: 7, maximum: 15, at: 1.06) == .set(10))
+        #expect(keys.handle(up | 1, control: false, volume: 8, maximum: 15, at: 1.12) == .set(11))
         #expect(keys.handle(0x00000b00, control: false, volume: 9, maximum: 15, at: 1.15) == .consume)
         #expect(keys.handle(down, control: false, volume: 9, maximum: 15, at: 1.2) == .set(9))
-        #expect(keys.handle(down, control: false, volume: 4, maximum: 15, at: 3) == .set(3))
+        #expect(keys.handle(down, control: false, volume: 4, maximum: 15, at: 3) == .set(2))
+    }
+
+    @Test func tapsUseThePhonesRangeAndRepeatsRemainFineGrained() {
+        for (max, step) in [(7, 1), (15, 2), (30, 3), (100, 10)] {
+            var keys = PhoneVolumeKeys()
+            #expect(keys.handle(up, control: false, volume: 0, maximum: max, at: 1) == .set(step))
+            #expect(keys.handle(up, control: false, volume: 0, maximum: max, at: 1.1) == .set(2 * step))
+            #expect(keys.handle(down, control: false, volume: 0, maximum: max, at: 1.2) == .set(step))
+            #expect(keys.handle(down | 1, control: false, volume: 0, maximum: max, at: 1.3) == .set(step - 1))
+        }
     }
 
     @Test func endStopsDoNotChangeTheMacVolume() {
         var keys = PhoneVolumeKeys()
-        #expect(keys.handle(up, control: false, volume: 30, maximum: 30, at: 1) == .consume)
-        #expect(keys.handle(down, control: false, volume: 0, maximum: 30, at: 2) == .consume)
+        #expect(keys.handle(up, control: false, volume: 29, maximum: 30, at: 0) == .set(30))
+        #expect(keys.handle(up, control: false, volume: 30, maximum: 30, at: 1) == .limit(30))
+        #expect(keys.handle(down, control: false, volume: 1, maximum: 30, at: 1.5) == .set(0))
+        #expect(keys.handle(down, control: false, volume: 0, maximum: 30, at: 2) == .limit(0))
         #expect(keys.handle(down | 1, control: false, volume: 1, maximum: 30, at: 3) == .set(0))
     }
 

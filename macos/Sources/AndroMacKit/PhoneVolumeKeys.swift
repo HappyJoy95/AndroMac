@@ -6,7 +6,7 @@ import IOKit.hidsystem
 
 /// Volume keys for one playing phone. Only the three sound keys can be consumed.
 public struct PhoneVolumeKeys {
-    public enum Action: Equatable { case pass, consume, set(Int) }
+    public enum Action: Equatable { case pass, consume, set(Int), limit(Int) }
 
     private var pending: (level: Int, time: Double)?
     private var beforeMute: Int?
@@ -34,9 +34,11 @@ public struct PhoneVolumeKeys {
                 next = min(beforeMute ?? max(1, maximum / 3), maximum)
             }
         } else {
-            next = key == NX_KEYTYPE_SOUND_UP ? min(level + 1, maximum) : max(level - 1, 0)
+            // A press moves about a tenth of the phone's scale. A held key then repeats by one native level.
+            let step = data & 1 == 0 ? max(1, (maximum + 5) / 10) : 1
+            next = key == NX_KEYTYPE_SOUND_UP ? min(level + step, maximum) : max(level - step, 0)
         }
-        guard next != level else { return .consume }
+        guard next != level else { return .limit(level) }
         pending = (next, time)
         return .set(next)
     }
