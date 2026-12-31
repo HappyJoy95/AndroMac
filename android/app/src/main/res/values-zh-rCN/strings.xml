@@ -655,4 +655,18 @@
     <string name="support_star_note">AndroMac 免费开源。在 GitHub 上加星可以让更多人发现它。</string>
     <string name="support_play">在 Google Play 上评分</string>
     <string name="support_play_soon">即将推出</string>
+    <string name="share_request">%1$s 请求投屏</string>
+    <string name="share_active">正在向 %1$s 投屏</string>
+    <string name="share_touch_label">阿水互联投屏控制</string>
+    <string name="share_touch_description">仅在你明确同意本次全屏共享后，允许配对的 Mac 点按、滑动、返回和回到桌面。不读取窗口内容。</string>
+    <string name="share_view">仅投屏</string>
+    <string name="share_control">全屏投屏并允许本次控制</string>
+    <string name="share_enable">开启投屏控制权限</string>
+    <string name="share_stop_control">停止控制</string>
+    <string name="share_end">结束投屏</string>
+    <string name="share_decline">拒绝</string>
+    <string name="share_hint">屏幕上的通知等内容可能被看到，请只向信任的 Mac 投屏。</string>
+    <string name="share_touch_hint">反控需要无障碍服务。启用后仍需每次确认，Mac 才能点按、拖动和操作本机导航。</string>
+    <string name="share_channel">投屏请求</string>
+    <string name="share_error">无法启动投屏</string>
 </resources>

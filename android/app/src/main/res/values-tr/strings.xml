@@ -659,4 +659,18 @@
     <string name="support_star_note">AndroMac ücretsiz ve açık kaynak. Yıldızın başkalarının da bulmasını sağlar.</string>
     <string name="support_play">Google Play’de puan ver</string>
     <string name="support_play_soon">Çok yakında</string>
+    <string name="share_request">%1$s ekranınızı görmek istiyor</string>
+    <string name="share_active">Ekran %1$s ile paylaşılıyor</string>
+    <string name="share_touch_label">AndroMac ekran denetimi</string>
+    <string name="share_touch_description">Yalnızca izin verdiğiniz paylaşım sırasında eşlenmiş Mac dokunabilir, kaydırabilir, geri veya ana ekrana gidebilir. Pencere içeriği okunmaz.</string>
+    <string name="share_view">Yalnızca izle</string>
+    <string name="share_control">Tüm ekranı paylaş ve denetime izin ver</string>
+    <string name="share_enable">Ekran denetimini ayarla</string>
+    <string name="share_stop_control">Denetimi durdur</string>
+    <string name="share_end">Paylaşımı durdur</string>
+    <string name="share_decline">Reddet</string>
+    <string name="share_hint">Bildirimler de görünebilir. Yalnızca güvendiğiniz bir Mac ile paylaşın.</string>
+    <string name="share_touch_hint">Denetim için erişilebilirlik hizmeti gerekir. Her seferinde onay verirseniz Mac dokunabilir, sürükleyebilir ve gezinebilir.</string>
+    <string name="share_channel">Ekran paylaşımı istekleri</string>
+    <string name="share_error">Ekran paylaşımı başlatılamadı</string>
 </resources>

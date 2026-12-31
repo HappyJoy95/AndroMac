@@ -11,6 +11,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.net.Uri
@@ -131,11 +132,15 @@ object Updater {
                 publish(Step.Verifying)
                 val expected = checksum(sums, apk.name) ?: throw Mismatch()
                 if (!expected.equals(sha256(downloaded), ignoreCase = true)) throw Mismatch()
-                // A build for another app id cannot replace this one, and the system says only
-                // "invalid APK". The first 1.1.0 builds were io.github.anilmetin0.andromac.
-                if (app.packageManager.getPackageArchiveInfo(downloaded.path, 0)?.packageName != app.packageName) {
-                    throw OtherApp()
-                }
+                val pm = app.packageManager
+                val candidate = pm.getPackageArchiveInfo(downloaded.path, PackageManager.GET_SIGNING_CERTIFICATES)
+                    ?: throw Mismatch()
+                if (candidate.packageName != app.packageName) throw OtherApp()
+                val installed = pm.getPackageInfo(app.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+                val signers = candidate.signingInfo?.apkContentsSigners?.toSet()
+                if (signers.isNullOrEmpty() || signers != installed.signingInfo?.apkContentsSigners?.toSet() ||
+                    !release.acceptsApk(candidate.versionName, candidate.longVersionCode, installed.longVersionCode)
+                ) throw Mismatch()
 
                 file = null                          // commitAndDelete deletes it
                 if (whenAway) {
@@ -246,12 +251,12 @@ object Updater {
     /** Called right before a screen of ours opens a picker, a page outside or asks for a permission. Main thread only. */
     fun holdForResult(leaving: Boolean = true) { comingBack = leaving }
 
-    /** From [FileTransfer], on any thread: the last file is through, so a held install may go. */
+    /** Reconsider a waiting update once a transfer or a screen projection ends. */
     fun transferEnded() { main.post(::commitIfAway) }
 
     /** Replacing the app ends its process: not under a screen, a picker's result or a file on its way. */
     private fun commitIfAway() {
-        if (started > 0 || comingBack || FileTransfer.busy) return
+        if (started > 0 || comingBack || FileTransfer.busy || ScreenShare.request != null) return
         pendingCommit?.let { pendingCommit = null; it() }
     }
 

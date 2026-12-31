@@ -3,11 +3,25 @@
 // Additional terms under GPLv3 section 7: see NOTICE.
 
 import Foundation
-import Security
 import Testing
 @testable import AndroMacKit
 
 struct ReleaseTests {
+    @Test func ashuiUpdateUsesBrandedArchiveAndSignedManifest() throws {
+        let release = try #require(Release.parse(Data("""
+        {"tag_name":"v2.1.0","html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v2.1.0",
+         "body":"<!-- Build 10 · commit 0da7d1f · version 2.1.0 -->",
+         "assets":[{"name":"AshuiLink-2.1.0-macOS-arm64.zip","browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v2.1.0/AshuiLink-2.1.0-macOS-arm64.zip"},
+         {"name":"SHA256SUMS.txt.sig","browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v2.1.0/SHA256SUMS.txt.sig"}]}
+        """.utf8)))
+        #expect(release.macImage?.name == "AshuiLink-2.1.0-macOS-arm64.zip")
+        #expect(release.manifestSignature?.name == "SHA256SUMS.txt.sig")
+        #expect(release.checksums == nil)
+        #expect(!release.canInstallArchive)
+        #expect(!Release.validManifest(Data("untrusted".utf8), signature: Data(repeating: 0, count: 64)))
+        #expect(!release.matches(shortVersion: "2.1.0", bundleVersion: "9"))
+    }
+
 
     private let url = URL(string: "https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.0")!
     private let v100 = AppVersion(1, 0, 0)
@@ -22,14 +36,6 @@ struct ReleaseTests {
     @Test func latestURLPointsAtThisRepositoryOnly() {
         #expect(Release.latestURL.absoluteString == "https://github.com/HappyJoy95/AndroMac/releases/latest")
         #expect(Release.latestURL.absoluteString.hasPrefix("https://github.com/\(Release.updateRepo)/"))
-    }
-
-    /// The updater compiles this at runtime; a typo would make every signed copy refuse every release.
-    @Test func signerRequirementCompilesAndPinsTheApp() {
-        var requirement: SecRequirement?
-        #expect(SecRequirementCreateWithString(Release.signerRequirement as CFString, [], &requirement) == errSecSuccess)
-        #expect(Release.signerRequirement.hasPrefix(#"identifier "dev.andromac" and ("#))
-        #expect(!Release.signerRequirement.contains("\n"))
     }
 
     @Test func gitHubsRefusalSaysHowLongToWait() {
@@ -106,8 +112,8 @@ struct ReleaseTests {
         "target_commitish":"fd7d47a0000000000000000000000000000000000",\
         "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/beta-213-fd7d47a",\
         "body":"## What's new\\n\\n<sub>Build 213 · commit fd7d47a</sub>",\
-        "assets":[{"name":"AndroMac-beta-213-macOS-arm64.dmg","size":5,\
-         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/beta-213-fd7d47a/AndroMac-beta-213-macOS-arm64.dmg"}]},\
+        "assets":[{"name":"AshuiLink-beta-213-macOS-arm64.zip","size":5,\
+         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/beta-213-fd7d47a/AshuiLink-beta-213-macOS-arm64.zip"}]},\
         {"tag_name":"v1.0.0","name":"AndroMac 1.0.0","html_url":"https://github.com/someone-else/x"}]
         """.utf8)
         let list = Release.parseList(json)
@@ -117,7 +123,7 @@ struct ReleaseTests {
         #expect(r.build == 213)
         #expect(r.prerelease)
         #expect(r.label == "beta 213 (fd7d47a)")
-        #expect(r.macImage?.name == "AndroMac-beta-213-macOS-arm64.dmg")
+        #expect(r.macImage?.name == "AshuiLink-beta-213-macOS-arm64.zip")
     }
 
     @Test func aBetaTakesItsVersionFromTheHiddenLine() throws {
@@ -126,14 +132,14 @@ struct ReleaseTests {
         "target_commitish":"0964ea00000000000000000000000000000000000",\
         "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/beta-20260925-0964ea0",\
         "body":"### New\\n\\n- A change\\n\\n<sub>On a Mac, take the DMG.</sub> <!-- Build 67 · commit 0964ea0 · version 1.2.0 -->",\
-        "assets":[{"name":"AndroMac-beta-67-macOS-arm64.dmg","size":5,\
-         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/beta-20260925-0964ea0/AndroMac-beta-67-macOS-arm64.dmg"}]}]
+        "assets":[{"name":"AshuiLink-beta-67-macOS-arm64.zip","size":5,\
+         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/beta-20260925-0964ea0/AshuiLink-beta-67-macOS-arm64.zip"}]}]
         """.utf8)
         let r = try #require(Release.parseList(json).first)
         #expect(r.version == AppVersion(1, 2, 0))
         #expect(r.build == 67)
         #expect(r.label == "beta 67 (0964ea0)")
-        #expect(r.macImage?.name == "AndroMac-beta-67-macOS-arm64.dmg")
+        #expect(r.macImage?.name == "AshuiLink-beta-67-macOS-arm64.zip")
         #expect(!r.notes(language: "en").contains("version"))
         // Without a version anywhere a release is not offered at all.
         #expect(Release.baseVersion(body: "<!-- Build 67 · commit 0964ea0 -->") == nil)
@@ -272,16 +278,16 @@ struct ReleaseTests {
         {"tag_name":"v1.0.0","name":"AndroMac 1.0.0 (fd7d47a)",\
         "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.0",\
         "assets":[\
-        {"name":"AndroMac-1.0.0-macOS-arm64.dmg","size":1234,\
-         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.0/AndroMac-1.0.0-macOS-arm64.dmg"},\
-        {"name":"AndroMac-1.0.0-android.apk","size":99,\
-         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.0/AndroMac-1.0.0-android.apk"},\
+        {"name":"AshuiLink-1.0.0-macOS-arm64.zip","size":1234,\
+         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.0/AshuiLink-1.0.0-macOS-arm64.zip"},\
+        {"name":"AshuiLink-1.0.0-android.apk","size":99,\
+         "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.0/AshuiLink-1.0.0-android.apk"},\
         {"name":"SHA256SUMS.txt","size":12,\
          "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.0/SHA256SUMS.txt"}]}
         """.utf8)
         let r = try #require(Release.parse(json))
         #expect(r.assets.count == 3)
-        #expect(r.macImage?.name == "AndroMac-1.0.0-macOS-arm64.dmg")
+        #expect(r.macImage?.name == "AshuiLink-1.0.0-macOS-arm64.zip")
         #expect(r.macImage?.size == 1234)
         #expect(r.checksums?.name == "SHA256SUMS.txt")
     }
@@ -293,9 +299,9 @@ struct ReleaseTests {
         {"tag_name":"v1.0.0","name":"AndroMac 1.0.0 (fd7d47a)",\
         "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.0",\
         "assets":[\
-        {"name":"AndroMac-1.0.0-macOS-arm64.dmg",\
-         "browser_download_url":"https://example.com/AndroMac-1.0.0-macOS-arm64.dmg"},\
-        {"name":"../escape-macOS-arm64.dmg",\
+        {"name":"AshuiLink-1.0.0-macOS-arm64.zip",\
+         "browser_download_url":"https://example.com/AshuiLink-1.0.0-macOS-arm64.zip"},\
+        {"name":"../escape-macOS-arm64.zip",\
          "browser_download_url":"https://github.com/HappyJoy95/AndroMac/releases/download/v1.0.0/x.dmg"}]}
         """.utf8)
         let r = try #require(Release.parse(json))
@@ -321,12 +327,14 @@ struct ReleaseTests {
     /// Responses saved from api.github.com on 2026-09-24 (`releases/latest`, `releases?per_page=10`)
     /// and the v1.1.0 `SHA256SUMS.txt`, whose hashes match the published DMG and APK.
     private func fixture(_ name: String) throws -> Data {
-        // Preserve the original responses on disk. Only the release URLs move to the fork.
+        // Preserve the original responses on disk. Model the fork's release names and URLs in memory.
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("../Fixtures/github/\(name)")
         let text = try String(contentsOf: url, encoding: .utf8)
         return Data(text.replacingOccurrences(of: "https://github.com/anilmetin0/AndroMac/releases/",
-                                               with: "https://github.com/HappyJoy95/AndroMac/releases/").utf8)
+                                               with: "https://github.com/HappyJoy95/AndroMac/releases/")
+            .replacingOccurrences(of: "AndroMac-", with: "AshuiLink-")
+            .replacingOccurrences(of: "-macOS-arm64.dmg", with: "-macOS-arm64.zip").utf8)
     }
 
     @Test func rejectsUpstreamReleasesAndIgnoresTheirAssets() throws {
@@ -348,8 +356,8 @@ struct ReleaseTests {
         #expect(r.commit == "e105e58")
         #expect(!r.prerelease)
         let image = try #require(r.macImage)
-        #expect(image.name == "AndroMac-1.1.0-macOS-arm64.dmg")
-        #expect(image.url.absoluteString == "https://github.com/HappyJoy95/AndroMac/releases/download/v1.1.0/AndroMac-1.1.0-macOS-arm64.dmg")
+        #expect(image.name == "AshuiLink-1.1.0-macOS-arm64.zip")
+        #expect(image.url.absoluteString == "https://github.com/HappyJoy95/AndroMac/releases/download/v1.1.0/AshuiLink-1.1.0-macOS-arm64.zip")
         #expect(r.checksums?.name == "SHA256SUMS.txt")
         let sums = try #require(String(data: try fixture("SHA256SUMS-v1.1.0.txt"), encoding: .utf8))
         #expect(Release.checksum(for: image.name, in: sums) == "587c9b1e49ebd95f6d144140c4cc82db07be1ee7d3e3604da192c49cfda41d76")
@@ -375,7 +383,7 @@ struct ReleaseTests {
 
     @Test func checksumLineMatchesTheExactName() {
         let hash = String(repeating: "ab", count: 32)
-        let name = "AndroMac-1.1.0-macOS-arm64.dmg"
+        let name = "AshuiLink-1.1.0-macOS-arm64.zip"
         #expect(Release.checksum(for: name, in: "\(hash.uppercased())  \(name)\n") == hash)
         #expect(Release.checksum(for: name, in: "\(hash) *\(name)\r\n") == hash)
         #expect(Release.checksum(for: name, in: "\(hash)  evil-\(name)\n") == nil)

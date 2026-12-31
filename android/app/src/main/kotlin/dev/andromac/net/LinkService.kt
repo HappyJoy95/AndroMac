@@ -38,6 +38,7 @@ import dev.andromac.core.OlderPeerException
 import dev.andromac.core.UntrustedPeerException
 import dev.andromac.feature.BatteryReporter
 import dev.andromac.feature.CallAudio
+import dev.andromac.feature.ScreenShare
 import dev.andromac.feature.CallBridge
 import dev.andromac.feature.ClipboardBridge
 import dev.andromac.feature.CopyWatcher
@@ -675,6 +676,7 @@ class LinkService : Service() {
             FindPhone.stop(this)
             // Its Stop would reach nobody; the Mac says it again when it is back.
             MirrorNotice.show(this, "")
+            mainExecutor.execute { ScreenShare.detached(this, session) }
             // Nothing is resumed: temporary files go; files not started wait for the next session.
             FileTransfer.onSessionEnded(this)
             Link.detach()
@@ -747,6 +749,13 @@ class LinkService : Service() {
             )
             Protocol.T_FIND_PHONE -> FindPhone.start(this)
             Protocol.T_MIRROR -> MirrorNotice.show(this, msg.optString("shows"))
+            "screen_request", "screen_stop", "screen_input" -> {
+                val route = connection ?: return
+                if (route.remote) return
+                mainExecutor.execute {
+                    ScreenShare.receive(this, session, route.socket, route.network, msg)
+                }
+            }
             Protocol.T_BT_PAIR -> BluetoothPair.request(this, msg.optString("addr"), store.pairedName)
             // A `thread` that is not a number is no conversation at all: nothing to answer.
             Protocol.T_SMS_REQUEST -> when (val thread = msg.opt("thread")) {

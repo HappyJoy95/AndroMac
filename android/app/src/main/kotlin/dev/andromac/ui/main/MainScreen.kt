@@ -99,6 +99,8 @@ class MainActions(
 
 @Composable
 fun MainScreen(ui: MainUiState, actions: MainActions, moved: () -> Link.Moved? = { null }) {
+    val request = dev.andromac.feature.ScreenShare.request
+    val context = androidx.compose.ui.platform.LocalContext.current
     // A card that comes or goes moves the rows below it. The connection card animates its own height
     // instead: the rows then keep to its edge, where a spring of their own came after it.
     val cards = listOf(ui.missingPermissions.size, ui.guide, ui.updateBody, ui.updatedTo, ui.versionMismatch, ui.track != null)
@@ -113,6 +115,15 @@ fun MainScreen(ui: MainUiState, actions: MainActions, moved: () -> Link.Moved? =
             IconButton(onClick = actions.onHelp) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.help_title)) }
         },
     ) {
+        if (request != null) item(key = "screenRequest") {
+            GroupCard(container = MaterialTheme.colorScheme.secondaryContainer) {
+                item {
+                    NavRow(stringResource(if (request.sharing) R.string.share_active else R.string.share_request, request.name),
+                        icon = R.drawable.ic_notification,
+                        onClick = { context.startActivity(request.intent(context)) })
+                }
+            }
+        }
         item(key = "connection", contentType = "connection") {
             ConnectionCard(
                 ui.card, onPrimary = actions.onPrimary, modifier = Modifier.animateItem(placementSpec = placement),

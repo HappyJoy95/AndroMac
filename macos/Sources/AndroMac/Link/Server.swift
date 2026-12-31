@@ -512,6 +512,19 @@ actor Server {
                 return
             }
             device = current
+#if !APPSTORE
+            // A separately authenticated video stream must never replace the phone's control link.
+            if hello["t"] as? String == "screen_video" {
+                guard !MacAddresses.isLoopback(host), let primary = sessions[deviceID],
+                      primary.suite == session.suite, !primary.knowsSecret || session.knowsSecret,
+                      let id = hello["id"] as? String,
+                      await ScreenMirror.shared.attachVideo(session, id: id, deviceID: deviceID) else {
+                    await session.close()
+                    return
+                }
+                return
+            }
+#endif
             guard hello["t"] as? String == "hello" else {
                 await session.close()
                 return
@@ -913,6 +926,12 @@ actor Server {
 
         case "mirror":
             await MainActor.run { ScreenMirror.shared.stopAll(of: deviceID) }
+
+#if !APPSTORE
+        case "screen_state":
+            guard let id = msg["id"] as? String, let state = msg["state"] as? String else { break }
+            await ScreenMirror.shared.nativeState(state, id: id, deviceID: deviceID)
+#endif
 
         case "auto_connect":
             await syncAutoConnect(msg, from: deviceID)

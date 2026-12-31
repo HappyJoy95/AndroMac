@@ -135,6 +135,7 @@ object Protocol {
                 listOfNotNull(
                     "battery", "clipboard", "notification", "find_phone", "media", "file", "system",
                     "debugging", "bt_pair", "sms".takeUnless { play }, "calls".takeUnless { play }, "apps", "live", "disconnect", "report",
+                    "screen_avc", "screen_touch".takeUnless { play },
                 )
             ),
         )

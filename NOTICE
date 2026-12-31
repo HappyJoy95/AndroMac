@@ -1,11 +1,13 @@
-AshuiLink 2.0.1 (阿水互联), an independent AndroMac fork, modified by HappyJoy95 on 2026-12-30.
+AshuiLink 2.1.0 beta 10 (阿水互联), an independent AndroMac fork, modified by HappyJoy95 on 2026-12-31.
+This version adds local screen sharing with optional gesture control, keyboard volume
+control, inline clipboard clearing and independently verified in-app updates.
 Changes include Simplified Chinese translations, isolated test builds and the application
 update feed, inline confirmation for clearing notifications on Mac, lock-screen
 notification status and three-finger dragging on Android. This fork is independent
 of the original project. AshuiLink has a separate name, icon, app IDs and signing keys.
 Source and build instructions:
-https://github.com/HappyJoy95/AndroMac/tree/v2.0.1
-https://github.com/HappyJoy95/AndroMac/blob/v2.0.1/docs/AshuiLink.md
+https://github.com/HappyJoy95/AndroMac/tree/beta-10-2.1.0
+https://github.com/HappyJoy95/AndroMac/blob/beta-10-2.1.0/docs/AshuiLink.md
 
 AndroMac
 Copyright (C) 2026 Anıl Metin and AndroMac contributors

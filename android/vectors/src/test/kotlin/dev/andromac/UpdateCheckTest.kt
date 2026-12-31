@@ -15,6 +15,16 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class UpdateCheckTest {
+    @Test fun ashuiUpdateMatchesTheDownloadedPackage() {
+        val r = Release(Version(2, 1, 0), null, url, build = 10)
+        assertTrue(r.acceptsApk("2.1.0", 10, 6))
+        assertFalse(r.acceptsApk("2.0.1", 10, 6))
+        assertFalse(r.acceptsApk("2.1.0", 11, 6))
+        assertFalse(r.acceptsApk("2.1.0", 10, 10))
+        assertFalse(r.acceptsApk("2.1.0", 10, 12))
+        assertFalse(r.copy(build = null).acceptsApk("2.1.0", 6, 6))
+    }
+
 
     private val latest = """{"tag_name":"v1.0.1","name":"AndroMac 1.0.1 (fd7d47a)",
         "html_url":"https://github.com/HappyJoy95/AndroMac/releases/tag/v1.0.1","prerelease":false}"""

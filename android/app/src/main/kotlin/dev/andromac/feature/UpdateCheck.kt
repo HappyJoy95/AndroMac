@@ -87,6 +87,9 @@ object UpdateCheck {
          */
         val apk: Asset? get() = assets.firstOrNull { it.name.startsWith("AndroMac-") && it.name.endsWith("-android.apk") }
 
+        fun acceptsApk(name: String?, code: Long, installed: Long): Boolean =
+            name == version.toString() && code > installed && (build == null || code == build.toLong())
+
         /** The checksum file every release publishes. The updater refuses to install without it. */
         val checksums: Asset? get() = assets.firstOrNull { it.name == "SHA256SUMS.txt" }
     }

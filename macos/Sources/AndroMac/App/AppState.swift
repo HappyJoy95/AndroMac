@@ -369,10 +369,23 @@ final class AppState: ObservableObject {
         refocus()
     }
 
+    struct ClipboardSelection {
+        let ids: Set<UUID>
+        let copies: [String: String]
+    }
+
     /// The history and the copy each phone's panel shows first; the phones keep their own clipboards.
-    func clearClipboard() {
-        ClipboardHistory.shared.clear()
-        for device in devices { update(deviceID: device.id, name: device.name) { $0.lastClipboard = "" } }
+    func clearClipboard(matching selection: ClipboardSelection? = nil) {
+        let clips = ClipboardHistory.shared
+        if let selection, clips.entries.contains(where: { !selection.ids.contains($0.id) }) {
+            clips.remove(clips.entries.filter { selection.ids.contains($0.id) })
+        } else {
+            clips.clear()
+        }
+        for device in devices {
+            if let selection, selection.copies[device.id] != device.lastClipboard { continue }
+            update(deviceID: device.id, name: device.name) { $0.lastClipboard = "" }
+        }
     }
 
     func removeDevice(id: String) {

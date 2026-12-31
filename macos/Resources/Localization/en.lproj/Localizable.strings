@@ -257,7 +257,7 @@
 "Folder unavailable. Incoming files will go to Downloads." = "Folder unavailable. Incoming files will go to Downloads.";
 "Folds the notification" = "Folds the notification";
 "For testing, and for when something goes wrong" = "For testing, and for when something goes wrong";
-"For the phone’s trackpad and keyboard, and for Fill code" = "For the phone’s trackpad and keyboard, and for Fill code";
+"For the phone’s trackpad and keyboard, smart volume keys and Fill code" = "For the phone’s trackpad and keyboard, smart volume keys and Fill code";
 "For VPN addresses, see Settings → Phones → Away from home." = "For VPN addresses, see Settings → Phones → Away from home.";
 "For WhatsApp, Telegram, Signal, Discord, Slack, Teams and Outlook. The phone’s notification goes to the history. Calls and codes still alert you." = "For WhatsApp, Telegram, Signal, Discord, Slack, Teams and Outlook. The phone’s notification goes to the history. Calls and codes still alert you.";
 "Forest" = "Forest";
@@ -691,6 +691,7 @@
 "Silent banners" = "Silent banners";
 "Skip" = "Skip";
 "Skip this version" = "Skip this version";
+"Smart volume keys" = "Smart volume keys";
 "song" = "song";
 "sound" = "sound";
 "Sound" = "Sound";
@@ -849,6 +850,7 @@
 "Video codec" = "Video codec";
 "Volume and display" = "Volume and display";
 "Volume and music" = "Volume and music";
+"Volume keys are still controlling the Mac. Check the app’s permissions and turn this setting off and on again." = "Volume keys are still controlling the Mac. Check the app’s permissions and turn this setting off and on again.";
 "Waiting for phone" = "Waiting for phone";
 "Waiting for the Keychain to unlock" = "Waiting for the Keychain to unlock";
 "Waiting for the phone to accept" = "Waiting for the phone to accept";
@@ -873,6 +875,7 @@
 "Which notifications come here, and how" = "Which notifications come here, and how";
 "While an app on this Mac uses a microphone. The ringer goes back afterwards." = "While an app on this Mac uses a microphone. The ringer goes back afterwards.";
 "While several phones are paired, the main switches are not synced." = "While several phones are paired, the main switches are not synced.";
+"While the phone is playing, the volume and mute keys control it. Hold Control to adjust the Mac." = "While the phone is playing, the volume and mute keys control it. Hold Control to adjust the Mac.";
 "Yellow" = "Yellow";
 "Yesterday" = "Yesterday";
 "You can change them later in Settings" = "You can change them later in Settings";
@@ -888,3 +891,13 @@
 "Your Wi-Fi is slow right now, so the picture has a lower quality. A 5 GHz network or a USB cable makes it sharp and smooth." = "Your Wi-Fi is slow right now, so the picture has a lower quality. A 5 GHz network or a USB cable makes it sharp and smooth.";
 "You’re all set" = "You’re all set";
 "⌥B or right click" = "⌥B or right click";
+
+"Mirror without debugging" = "Mirror without debugging";
+"Use USB or wireless debugging" = "Use USB or wireless debugging";
+"Confirm screen sharing in AndroMac on your phone." = "Confirm screen sharing in AndroMac on your phone.";
+"The phone declined screen sharing." = "The phone declined screen sharing.";
+"Screen sharing request expired. Try again." = "Screen sharing request expired. Try again.";
+"Screen sharing stopped. Check the phone and try again." = "Screen sharing stopped. Check the phone and try again.";
+"View only" = "View only";
+"Control enabled" = "Control enabled";
+"Click to tap, right-click to hold, drag or scroll to swipe." = "Click to tap, right-click to hold, drag or scroll to swipe.";

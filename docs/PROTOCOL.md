@@ -733,6 +733,31 @@ From the Mac: what it has open of this phone over adb (scrcpy), the most private
 it down when the session ends; the Mac sends it again after the next `hello`. From the phone, without `shows`:
 **Stop** was tapped there, and the Mac closes everything it shows of that phone.
 
+### Native screen sharing in AshuiLink 2.1.0
+
+Android advertises `screen_avc` for projection, plus `screen_touch` in editions with the optional
+gesture service. These are capabilities only. No permission or session survives from a previous share.
+The request and input messages are accepted on the paired, local control session only.
+
+| Direction | Message | Meaning |
+| --- | --- | --- |
+| Mac → Android | `{"t":"screen_request","id":"<UUID>"}` | Show a user request, expiring in 120 seconds if unanswered. |
+| Android → Mac | `{"t":"screen_state","id":"<UUID>","state":"view"}` | `view` or `control` while sharing, then `ended`, `declined`, `expired` or `failed`. |
+| Android → Mac | `{"t":"screen_video","id":"<UUID>"}` | First message of a second session to the same listener after §2 authentication. Never replaces the main connection. |
+| Mac → Android | `{"t":"screen_input","id":"<UUID>","rev":1,"op":"tap","x":0.5,"y":0.5}` | Current display revision and normalized top-left coordinates in [0, 1). |
+| Mac → Android | `{"t":"screen_stop","id":"<UUID>"}` | Cancel the request or stop capture and input. |
+
+The second connection must match the pending request, phone key, handshake suite and the main
+connection's proof requirement. After its initial message it carries encrypted binary frames using
+§4 framing and the same size limit. Each plaintext contains three big-endian 32-bit integers (revision,
+encoded width and height), then one H.264 access unit made of four-byte big-endian length-prefixed NAL
+units. Keyframes carry SPS and PPS. Dimensions change only with a new revision.
+
+Input operations are `tap`, `long`, `down`, `move`, `up`, `scrollUp`, `scrollDown`, `back` and `home`.
+Only the current full-display grant with explicit input consent may act on them. Revoking input keeps
+the picture. Losing the main connection, locking the phone or ending projection cancels the grant.
+The original `mirror` flow still carries scrcpy status.
+
 ### `bt_pair`, macOS → Android
 ```json
 {"t":"bt_pair","addr":"F0:B2:14:BC:07:B9"}

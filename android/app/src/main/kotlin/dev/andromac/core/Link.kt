@@ -188,6 +188,7 @@ object Link {
     }
 
     val isConnected: Boolean get() = session != null
+    fun isCurrent(link: Session): Boolean = session === link
 
     /** Something that has just gone over the link. Only the home screen follows it, while it is open ([onMoved]). */
     class Moved(val kind: Kind, val toMac: Boolean) {

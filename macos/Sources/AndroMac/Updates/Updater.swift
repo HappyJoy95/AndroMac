@@ -11,21 +11,8 @@ import Security
 
 /// Downloads a release and puts it in place of the running app.
 ///
-/// AndroMac is not in the App Store, so "there is a new version" has to be followed by something
-/// the user can press, or by nothing at all when automatic install is on. Fetch the DMG the
-/// release publishes, check it against the release's own `SHA256SUMS.txt`, copy the app out of
-/// it, and swap the bundle. A copy installed with Homebrew is upgraded with `brew` instead when
-/// the release is a new stable version (`usesHomebrew`).
-///
-/// What it will not do:
-///  - install anything whose checksum is absent from `SHA256SUMS.txt` or does not match it;
-///  - install a bundle whose identifier is not `dev.andromac`, or whose version is not the one the
-///    release claimed — a redirect that ends somewhere else stops here;
-///  - touch anything outside the app bundle and its own temporary directory.
-///
-/// The swap itself runs in a small shell script after this process exits: a running app cannot
-/// reliably replace its own bundle from inside itself, and the script is the same thing every
-/// updater on this platform ends up doing.
+/// Verify the publisher's signature on the checksum manifest before expanding a GitHub archive.
+/// macOS identity, version and bundle checks still apply before the application can be replaced.
 @MainActor
 final class Updater: ObservableObject {
 
@@ -86,40 +73,7 @@ final class Updater: ObservableObject {
         }
     }
 
-    // MARK: which way
-
-    /// The Homebrew binary, when this copy was installed as the `andromac` cask: the bundle is
-    /// `/Applications/AndroMac.app` and the Caskroom has an entry for it.
-    nonisolated static let homebrew: URL? = {
-        guard Bundle.main.bundleURL.path == "/Applications/AndroMac.app" else { return nil }
-        let fm = FileManager.default
-        return ["/opt/homebrew", "/usr/local"].first {
-            fm.fileExists(atPath: "\($0)/Caskroom/andromac") && fm.isExecutableFile(atPath: "\($0)/bin/brew")
-        }.map { URL(fileURLWithPath: "\($0)/bin/brew") }
-    }()
-
-    /// Installed as the `andromac@beta` cask. That cask has no version to follow, so this copy
-    /// updates itself, and it follows the beta channel unless the user turns that off.
-    nonisolated static let fromBetaCask: Bool = {
-        guard Bundle.main.bundleURL.path == "/Applications/AndroMac.app" else { return false }
-        // Up to 1.12.0 the cask was andromac@nightly; `brew update` renames it (cask_renames.json).
-        return ["/opt/homebrew/Caskroom", "/usr/local/Caskroom"].contains { room in
-            ["andromac@beta", "andromac@nightly"].contains { FileManager.default.fileExists(atPath: "\(room)/\($0)") }
-        }
-    }()
-
-    /// Homebrew only sees stable releases with a new version: a new build of the same version,
-    /// or a beta, keeps the cask's version and is swapped in by the app itself, which the cask
-    /// allows with `auto_updates true`. So is a release `brew upgrade` was already run for in vain
-    /// (an untrusted tap, no App Management permission): pressing Install again would only repeat that.
-    static func usesHomebrew(_ release: Release) -> Bool {
-        homebrew != nil && !release.prerelease && release.version > UpdateCheck.current && !triedBefore(release)
-    }
-
-    /// Something this app can put in place: through Homebrew, or a DMG with its checksum file.
-    static func canInstall(_ release: Release) -> Bool {
-        usesHomebrew(release) || (release.macImage != nil && release.checksums != nil)
-    }
+    static func canInstall(_ release: Release) -> Bool { release.canInstallArchive }
 
     // MARK: install
 
@@ -147,7 +101,6 @@ final class Updater: ObservableObject {
         requested = nil
         waiting = nil
         watchers = []
-        if Self.usesHomebrew(release) { return upgradeWithHomebrew(release) }
         guard !refusesLocation(release), await prepare(release), !postponed else { return }
         swapAndQuit(release)
     }
@@ -156,7 +109,7 @@ final class Updater: ObservableObject {
     /// it is on, the release is installable from here, and the last attempt at it did not fail.
     static func installsItself(_ release: Release) -> Bool {
         Store.shared.updateAutoInstall && canInstall(release) && !triedBefore(release)
-            && (usesHomebrew(release) || locationProblem == nil)
+            && locationProblem == nil
     }
 
     /// The automatic install: download and verify now, in the background, and swap once nothing
@@ -168,7 +121,7 @@ final class Updater: ObservableObject {
         guard !DemoMode.isOn, Self.installsItself(release) else { return }
         waiting = release
         if phase.busy { return }
-        if Self.usesHomebrew(release) || prepared?.label == release.label {
+        if prepared?.label == release.label {
             installIfWaiting()
             return
         }
@@ -200,12 +153,11 @@ final class Updater: ObservableObject {
         // release skipped, or the stable channel picked again under a prepared beta.
         guard Store.shared.updateAutoInstall, release.label != Store.shared.updateSkipped,
               !release.prerelease || Store.shared.updateBeta else { return cancelWaiting() }
-        let brew = Self.usesHomebrew(release)
-        guard brew || prepared?.label == release.label else { return }
+        guard prepared?.label == release.label else { return }
         guard Self.isIdle else { watchBusyState(); return }
         waiting = nil
         watchers = []
-        if brew { upgradeWithHomebrew(release) } else { swapAndQuit(release) }
+        swapAndQuit(release)
     }
 
     /// Drops the waiting automatic install and the copy it prepared. Called when automatic
@@ -257,7 +209,8 @@ final class Updater: ObservableObject {
     private func prepare(_ release: Release) async -> Bool {
         if prepared?.label == release.label { return true }
         if let old = prepared { try? FileManager.default.removeItem(at: old.staging); prepared = nil }
-        guard let image = release.macImage, let sums = release.checksums else {
+        guard let image = release.macImage, let sums = release.checksums, let signature = release.manifestSignature,
+              release.build != nil else {
             phase = .failed(String(localized: "This release has no macOS build to install."))
             return false
         }
@@ -271,7 +224,7 @@ final class Updater: ObservableObject {
             staging = archive.deletingLastPathComponent()
 
             phase = .verifying
-            let expected = try await checksum(named: image.name, from: sums)
+            let expected = try await checksum(named: image.name, from: sums, signature: signature)
             let app = try await Self.verifyAndUnpack(archive, sha256: expected, release: release)
             prepared = (release.label, app, staging!)
             staging = nil
@@ -283,7 +236,7 @@ final class Updater: ObservableObject {
         }
     }
 
-    /// The disk and process half of `prepare`, off the main actor: hashing the image, `hdiutil`
+    /// The disk and process half of `prepare`, off the main actor: hashing the archive
     /// and `ditto` take seconds, and the menu bar would hang for all of them.
     @concurrent
     private nonisolated static func verifyAndUnpack(_ archive: URL, sha256 expected: String,
@@ -323,7 +276,7 @@ final class Updater: ObservableObject {
     private static func attempt(_ label: String) -> String { label + "\n" + UpdateCheck.runningBuild }
 
     /// The last install quit for this release, and this is still the build that quit: it did
-    /// not take (the swap failed, or Homebrew had nothing newer yet). Trying it again at every
+    /// not take (the swap failed). Trying it again at every
     /// launch would be a restart loop, so the window asks instead.
     static func triedBefore(_ release: Release) -> Bool {
         Store.shared.updateAttempt == attempt(release.label)
@@ -337,36 +290,6 @@ final class Updater: ObservableObject {
             try Self.checkSignature(of: prepared.app)
             try Self.swap(into: Bundle.main.bundleURL, from: prepared.app, staging: prepared.staging)
             self.prepared = nil                 // the installer script owns these files now
-            Store.shared.updateAttempt = Self.attempt(release.label)
-            Store.shared.updateNews = release
-            NSApp.terminate(nil)
-        } catch {
-            phase = .failed(error.localizedDescription)
-        }
-    }
-
-    /// `brew upgrade` once this process is gone, then start the app again. Homebrew downloads
-    /// the cask's DMG itself; its cask asks the app to quit first, and it already has.
-    /// The output goes to ~/Library/Logs/AndroMac-update.log.
-    private func upgradeWithHomebrew(_ release: Release) {
-        guard let brew = Self.homebrew else { return }
-        phase = .installing
-        let log = FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Logs/AndroMac-update.log").path
-        let task = Process()
-        task.executableURL = URL(fileURLWithPath: "/bin/sh")
-        // Every value is an argument; the script interpolates nothing. The app is started again
-        // whether or not the upgrade worked, so a failed one does not leave the user without it.
-        task.arguments = [
-            "-c",
-            "exec >>\"$4\" 2>&1; while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; "
-                + "\"$2\" update --quiet; \"$2\" upgrade --cask --greedy andromac; "
-                + "codesign --verify --deep --strict ${5:+-R \"$5\"} \"$3\" && open \"$3\"",
-            "andromac-brew-update",
-            String(ProcessInfo.processInfo.processIdentifier), brew.path, Bundle.main.bundlePath, log, Self.signer,
-        ]
-        do {
-            try task.run()
             Store.shared.updateAttempt = Self.attempt(release.label)
             Store.shared.updateNews = release
             NSApp.terminate(nil)
@@ -417,39 +340,28 @@ final class Updater: ObservableObject {
     }
 
     /// The hash for `name` in the release's `SHA256SUMS.txt` (`Release.checksum`).
-    private func checksum(named name: String, from asset: Release.Asset) async throws -> String {
+    private func checksum(named name: String, from asset: Release.Asset, signature: Release.Asset) async throws -> String {
         let (data, response) = try await URLSession.shared.data(from: asset.url)
         guard (response as? HTTPURLResponse)?.statusCode == 200, data.count < 64 * 1024,
               let text = String(data: data, encoding: .utf8) else {
             throw UpdateError.message(String(localized: "This update could not be checked, so it was not installed. Try again later."))
         }
-        guard let hash = Release.checksum(for: name, in: text) else {
+        let (proof, proofResponse) = try await URLSession.shared.data(from: signature.url)
+        guard (proofResponse as? HTTPURLResponse)?.statusCode == 200, Release.validManifest(data, signature: proof),
+              let hash = Release.checksum(for: name, in: text) else {
             throw UpdateError.message(String(localized: "This update could not be checked, so it was not installed. Try again later."))
         }
         return hash
     }
 
-    /// Mount the image read-only at a private mount point, copy the app out with `ditto` (the one
-    /// copier that keeps a bundle's symlinks and extended attributes), and unmount again.
-    private nonisolated static func unpack(_ image: URL) throws -> URL {
-        let base = image.deletingLastPathComponent()
-        let mount = base.appendingPathComponent("mount")
-        let destination = base.appendingPathComponent("unpacked")
-        try FileManager.default.createDirectory(at: mount, withIntermediateDirectories: true)
-        try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
-        guard run("/usr/bin/hdiutil", ["attach", "-nobrowse", "-readonly", "-noverify",
-                                            "-mountpoint", mount.path, image.path]) else {
-            throw UpdateError.message(String(localized: "The download could not be opened."))
-        }
-        defer { _ = run("/usr/bin/hdiutil", ["detach", mount.path, "-force"]) }
-        let app = mount.appendingPathComponent("AndroMac.app")
-        guard run("/usr/bin/ditto", [app.path, destination.appendingPathComponent("AndroMac.app").path]) else {
-            throw UpdateError.message(String(localized: "The download does not contain AndroMac."))
+    private nonisolated static func unpack(_ archive: URL) throws -> URL {
+        let destination = archive.deletingLastPathComponent().appendingPathComponent("unpacked")
+        guard run("/usr/bin/ditto", ["-x", "-k", archive.path, destination.path]) else {
+            throw UpdateError.message(String(localized: "This update could not be checked, so it was not installed. Try again later."))
         }
         return destination
     }
 
-    /// Runs a system tool to completion; true when it exited 0.
     private nonisolated static func run(_ tool: String, _ arguments: [String]) -> Bool {
         let task = Process()
         task.executableURL = URL(fileURLWithPath: tool)
@@ -463,7 +375,7 @@ final class Updater: ObservableObject {
 
     /// The unpacked directory must contain exactly the app we expect, and nothing is installed
     /// until it does: identifier, name, version and build are all checked against the release,
-    /// and the signature against this copy's own or the release signer's (`checkSignature`).
+    /// and the signature against this copy's own (`checkSignature`).
     private nonisolated static func validate(_ directory: URL, expecting release: Release) throws -> URL {
         let app = directory.appendingPathComponent("AndroMac.app")
         guard FileManager.default.fileExists(atPath: app.path),
@@ -481,32 +393,24 @@ final class Updater: ObservableObject {
         return app
     }
 
-    /// A copy signed with a real identity only accepts a bundle that meets its own designated
-    /// requirement or the one every published release meets (`Release.signerRequirement`), so a
-    /// build signed by anyone else is refused even with a matching checksum.
+    /// Even local builds require a valid nested code signature. A signed distribution additionally
+    /// requires the installed app's own designated requirement.
     private nonisolated static func checkSignature(of app: URL) throws {
-        guard let own = ownRequirement else { return }
         var code: SecStaticCode?
         // Nested too: without it an altered adb, scrcpy or share extension inside passed.
         let flags = SecCSFlags(rawValue: kSecCSCheckNestedCode | kSecCSStrictValidate | kSecCSCheckAllArchitectures)
         guard SecStaticCodeCreateWithPath(app as CFURL, [], &code) == errSecSuccess, let code,
-              [own, releaseRequirement].contains(where: { $0.map { SecStaticCodeCheckValidity(code, flags, $0) == errSecSuccess } ?? false })
+              SecStaticCodeCheckValidity(code, flags, ownRequirement) == errSecSuccess
         else {
             throw UpdateError.message(String(localized: "The download is not signed like this copy of AndroMac."))
         }
     }
 
-    private nonisolated(unsafe) static let releaseRequirement: SecRequirement? = {
-        var requirement: SecRequirement?
-        return SecRequirementCreateWithString(Release.signerRequirement as CFString, [], &requirement) == errSecSuccess
-            ? requirement : nil
-    }()
-
     /// `checkSignature` for the scripts that finish an update once this process is gone; empty without `ownRequirement`.
     private nonisolated static let signer: String = {
         var text: CFString?
         guard let ownRequirement, SecRequirementCopyString(ownRequirement, [], &text) == errSecSuccess, let own = text as String? else { return "" }
-        return "=(\(own)) or (\(Release.signerRequirement))"
+        return "=" + own
     }()
 
     /// This copy's designated requirement, or nil when it is unsigned or signed ad hoc: an ad-hoc
@@ -523,13 +427,13 @@ final class Updater: ObservableObject {
               flags.uint32Value & SecCodeSignatureFlags.adhoc.rawValue == 0,
               SecCodeCopyDesignatedRequirement(mine, [], &requirement) == errSecSuccess, let requirement
         else {
-            Journal.note("this copy is unsigned or signed ad hoc; updates are checked by checksum only")
+            Journal.note("this copy is unsigned or signed ad hoc; updates require the publisher signature and valid nested code")
             return nil
         }
         var text: CFString?
         if SecRequirementCopyString(requirement, [], &text) == errSecSuccess,
            (text as String?)?.hasPrefix("cdhash") == true {
-            Journal.note("this copy's requirement is a cdhash; updates are checked by checksum only")
+            Journal.note("this copy's requirement is a cdhash; updates require the publisher signature and valid nested code")
             return nil
         }
         return requirement

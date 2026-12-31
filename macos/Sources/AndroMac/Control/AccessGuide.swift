@@ -95,7 +95,7 @@ struct AccessGuideView: View {
         VStack(alignment: .leading, spacing: Theme.Space.large) {
             VStack(alignment: .leading, spacing: Theme.Space.hair) {
                 Text("Allow control of this Mac").font(Theme.Font.heading)
-                Text("For the phone’s trackpad and keyboard, and for Fill code")
+                Text("For the phone’s trackpad and keyboard, smart volume keys and Fill code")
                     .font(Theme.Font.label).foregroundStyle(.secondary)
             }
             if control.trusted {

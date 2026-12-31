@@ -226,7 +226,7 @@ struct ControlAccess: View {
         } label: {
             SettingLabel(symbol: "cursorarrow.rays", title: String(localized: "Control this Mac"),
                          detail: isMissed ? String(localized: "The trackpad and keyboard do not work until macOS allows this")
-                             : String(localized: "For the phone’s trackpad and keyboard, and for Fill code"),
+                             : String(localized: "For the phone’s trackpad and keyboard, smart volume keys and Fill code"),
                          tone: isMissed ? .orange : .secondary)
         }
     }

@@ -559,7 +559,10 @@
 "Click Allow System & App Protection Override and enter your password" = "Sistem ve Uygulama Korumasını Geçersiz Kılma’ya İzin Ver’e tıkla ve parolanı gir";
 "Control this Mac" = "Bu Mac’i kontrol et";
 "Control %@" = "%@ uygulamasını kontrol et";
-"For the phone’s trackpad and keyboard, and for Fill code" = "Telefondaki trackpad ve klavye ile Kodu doldur için";
+"For the phone’s trackpad and keyboard, smart volume keys and Fill code" = "Telefonun izleme dörtgeni ve klavyesi, akıllı ses tuşları ve kod doldurma için";
+"Smart volume keys" = "Akıllı ses tuşları";
+"While the phone is playing, the volume and mute keys control it. Hold Control to adjust the Mac." = "Telefonda medya oynatılırken ses ve sessize alma tuşları telefonu kontrol eder. Mac’in sesini ayarlamak için Control tuşunu basılı tutun.";
+"Volume keys are still controlling the Mac. Check the app’s permissions and turn this setting off and on again." = "Ses tuşları hâlâ Mac’i kontrol ediyor. Uygulama izinlerini kontrol edip bu ayarı kapatıp yeniden açın.";
 "Keep this Mac awake on power" = "Güç bağlıyken Mac’i uyanık tut";
 "Open its settings" = "Ayarlarını aç";
 "Open Tailscale" = "Tailscale’i aç";
@@ -1018,3 +1021,13 @@
 "Volume and music" = "Ses ve müzik";
 "What the phone may change on this Mac" = "Telefonun bu Mac’te değiştirebilecekleri";
 "When you turn it on here, the phone turns it on too" = "Burada açınca telefonda da açılır";
+
+"Mirror without debugging" = "Hata ayıklamadan yansıt";
+"Use USB or wireless debugging" = "USB veya kablosuz hata ayıklama kullan";
+"Confirm screen sharing in AndroMac on your phone." = "Telefonunuzdaki AndroMac uygulamasında ekran paylaşımını onaylayın.";
+"The phone declined screen sharing." = "Telefon ekran paylaşımını reddetti.";
+"Screen sharing request expired. Try again." = "Ekran paylaşımı isteği zaman aşımına uğradı. Tekrar deneyin.";
+"Screen sharing stopped. Check the phone and try again." = "Ekran paylaşımı durdu. Telefonu kontrol edip tekrar deneyin.";
+"View only" = "Yalnızca izle";
+"Control enabled" = "Denetim açık";
+"Click to tap, right-click to hold, drag or scroll to swipe." = "Dokunmak için tıklayın, basılı tutmak için sağ tıklayın, kaydırmak için sürükleyin veya tekerleği kullanın.";

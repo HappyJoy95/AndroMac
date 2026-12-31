@@ -66,13 +66,19 @@ public actor Session {
 
     /// Like `receive()`, plus the plaintext size in bytes.
     public func receiveCounted() async throws -> sending (message: [String: Any], bytes: Int) {
-        let ct = try await wire.readFrame()
-        let pt = try Crypto.open(recvKey, recvCounter, ct)
-        recvCounter &+= 1
+        let pt = try await receiveFrame()
         guard let obj = try JSONSerialization.jsonObject(with: pt) as? [String: Any] else {
             throw WireError.protocolError("expected a JSON object")
         }
         return (obj, pt.count)
+    }
+
+    /// The dedicated screen stream switches to binary bodies after its first JSON message.
+    public func receiveFrame() async throws -> Data {
+        let ct = try await wire.readFrame()
+        let pt = try Crypto.open(recvKey, recvCounter, ct)
+        recvCounter &+= 1
+        return pt
     }
 
     public func close() async { await wire.close() }

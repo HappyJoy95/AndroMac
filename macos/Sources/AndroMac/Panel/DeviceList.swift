@@ -452,10 +452,18 @@ struct DeviceCard: View {
                    systemImage: running ? "stop.circle" : "rectangle.on.rectangle") {
                 mirror.toggle(deviceID: device.id, host: live?.host, title: title)
             }
+            if !running, let live, !live.remote, live.caps.contains("screen_avc") {
+                Button(String(localized: "Mirror without debugging"), systemImage: "rectangle.on.rectangle") {
+                    mirror.start(deviceID: device.id, host: live.host, title: title, route: .native)
+                }
+                Button(String(localized: "Use USB or wireless debugging"), systemImage: "cable.connector") {
+                    mirror.start(deviceID: device.id, host: live.host, title: title, route: .debugging)
+                }
+            }
             Button(String(localized: "Open an App…"), systemImage: "square.grid.2x2") { state.showMainWindow(.apps) }
                 .disabled(live?.caps.contains("apps") != true)
             Divider()
-            if running {
+            if running && !mirror.isProjecting(device.id) {
                 MirrorOptions(device: device.id, compact: true)
                 Divider()
             }

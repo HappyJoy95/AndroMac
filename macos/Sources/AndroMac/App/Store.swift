@@ -357,6 +357,11 @@ final class Store: @unchecked Sendable {
         set { write(newValue, "liveMusic") }
     }
 
+    var smartVolumeKeys: Bool {
+        get { flag("smartVolumeKeys", default: false) }
+        set { write(newValue, "smartVolumeKeys") }
+    }
+
     /// The apps last opened from this Mac, newest first, as [package, name] by phone.
     var recentApps: [String: [[String]]] {
         get { defaults.dictionary(forKey: "recentApps") as? [String: [[String]]] ?? [:] }

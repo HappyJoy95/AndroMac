@@ -9,7 +9,8 @@ import CryptoKit
 import Foundation
 import LocalAuthentication
 
-/// The phone's screen in a window on the Mac, with mouse and keyboard control, through scrcpy.
+/// Native projection covers local screen sharing without debugging. With a trusted debugging
+/// connection scrcpy also provides audio and separate app windows.
 ///
 /// scrcpy does the hard part (the capture server it pushes to the phone, H.264 or H.265 decoding,
 /// input injection, audio) and it does it over adb, Android's own debugging channel. That channel
@@ -21,7 +22,7 @@ import LocalAuthentication
 /// The same way opens one phone app in a window of its own, on a virtual display: the phone's
 /// screen stays as it is (`start(app:)`).
 ///
-/// This class only finds the right adb device for a connected phone and starts or stops scrcpy.
+/// Owns both kinds of window and selects a route for each request.
 /// Release builds carry scrcpy and adb inside the bundle (`build.sh`, `scripts/fetch-scrcpy.sh`);
 /// a build from source falls back to a Homebrew install.
 @MainActor
@@ -73,7 +74,9 @@ final class ScreenMirror: ObservableObject {
     /// The windows on screen, by `key`: the mirror of a phone's screen, and each app opened from it.
     @Published private(set) var open = Set<String>()
 
-    var inUse: Bool { !processes.isEmpty || phases.values.contains(where: \.busy) }
+    private var projections = [String: NativeMirror]()
+    var inUse: Bool { !open.isEmpty || phases.values.contains(where: \.busy) }
+    func isProjecting(_ deviceID: String) -> Bool { projections[deviceID] != nil }
 
     func isMirroring(_ deviceID: String) -> Bool { open.contains(deviceID) }
     func isPlayingSound(of deviceID: String) -> Bool { open.contains(Self.key(deviceID, nil, sound: true)) }
@@ -136,6 +139,7 @@ final class ScreenMirror: ObservableObject {
 
     /// The link to a phone went without anybody ending it.
     func linkLost(_ deviceID: String) {
+        endProjection(deviceID, notify: false)
         for (key, session) in sessions where session.deviceID == deviceID && !session.sound {
             if let process = processes[key] { places[key] = Self.geometry(pid: process.processIdentifier) }
         }
@@ -181,7 +185,7 @@ final class ScreenMirror: ObservableObject {
 
     private var processes: [String: Process] = [:] {
         didSet {
-            let keys = Set(processes.keys)
+            let keys = Set(processes.keys).union(projections.keys)
             if keys != open { open = keys }
         }
     }
@@ -283,8 +287,31 @@ final class ScreenMirror: ObservableObject {
 
     // MARK: entry points
 
+    enum Route { case automatic, native, debugging }
+
+    func attachVideo(_ session: AndroMacKit.Session, id: String, deviceID: String) -> Bool {
+        guard let mirror = projections[deviceID], mirror.id == id else { return false }
+        return mirror.attach(session)
+    }
+
+    func nativeState(_ state: String, id: String, deviceID: String) {
+        guard let mirror = projections[deviceID], mirror.id == id else { return }
+        switch state {
+        case "view", "control": mirror.allowControl(state == "control")
+        case "failed", "expired", "declined": mirror.explain(state)
+        case "ended": endProjection(deviceID, notify: false)
+        default: break
+        }
+    }
+
+    private func endProjection(_ deviceID: String, notify: Bool = true) {
+        guard let mirror = projections.removeValue(forKey: deviceID) else { return }
+        open.remove(deviceID)
+        mirror.shutdown(notify: notify)
+    }
+
     func toggle(deviceID: String, host: String?, title: String, fromMenu: Bool = false) {
-        if processes[deviceID] != nil { stop(deviceID) } else { start(deviceID: deviceID, host: host, title: title, fromMenu: fromMenu) }
+        if isMirroring(deviceID) { stop(deviceID) } else { start(deviceID: deviceID, host: host, title: title, fromMenu: fromMenu) }
     }
 
     /// The phone's sound on this Mac's speakers, without its screen.
@@ -295,12 +322,12 @@ final class ScreenMirror: ObservableObject {
 
     /// The phone's whole screen, or with `app` that app in a window of its own. An app that is
     /// open already comes to the front instead.
-    func start(deviceID: String, host: String?, title: String, app: PhoneApp? = nil, sound: Bool = false, fromMenu: Bool = false, place: [String]? = nil) {
+    func start(deviceID: String, host: String?, title: String, app: PhoneApp? = nil, sound: Bool = false, fromMenu: Bool = false, place: [String]? = nil, route: Route = .automatic) {
         if app != nil, let process = processes[Self.key(deviceID, app)] {
             Task { await Self.bringForward(process.processIdentifier) }
             return
         }
-        guard !phase(deviceID).busy, processes[Self.key(deviceID, app, sound: sound)] == nil else { return }
+        guard !phase(deviceID).busy, !open.contains(Self.key(deviceID, app, sound: sound)) else { return }
         requests[deviceID] = (host, title, app, sound, fromMenu)
         // Without its address `resolve` would take the one phone adb has, which cannot be this one.
         if AppState.shared.devices.first(where: { $0.id == deviceID })?.remote == true {
@@ -310,16 +337,32 @@ final class ScreenMirror: ObservableObject {
         phases[deviceID] = .starting
         let source = quality.source
         let before = stops[deviceID]
+        let canShare = route != .debugging && app == nil && !sound && place == nil &&
+            AppState.shared.devices.contains { $0.id == deviceID && $0.caps.contains("screen_avc") }
         Task {
             // Once stopped, the phase is another start's.
             @MainActor func end(_ phase: Phase?) {
                 if stops[deviceID] == before { phases[deviceID] = phase }
                 settle(deviceID)
             }
+            @MainActor func project() async {
+                guard canShare, await confirmed(for: deviceID), stops[deviceID] == before,
+                      let phone = AppState.shared.devices.first(where: { $0.id == deviceID }),
+                      !phone.remote, phone.caps.contains("screen_avc") else { return end(nil) }
+                let mirror = NativeMirror(deviceID: deviceID, title: title, canControl: phone.caps.contains("screen_touch"))
+                projections[deviceID] = mirror
+                open.insert(deviceID)
+                end(nil)
+                mirror.show()
+            }
+            if route == .native { return await project() }
             await ScrcpyUpdate.shared.installation?.value
-            guard let installed = await Tools.current() else { return end(.notInstalled) }
+            guard let installed = await Tools.current() else {
+                if canShare { return await project() }
+                return end(.notInstalled)
+            }
             await ensureServer(installed.adb)
-            switch await Self.resolve(host: host, adb: installed.adb) {
+            switch await Self.resolve(host: host, adb: installed.adb, asking: !canShare) {
             case .success(let found):
                 let (serial, adb) = await withoutWaiting(found, host: host, adb: installed.adb)
                 let tools = Tools(scrcpy: installed.scrcpy, adb: adb, server: installed.server)
@@ -369,7 +412,9 @@ final class ScreenMirror: ObservableObject {
                 let taken = Set(sessions.values.filter { $0.app != nil }.map(\.slot))
                 launch(Session(deviceID: deviceID, app: app, sound: sound, source: source, serial: serial,
                                title: app?.label ?? title, tools: tools, slot: (0...).first { !taken.contains($0) } ?? 0), geometry: place ?? [])
-            case .failure(let problem): end(problem.phase)
+            case .failure(let problem):
+                if canShare && problem != .approval { return await project() }
+                end(problem.phase)
             }
         }
     }
@@ -569,7 +614,7 @@ final class ScreenMirror: ObservableObject {
     func retry(_ deviceID: String) {
         guard let request = requests[deviceID] else { return }
         phases[deviceID] = .idle
-        start(deviceID: deviceID, host: request.host, title: request.title, app: request.app, sound: request.sound)
+        start(deviceID: deviceID, host: request.host, title: request.title, app: request.app, sound: request.sound, route: .debugging)
     }
 
     func dismiss(_ deviceID: String) {
@@ -580,6 +625,7 @@ final class ScreenMirror: ObservableObject {
 
     /// Closes the mirror of the phone's screen, or with `app` that app's window.
     func stop(_ deviceID: String, app: PhoneApp? = nil) {
+        if app == nil { endProjection(deviceID) }
         let key = Self.key(deviceID, app)
         restarts[key] = nil
         processes[key]?.terminate()
@@ -590,6 +636,7 @@ final class ScreenMirror: ObservableObject {
 
     /// Everything open from this phone.
     func stopAll(of deviceID: String) {
+        endProjection(deviceID)
         stops[deviceID, default: 0] += 1
         lost[deviceID] = nil
         if phase(deviceID).busy { phases[deviceID] = nil }
@@ -604,6 +651,7 @@ final class ScreenMirror: ObservableObject {
     }
 
     func stopAll() {
+        for deviceID in projections.keys { endProjection(deviceID) }
         pending?.cancel()
         restarts.removeAll()
         processes.values.forEach { $0.terminate() }

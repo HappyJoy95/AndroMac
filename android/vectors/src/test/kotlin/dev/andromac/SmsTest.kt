@@ -205,7 +205,8 @@ class SmsTest {
         assertEquals("sms_changed", Protocol.smsChanged().getString("t"))
         fun hello(play: Boolean) = Protocol.hello("p", "1.0.0", Protocol.Device("samsung", "SM-S926B", "17", "2026-12-05"), true, 0, false, play)
         fun caps(play: Boolean) = hello(play).getJSONArray("caps").toList()
-        assertEquals(listOf<Any>("sms", "calls"), caps(play = false) - caps(play = true).toSet())      // Google Play's build has neither
+        assertTrue("screen_avc" in caps(play = true))
+        assertEquals(listOf<Any>("sms", "calls", "screen_touch"), caps(play = false) - caps(play = true).toSet())
         assertEquals("play", hello(play = true).getString("store"))
         assertFalse(hello(play = false).has("store"))
         // A maker that already heads the model is not said twice.

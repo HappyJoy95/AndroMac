@@ -81,7 +81,9 @@ for part in ("Resources", "ShareExtension", "WidgetExtension"):
 
 edit(mac / "build.sh", ("dev.andromac.zhtrial", app_id), ('APP="$OUT/AndroMac.app"', 'APP="$OUT/AshuiLink.app"'),
      ('cp "$BIN" "$APP/Contents/MacOS/AndroMac"', 'cp "$BIN" "$APP/Contents/MacOS/AshuiLink"'))
-edit(desktop / "App/Store.swift", ('flag("updateCheck", default: false)', 'flag("updateCheck", default: true)'))
+edit(desktop / "App/Store.swift",
+     ('flag("updateCheck", default: false)', 'flag("updateCheck", default: true)'),
+     ('flag("updateAutoInstall", default: false)', 'flag("updateAutoInstall", default: true)'))
 edit(desktop / "App/AndroMacApp.swift",
      ("https://github.com/anilmetin0/AndroMac#readme", f"https://github.com/{repo}/blob/zh-hans/docs/AshuiLink.md"))
 for path in list((mac / "Sources").rglob("*.swift")) + [mac / "ShareExtension/ShareViewController.swift"]:
@@ -105,7 +107,7 @@ for path in list((mac / "Sources").rglob("*.swift")) + [mac / "ShareExtension/Sh
     if text != original:
         path.write_text(text)
 
-# 本地签名的 Mac 构建仅提供手动更新，不改动上游安装器的签名验证策略。
+# 阿水互联安装包和更新说明均来自自己的发行仓库。
 edit(mac / "Sources/AndroMacKit/ReleaseInfo.swift",
      ("https://andromac.dev/apk/", f"https://{latest}/download/AshuiLink-android.apk"),
      ("    public static let repositoryURL", f'    public static let forkURL = URL(string: "https://github.com/{repo}")!\n    public static let repositoryURL'),

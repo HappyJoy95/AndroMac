@@ -793,9 +793,7 @@ private struct UpdateSettings: View {
                 updates.checkIfDue()
             }
             Toggle(isOn: $updateAutoInstall) {
-                // Homebrew only ever carries stable releases.
-                SettingLabel(symbol: "square.and.arrow.down", title: String(localized: "Install updates automatically"),
-                             detail: Updater.homebrew != nil && !updateBeta ? String(localized: "Updates through Homebrew") : nil)
+                SettingLabel(symbol: "square.and.arrow.down", title: String(localized: "Install updates automatically"))
             }
             .onChange(of: updateAutoInstall) { _, v in
                 Store.shared.updateAutoInstall = v
@@ -1467,6 +1465,10 @@ private struct AwaySettings: View {
 private struct LiveSettings: View {
     private let live = LiveActivities.shared
     private let shared = SharedSettings.shared
+#if !APPSTORE
+    @ObservedObject private var volumeKeys = VolumeKeyControl.shared
+    @ObservedObject private var control = MacControl.shared
+#endif
 
     var body: some View {
         @Bindable var live = live
@@ -1492,6 +1494,21 @@ private struct LiveSettings: View {
                              detail: String(localized: "The cover in the menu bar; a click opens the player. The media keys control it too."))
             }
             .disabled(!live.enabled || !live.inMenuBar || !shared[.media])
+#if !APPSTORE
+            Toggle(isOn: $volumeKeys.enabled) {
+                SettingLabel(symbol: "speaker.wave.2", title: String(localized: "Smart volume keys"),
+                             detail: String(localized: "While the phone is playing, the volume and mute keys control it. Hold Control to adjust the Mac."))
+            }
+            .disabled(!shared[.media])
+            if volumeKeys.enabled && shared[.media] {
+                if !control.trusted {
+                    ControlAccess()
+                } else if volumeKeys.unavailable {
+                    Text("Volume keys are still controlling the Mac. Check the app’s permissions and turn this setting off and on again.")
+                        .foregroundStyle(.orange)
+                }
+            }
+#endif
         }
         Section("Apps") {
             if live.apps.isEmpty {

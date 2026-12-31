@@ -52,9 +52,11 @@ class Session internal constructor(
     @Synchronized
     fun send(msg: JSONObject) = sendJson(msg.toString().toByteArray(Charsets.UTF_8))
 
+    internal fun sendJson(json: ByteArray) = sendFrame(json)
+
     @Synchronized
-    internal fun sendJson(json: ByteArray) {
-        val ct = Crypto.seal(sendKey, sendCounter++, json)
+    internal fun sendFrame(body: ByteArray) {
+        val ct = Crypto.seal(sendKey, sendCounter++, body)
         writeFrame(output, ct)
     }
 

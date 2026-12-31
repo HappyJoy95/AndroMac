@@ -19,6 +19,7 @@
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- A file on its way is a Live Update on Android 16 and later. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
@@ -345,6 +346,18 @@
             android:taskAffinity=""
             android:launchMode="singleTask" />
 
+        <activity android:name=".feature.ShareScreenActivity" android:exported="false"
+            android:excludeFromRecents="true" />
+        <service android:name=".feature.ShareScreenService" android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+        <receiver android:name=".feature.EndShareReceiver" android:exported="false" />
+        <service android:name=".feature.ScreenInputService" android:exported="true"
+            android:label="@string/share_touch_label" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/screen_input" />
+        </service>
         <service
             android:name=".net.LinkService"
             android:exported="false"

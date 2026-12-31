@@ -22,6 +22,7 @@
 
     <application>
         <service android:name=".feature.CopyWatcher" tools:node="remove" />
+        <service android:name=".feature.ScreenInputService" tools:node="remove" />
         <receiver android:name=".feature.Updater$InstallReceiver" tools:node="remove" />
     </application>
 </manifest>

@@ -49,9 +49,20 @@ struct MenuPanel: View {
     @AppStorage("muteEnd") private var muteEnd = 0.0
     /// The notifications being cleared (see `leave`).
     @State private var leaving: Set<String> = []
-    /// Cleared on the second click. Notifications arriving after the first click stay.
-    @State private var pendingClear: Set<String>?
-    @State private var clearButtonFrame = CGRect.zero
+    /// Only the active section can confirm. Items received after the first click stay.
+    private enum PendingClear {
+        case clipboard(AppState.ClipboardSelection)
+        case notifications(Set<String>)
+
+        var part: PanelPart {
+            switch self {
+            case .clipboard: .clipboard
+            case .notifications: .notifications
+            }
+        }
+    }
+    @State private var pendingClear: PendingClear?
+    @State private var clearButtonFrames: [PanelPart: CGRect] = [:]
     /// Settings › General › Menu bar panel: the notifications beside the phone instead of under it.
     @AppStorage(PanelLayoutPicker.key) private var twoColumns = false
     @AppStorage(PanelPart.clipboard.key) private var hidesClipboard = false
@@ -195,7 +206,9 @@ struct MenuPanel: View {
         .padding(Theme.panelInset)
         .coordinateSpace(.named("panel"))
         .simultaneousGesture(SpatialTapGesture(coordinateSpace: .named("panel")).onEnded { tap in
-            if pendingClear != nil && !clearButtonFrame.contains(tap.location) { pendingClear = nil }
+            if let part = pendingClear?.part, clearButtonFrames[part]?.contains(tap.location) != true {
+                pendingClear = nil
+            }
         })
         .onKeyPress(.escape) {
             guard pendingClear != nil else { return .ignored }
@@ -505,13 +518,28 @@ struct MenuPanel: View {
 
     // MARK: clipboard
 
+    private func clearClipboard() {
+        guard case let .clipboard(selection) = pendingClear else {
+            pendingClear = .clipboard(.init(
+                ids: Set(clips.entries.map(\.id)),
+                copies: Dictionary(uniqueKeysWithValues: state.devices.map { ($0.id, $0.lastClipboard) })
+            ))
+            return
+        }
+        pendingClear = nil
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { state.clearClipboard(matching: selection) }
+    }
+
     /// The last three copies, the phone's newest first, either direction; the chevron grows the
     /// section in place to the last twenty. A click on a row unfolds its whole text,
     /// with Copy and Open link above it; the copy button on the row copies at once, and so does ⌘C
     /// for the newest. Sending goes by itself, so no row carries a Send button.
     private func clipboard(_ rows: [Clip], count: Int, layout: ClipRow.Layout?, height: CGFloat) -> some View {
-        let header = sectionHeader("Clipboard", count: count == 0 ? nil : count, hidden: count - rows.count, grown: clipsGrown(of: count),
-                                   clearAll: count == 0 ? nil : { Self.confirmClearClipboard() }) {
+        let header = sectionHeader("Clipboard", part: .clipboard, count: count == 0 ? nil : count,
+                                   hidden: count - rows.count, grown: clipsGrown(of: count),
+                                   clearAll: count == 0 ? nil : { clearClipboard() }) {
             state.showMainWindow(.clipboard)
         }
         return VStack(alignment: .leading, spacing: Theme.Space.tight) {
@@ -646,10 +674,10 @@ struct MenuPanel: View {
     /// As the Wi-Fi menu's Other Networks: the whole title row grows the list in place and folds
     /// it again, its chevron turning down. A section with nothing more to show opens its page in
     /// the window instead; either way the window is in the row's context menu.
-    private func sectionHeader(_ title: LocalizedStringKey, count: Int? = nil, hidden: Int,
+    private func sectionHeader(_ title: LocalizedStringKey, part: PanelPart, count: Int? = nil, hidden: Int,
                                grown: Binding<Bool>, clearAll: (() -> Void)? = nil,
-                               confirmInPlace: Bool = false, openWindow: @escaping () -> Void) -> some View {
-        let confirming = confirmInPlace && pendingClear != nil
+                               openWindow: @escaping () -> Void) -> some View {
+        let confirming = pendingClear?.part == part
         let clearLabel: LocalizedStringKey = confirming ? "Confirm?" : "Clear All"
         let grows = hidden > 0 || grown.wrappedValue
         return HoverReveal { hovered in Button {
@@ -675,7 +703,7 @@ struct MenuPanel: View {
         .accessibilityHint(grows ? (grown.wrappedValue ? Text("Show less") : Text("Show more")) : Text("Open in a Window"))
         .accessibilityActions { if let clearAll { Button(clearLabel, action: clearAll) } }
         .overlay(alignment: .trailing) {
-            if let clearAll, confirmInPlace {
+            if let clearAll {
                 Button(action: clearAll) {
                     // Reserve both localized widths so the second click lands in the same place.
                     ZStack {
@@ -693,14 +721,9 @@ struct MenuPanel: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text(clearLabel))
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("panel")) } action: { clearButtonFrame = $0 }
-                .onDisappear { pendingClear = nil }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("panel")) } action: { clearButtonFrames[part] = $0 }
+                .onDisappear { if pendingClear?.part == part { pendingClear = nil } }
                 .padding(.trailing, SectionChevron.glyph + Theme.Space.medium - ClearCorner.reach)
-            } else if let clearAll, hovered || DemoMode.swiped {
-                ClearCorner(all: true, pinned: .trailing, opensOver: true, action: clearAll)
-                    // As far from the chevron's plate as Show Less is from the × on a stack.
-                    .padding(.trailing, SectionChevron.glyph + Theme.Space.medium - ClearCorner.reach)
-                    .transition(ClearCorner.pop)
             }
         }
         }
@@ -796,8 +819,10 @@ struct MenuPanel: View {
 
     private func notifications(_ all: [Stack], shown: [ShownStack], height: CGFloat) -> some View {
         // Clear All takes what the panel shows; older notifications stay in the window.
-        let header = sectionHeader("Notifications", count: history.entries.isEmpty ? nil : history.entries.count, hidden: all.count - shown.count, grown: notificationsGrown(of: all.count),
-                                   clearAll: all.isEmpty ? nil : { clearAll(all) }, confirmInPlace: true) {
+        let header = sectionHeader("Notifications", part: .notifications,
+                                   count: history.entries.isEmpty ? nil : history.entries.count,
+                                   hidden: all.count - shown.count, grown: notificationsGrown(of: all.count),
+                                   clearAll: all.isEmpty ? nil : { clearAll(all) }) {
             state.showMainWindow(.notifications)
         }
         return VStack(alignment: .leading, spacing: Theme.Space.tight) {
@@ -863,8 +888,8 @@ struct MenuPanel: View {
     }
 
     private func clearAll(_ all: [Stack]) {
-        guard let ids = pendingClear else {
-            pendingClear = Set(all.flatMap { $0.entries.map(\.id) })
+        guard case let .notifications(ids) = pendingClear else {
+            pendingClear = .notifications(Set(all.flatMap { $0.entries.map(\.id) }))
             return
         }
         pendingClear = nil
@@ -878,10 +903,6 @@ struct MenuPanel: View {
 
     private static func confirmClearHistory() {
         confirmClear(String(localized: "Clear the notification history?")) { NotificationHistory.shared.clear() }
-    }
-
-    private static func confirmClearClipboard() {
-        confirmClear(String(localized: "Clear the clipboard history?")) { AppState.shared.clearClipboard() }
     }
 
     private static func confirmClear(_ question: String, _ clear: () -> Void) {

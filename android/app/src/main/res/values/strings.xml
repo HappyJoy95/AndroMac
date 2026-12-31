@@ -671,4 +671,18 @@
     <string name="support_star_note">AndroMac is free and open source. A star helps others find it.</string>
     <string name="support_play">Rate it on Google Play</string>
     <string name="support_play_soon">Coming soon</string>
+    <string name="share_request">%1$s wants to see your screen</string>
+    <string name="share_active">Sharing with %1$s</string>
+    <string name="share_touch_label">AndroMac screen control</string>
+    <string name="share_touch_description">The paired Mac can tap, swipe and go back or home only during sharing with your approval. No window contents are read.</string>
+    <string name="share_view">View only</string>
+    <string name="share_control">Share entire screen and allow control</string>
+    <string name="share_enable">Set up screen control</string>
+    <string name="share_stop_control">Stop control</string>
+    <string name="share_end">Stop sharing</string>
+    <string name="share_decline">Decline</string>
+    <string name="share_hint">Notifications may be visible. Only share with a Mac you trust.</string>
+    <string name="share_touch_hint">Screen control requires the accessibility service. It lets the Mac tap, drag and navigate on this phone. You decide each time.</string>
+    <string name="share_channel">Screen sharing requests</string>
+    <string name="share_error">Screen sharing could not start</string>
 </resources>

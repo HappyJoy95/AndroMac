@@ -256,7 +256,7 @@
 "Folder unavailable. Incoming files will go to Downloads." = "文件夹不可用。收到的文件将保存到“下载”文件夹。";
 "Folds the notification" = "折叠通知";
 "For testing, and for when something goes wrong" = "用于测试和排查问题";
-"For the phone’s trackpad and keyboard, and for Fill code" = "用于手机触控板、键盘和自动填入验证码";
+"For the phone’s trackpad and keyboard, smart volume keys and Fill code" = "用于手机触控板、键盘、智能音量切换和自动填入验证码";
 "For VPN addresses, see Settings → Phones → Away from home." = "查看 VPN 地址，请前往“设置 → 手机 → 外网连接”。";
 "For WhatsApp, Telegram, Signal, Discord, Slack, Teams and Outlook. The phone’s notification goes to the history. Calls and codes still alert you." = "适用于 WhatsApp、Telegram、Signal、Discord、Slack、Teams 和 Outlook。手机通知将收入历史记录，来电和验证码仍会提醒你。";
 "Forest" = "森林绿";
@@ -690,6 +690,7 @@
 "Silent banners" = "静默横幅";
 "Skip" = "跳过";
 "Skip this version" = "跳过此版本";
+"Smart volume keys" = "智能切换音量控制";
 "song" = "歌曲";
 "sound" = "声音";
 "Sound" = "声音";
@@ -848,6 +849,7 @@
 "Video codec" = "视频编码器";
 "Volume and display" = "音量与显示";
 "Volume and music" = "音量与音乐";
+"Volume keys are still controlling the Mac. Check the app’s permissions and turn this setting off and on again." = "音量键仍在控制 Mac。请检查应用权限，再关闭并重新打开此开关。";
 "Waiting for phone" = "等待手机连接";
 "Waiting for the Keychain to unlock" = "正在等待钥匙串解锁";
 "Waiting for the phone to accept" = "正在等待手机接受";
@@ -872,6 +874,7 @@
 "Which notifications come here, and how" = "选择要接收的通知及其显示方式";
 "While an app on this Mac uses a microphone. The ringer goes back afterwards." = "当这台 Mac 上的应用使用麦克风时，手机会静音。结束后恢复原有铃声模式。";
 "While several phones are paired, the main switches are not synced." = "同时配对多台手机时，各设备的总开关不会同步。";
+"While the phone is playing, the volume and mute keys control it. Hold Control to adjust the Mac." = "手机播放时，音量键和静音键控制手机。按住 Control 可调节 Mac 音量。";
 "Yellow" = "黄色";
 "Yesterday" = "昨天";
 "You can change them later in Settings" = "稍后可以在设置中更改";
@@ -887,3 +890,13 @@
 "Your Wi-Fi is slow right now, so the picture has a lower quality. A 5 GHz network or a USB cable makes it sharp and smooth." = "当前 Wi-Fi 较慢，画质已降低。使用 5 GHz 网络或 USB 线可提升清晰度和流畅度。";
 "You’re all set" = "设置完成";
 "⌥B or right click" = "按 ⌥B 或点按右键";
+
+"Mirror without debugging" = "免调试投屏";
+"Use USB or wireless debugging" = "使用 USB 或无线调试";
+"Confirm screen sharing in AndroMac on your phone." = "请在手机的阿水互联中确认投屏";
+"The phone declined screen sharing." = "手机已拒绝投屏";
+"Screen sharing request expired. Try again." = "投屏请求已过期，请重试";
+"Screen sharing stopped. Check the phone and try again." = "投屏已中断，请检查手机后重试";
+"View only" = "仅投屏";
+"Control enabled" = "可控制";
+"Click to tap, right-click to hold, drag or scroll to swipe." = "单击点按，右键长按，拖动或滚轮滑动。";

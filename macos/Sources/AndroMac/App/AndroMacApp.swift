@@ -365,6 +365,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MacControl.shared.followPlayers()
 #if !APPSTORE
         CodeTyper.followApps()
+        VolumeKeyControl.shared.start()
 #endif
         LiveActivities.shared.followMusic()
         SystemPlayer.shared.start()

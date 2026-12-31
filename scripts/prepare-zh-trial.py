@@ -65,7 +65,6 @@ edits = {
     app / "Updates/UpdateCheck.swift": [
         ("dev.andromac.update-check", "dev.andromac.zhtrial.update-check"),
     ],
-    app / "Updates/Updater.swift": [("AndroMac-update.log", "AndroMac-zhtrial-update.log")],
     mac / "ShareExtension/ShareViewController.swift": [('dev.andromac"', 'dev.andromac.zhtrial"')],
 }
 

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Additional terms under GPLv3 section 7: see NOTICE.
 
+import CryptoKit
 import Foundation
 
 /// GitHub answers 60 unsigned requests an hour for one address, which everybody behind the same
@@ -67,9 +68,19 @@ public struct Release: Equatable, Sendable {
         self.body = String(body.prefix(Self.maxNotes))
     }
 
-    /// The macOS build of this release: `AndroMac-<version>-macOS-arm64.dmg`, or `AndroMac-beta-macOS-arm64.dmg`.
+    /// Signed AshuiLink archives only. An APK, an upstream DMG or the source ZIP cannot match.
     public var macImage: Asset? {
-        assets.first { $0.name.hasPrefix("AndroMac-") && $0.name.hasSuffix("-macOS-arm64.dmg") }
+        assets.first { $0.name.hasPrefix("AshuiLink-") && $0.name.hasSuffix("-macOS-arm64.zip") }
+    }
+
+    public var manifestSignature: Asset? { assets.first { $0.name == "SHA256SUMS.txt.sig" } }
+    public var canInstallArchive: Bool { macImage != nil && checksums != nil && manifestSignature != nil && build != nil }
+
+    /// The update key is independent of Apple's signing identities and the Android signing key.
+    public static func validManifest(_ data: Data, signature: Data) -> Bool {
+        let publicBytes = Data(base64Encoded: "37jw4DCPQHDYPegz32POWGGs5q6igtlaF9dRCiQiL2I=")!
+        let key = try! Curve25519.Signing.PublicKey(rawRepresentation: publicBytes)
+        return key.isValidSignature(signature, for: data)
     }
 
     /// The checksum file every release publishes. The updater refuses to install without it.
@@ -92,16 +103,6 @@ public struct Release: Equatable, Sendable {
     public static let repo = "anilmetin0/AndroMac"
     public static let updateRepo = "HappyJoy95/AndroMac"
     public static let releasesURL = "https://github.com/\(updateRepo)/releases/"
-
-    /// What a published build is signed with: the "AndroMac Self-Signed" certificate (build.yml),
-    /// pinned by its SHA-1, or a Developer ID Application certificate of the project's own team.
-    /// Releases since 2.0.0 have the second. A copy signed another way (a local Apple Development build)
-    /// still accepts a release that meets this.
-    public static let signerRequirement = #"""
-        identifier "dev.andromac" and (certificate leaf = H"d0abf67f22ff18ba19ff5c4a04ee1c5d5ab18b8c" \#
-        or (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.13] exists \#
-        and certificate leaf[subject.OU] = "4FHPU4QAXA"))
-        """#
 
     /// What the Mac's QR codes open on the phone: the project's own page, which starts the download of
     /// the current APK. The release page left finding the right file to the user.
